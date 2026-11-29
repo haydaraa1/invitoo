@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>دعوة</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+html,body{margin:0;height:100%;background:#1b1712}
+iframe{display:block;width:100%;max-width:520px;height:100vh;height:100dvh;margin:0 auto;border:0;background:#fff}
+.msg{display:none;color:#e8dfce;font:16px/1.8 Tahoma,sans-serif;text-align:center;padding:30vh 24px 0}
+</style>
+</head>
+<body>
+<div class="msg" id="msg">هذه الدعوة غير متاحة أو انتهى عرضها.</div>
+<iframe id="f" allow="autoplay; fullscreen" hidden></iframe>
+<script>
+(function () {
+  var slug = (location.pathname.match(/\/i\/([^\/?#]+)/) || [])[1] || new URLSearchParams(location.search).get('c') || '';
+  slug = slug.replace(/[^a-zA-Z0-9_-]/g, '');
+  function fail() { document.getElementById('msg').style.display = 'block'; }
+  if (!slug) return fail();
+  function get(u) { return fetch(u, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
+  get('/api/invitation?c=' + slug).catch(function () { return get('/i-data/' + slug + '.json'); })
+    .then(function (inv) {
+      if (inv.active === false || !inv.template) return fail();
+      if (inv.title) document.title = inv.title;
+      var f = document.getElementById('f');
+      var base = '/templates/' + encodeURIComponent(inv.template) + '/';
+      return fetch(base + 'frame/index.html', { method: 'HEAD' }).then(function (r) { return r.ok; }, function () { return false; }).then(function (hasFrame) {
+        f.src = base + (hasFrame ? 'frame/' : '') + '?c=' + encodeURIComponent(slug);
+        f.hidden = false;
+      });
+    })
+    .catch(fail);
+})();
+</script>
+</body>
+</html>
