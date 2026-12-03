@@ -1,0 +1,235 @@
+/* «تذكار» — نسخة عامّة مستقلّة من الـVIP «الذكرى الفضية» (public/custom/silver-keepsake).
+   الأساس عربي (rtl)، و:root[lang="en"] تعيد طابع بطاقات «Save the Date» الإنكليزية
+   (أحرف كبيرة متباعدة، Great Vibes، خطّ اليد Mrs Saint Delafield). التباعد بين الحروف
+   يقطّع العربية، فلا letter-spacing ولا uppercase إلا للإنكليزية.
+   الخطوط بأسمائها القياسية: منتقي الخطوط وبدائل الكردية/الإنكليزية يعملان عليها. اللاتيني
+   أولاً في كل كومة — أسماءٌ أو أرقامٌ لاتينية بخطّها، والعربية تسقط إلى الرقعة/أميري. */
+:root{color-scheme:dark;--wine:#71071b;--paper:#f3e7d5;--ink:#2b2523;--hand:#b0283a;--card:#f6f0e4;
+  --serif:"Cormorant Garamond","Amiri",Georgia,serif;
+  --script:"Great Vibes","Aref Ruqaa",cursive;
+  --handwriting:"Mrs Saint Delafield","Aref Ruqaa",cursive;
+  --label:"Cormorant Garamond","Tajawal",sans-serif}
+*{box-sizing:border-box}html{min-height:100%;background:var(--wine)}body{position:relative;margin:0;color:var(--paper);font-family:var(--serif);background:radial-gradient(ellipse at 50% 40%,#ffffff14 0%,#ffffff05 48%,#0000002e 100%),var(--wine);min-height:100svh}body::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;z-index:6;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' opacity='.45' d='M0 0h180v180H0z'/%3E%3C/svg%3E")}
+button,input,textarea{font:inherit}button{color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;border:0;background:none}button:focus-visible,a:focus-visible{outline:1px solid var(--paper);outline-offset:7px}img{display:block;max-width:100%}[hidden]{display:none!important}
+.invitation{width:100%;max-width:480px;margin:auto;overflow-x:clip}
+body:has(dialog[open]){overflow:hidden}
+
+/* ===== الغلاف ===== */
+.cover{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:44px 22px calc(44px + var(--cover-bar,0px));text-align:center;transition:opacity .55s,transform .65s}
+.cover-heading{width:100%;margin:0 0 20px}
+.eyebrow{font-family:var(--label);font-size:16px;font-weight:700;margin:0 0 8px}
+.names{font-family:var(--script);font-weight:400;font-size:clamp(40px,11.6vw,54px);line-height:1.35;margin:0;overflow-wrap:anywhere}
+.open-invitation{padding:0;display:flex;align-items:center;flex-direction:column;width:100%;touch-action:manipulation}
+.printing-frame{display:block;position:relative;width:min(74vw,292px,calc((100svh - var(--cover-bar,0px) - var(--cover-logo,0px) - 250px)/1.635));aspect-ratio:981/1604;filter:drop-shadow(0 9px 14px #23000a45)}
+.silver-frame{position:absolute;width:100%;height:100%;inset:0;z-index:1}
+.printer-slot{position:absolute;z-index:3;left:27%;top:25%;width:46%;height:3.3%;border-radius:20px;background:linear-gradient(175deg,#e0e0df,#fafaf8 22%,#a3a4a5 42%,#f4f4f1 62%,#999a9c);box-shadow:0 1px 2px #40404799,inset 0 0 0 1px #70707870}
+.printer-slot i{position:absolute;inset:31% 7%;border-radius:10px;background:#201c20;box-shadow:0 1px 0 #fff9}
+.printer-slot::before,.printer-slot::after{content:"";position:absolute;top:42%;width:3px;height:3px;background:#626267;border-radius:100%;z-index:2}.printer-slot::before{left:3.1%}.printer-slot::after{right:3.1%}
+/* نافذة القص ثابتة والشريط وحده يتحرك: يبدأ مخفياً بالكامل فوق حافة الفتحة ثم يخرج منها */
+.paper-window{position:absolute;display:block;z-index:2;clip-path:inset(0);left:33.5%;top:26.7%;width:33%;height:63%;overflow:hidden;filter:drop-shadow(1px 3px 2px #0005)}
+.printed-paper{display:block;background:#ededeb;padding:4px 4px 0;transform:translateY(calc(-100% - 4px));will-change:transform}
+/* الصور لا تظهر قبل الضغط: الزرّ يطبعها مرة واحدة ثم تنتقل الدعوة إلى الرئيسية (PRINT_MS في script.js) */
+.cover.is-printing .printed-paper{animation:print-photos 4.2s cubic-bezier(.4,0,.25,1) both}
+.open-label{display:inline-block;font-family:var(--label);font-size:15px;font-weight:700;margin-top:18px;padding:9px 30px;border:1px solid #edddcacc;border-radius:999px;background:#ffffff14;transition:opacity .3s,background .2s;animation:open-pulse 2.4s ease-in-out infinite}
+.open-invitation:hover .open-label{background:#ffffff26}
+.cover.is-opening .open-label{opacity:0;animation:none}
+.cover.is-leaving{opacity:0;transform:scale(.965);pointer-events:none}
+.cover.is-leaving .printed-paper{animation-play-state:paused}
+@keyframes print-photos{0%{transform:translateY(calc(-100% - 4px))}20%,26%{transform:translateY(-76%)}46%,52%{transform:translateY(-51%)}72%,78%{transform:translateY(-26%)}100%{transform:translateY(0)}}
+@keyframes open-pulse{0%,100%{box-shadow:0 0 0 0 rgba(var(--paper-rgb, 243, 231, 213), 0.251)}50%{box-shadow:0 0 0 9px #f3e7d500}}
+
+/* ===== الشريط: أربع صور مربّعة تُوسَّط في إطارات عرضية (الوجوه أعلى الوسط) ===== */
+.photo-strip{display:flex;flex-direction:column;gap:3px;width:100%}
+.photo-cell{position:relative;display:block;width:100%;aspect-ratio:1.42;overflow:hidden;border:1px solid #a4a5a7;background:#d6d3d2}
+.photo-cell img,.polaroid-photo img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 25%}
+/* بلا صور: ورق فضي منقوش بالحروف والقلب والتاريخ — الطباعة تعمل كما هي */
+.photo-cell.is-blank,.polaroid-photo.is-blank{display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#fbfbf9,#e4e3e0 62%,#c9c8c5);color:#8b878b}
+.blank-mark{font-family:var(--script);font-size:clamp(14px,4.6vw,20px);line-height:1;direction:ltr;unicode-bidi:isolate;white-space:nowrap;text-shadow:0 1px 0 #fff}
+.blank-mark.is-date{font-family:var(--serif);font-size:clamp(8px,2.6vw,11px);font-weight:700;font-style:italic}
+.strip-card .blank-mark{font-size:3.4cqw}.strip-card .blank-mark.is-date{font-size:1.9cqw}
+.polaroid-photo .blank-mark{font-size:9cqw}
+.photo-date{display:block;text-align:center;color:#433b40;font-family:var(--serif);font-size:12px;font-weight:700;line-height:25px;direction:ltr;unicode-bidi:isolate}
+
+/* ===== الداخل ===== */
+.details{padding:42px 16px 58px;text-align:center;animation:open-keepsake 900ms both}
+.meet{margin:0 auto 26px}
+/* التركيز ينتقل إليه برمجياً لقارئات الشاشة — Safari يرسم حوله إطاراً أزرق */
+#meet-heading:focus{outline:0}
+.meet-kicker{font-family:var(--label);font-size:17px;font-weight:700;margin:0}
+.meet-venue{font-family:var(--script);font-size:clamp(42px,12.6vw,60px);line-height:1.3;margin:4px 0 8px;overflow-wrap:anywhere}
+.meet-date{font-size:18px;font-weight:700;margin:0}
+
+/* لوحة البطاقات: وحدات cqw تكبّر الخطوط مع عرض اللوحة فيبقى كل شيء في مكانه */
+.collage{position:relative;width:min(100%,390px);aspect-ratio:100/160;margin:0 auto 22px;container-type:inline-size;color:var(--ink)}
+.collage>*{position:absolute}
+.std-card,.postcard{background:var(--card);box-shadow:0 10px 18px #25000955,0 1px 2px #0003}
+.std-card::before,.postcard::before{content:"";position:absolute;inset:2.6cqw;border:1px solid #2f2826;pointer-events:none}
+.std-card{left:3%;top:1.25%;width:80%;aspect-ratio:1.45;transform:rotate(-3deg);z-index:1;margin:0}
+.std-invite{position:absolute;top:8%;right:8%;margin:0;text-align:right;font-family:var(--label);font-size:3.3cqw;font-weight:700;line-height:1.45}
+/* العنوان على يسار البطاقة: يمينها السفلي تغطّيه البولارويد */
+.std-title{position:absolute;left:8%;top:26%;width:84%;margin:0;font-family:var(--script);font-weight:400;line-height:1.05;text-align:left}
+.std-title span{display:block;font-size:15cqw}
+.std-title span:nth-child(2){margin-left:13cqw}
+.std-names{position:absolute;right:21%;bottom:7%;margin:0;padding:.4cqw 4.2cqw;border:1px solid #2f2826;border-radius:50%;transform:rotate(-7deg);font-family:var(--script);font-size:5cqw;line-height:1.6;white-space:nowrap;max-width:62%;overflow:hidden;text-overflow:ellipsis}
+.polaroid{left:67%;top:19.7%;width:32%;padding:2.4cqw 2.4cqw 8cqw;background:#fbfaf6;transform:rotate(7deg);z-index:3;box-shadow:0 10px 16px #25000966}
+.polaroid-photo{position:relative;display:block;width:100%;aspect-ratio:.86;overflow:hidden;background:#d6d3d2}
+.strip-card{left:-3%;top:35%;width:19%;padding:1.3cqw 1.3cqw 0;background:#eeede9;transform:rotate(-7deg);z-index:4;box-shadow:0 8px 14px #25000966}
+.strip-card .photo-strip{gap:.8cqw}
+.strip-card .photo-date{font-size:2.6cqw;line-height:6.4cqw}
+.polaroid:disabled,.strip-card:disabled{cursor:default}
+/* البطاقة البريدية: الختم يسار والنص يمين (مرآة الإنكليزية) */
+.postcard{left:11%;top:50%;width:87%;aspect-ratio:1.42;transform:rotate(1.5deg);z-index:2;margin:0;text-align:right}
+.post-held,.post-when,.post-venue{position:relative;margin:0;padding-right:12%;padding-left:27%}
+.post-held{padding-top:8%;font-family:var(--label);font-size:3cqw;font-weight:700}
+.post-when{margin-top:.8cqw;font-size:3.7cqw;font-weight:700;line-height:1.35}
+.post-time{display:block}
+.post-venue{font-size:3.7cqw;font-weight:700;line-height:1.35}
+.postmark{position:absolute;top:6%;left:3.5%;width:23%;color:#6f6966;opacity:.75;transform:rotate(-8deg) scaleX(-1);font-family:var(--serif);font-weight:700}
+.postmark text{transform:scaleX(-1);transform-box:fill-box;transform-origin:center}
+.post-lines{position:absolute;left:6%;right:12%;top:45%}
+.hand{margin:0;font-family:var(--handwriting);color:var(--hand);font-size:6.4cqw;line-height:1.35;border-bottom:1px solid #c3b9ab;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hand-sign{padding-left:18%}
+.post-formal{position:absolute;left:0;right:0;bottom:5.5%;margin:0;text-align:center;font-family:var(--label);font-size:3cqw;font-weight:700}
+.calla-lily{left:82%;top:67.5%;width:22%;transform:rotate(24deg);z-index:5;filter:drop-shadow(2px 6px 5px #25000966);pointer-events:none}
+.record{left:2%;top:85%;width:19%;aspect-ratio:1;transform:rotate(10deg);padding:0;z-index:6;filter:drop-shadow(1px 4px 3px #21091470)}
+.record-vinyl{position:absolute;inset:0;border-radius:50%;border:2px solid #141216;background:repeating-radial-gradient(circle at center,#242126 0 1px,#3d383c 1.5px 2px,#252227 2.5px 3px);display:grid;place-items:center}
+.record-label{width:62%;height:62%;border-radius:50%;display:grid;place-items:center;position:relative;background:#e6b8ac;box-shadow:inset 0 0 0 1px #b58c8299;color:#662c36}
+.record-monogram{font-family:var(--script);font-size:5.2cqw;line-height:1;white-space:nowrap;opacity:.75;transform:rotate(-15deg) translateY(-1.6cqw);direction:ltr;unicode-bidi:isolate}
+.play-icon{position:absolute;left:calc(50% - 8px);top:calc(50% - 2px);width:16px;height:16px;border-radius:100%;background:#6c3340;box-shadow:0 0 0 1px #f3d4c88a}
+.play-icon::after{content:"";position:absolute;left:6px;top:4px;border-left:6px solid #f7e9d9;border-top:4px solid transparent;border-bottom:4px solid transparent}
+.record[aria-pressed=true] .play-icon::after{left:4px;top:4px;width:8px;height:8px;border:0;border-left:3px solid #f7e9d9;border-right:3px solid #f7e9d9}
+.record[aria-pressed=true] .record-vinyl{animation:spin-record 8s linear infinite}
+.record[aria-pressed=true] .play-icon{animation:spin-record 8s linear infinite reverse}
+.record-caption{position:absolute;left:108%;top:50%;transform:translateY(-50%) rotate(-10deg);white-space:nowrap;color:var(--paper);font-family:var(--label);font-size:3.4cqw;font-weight:700}
+.photos-open:focus-visible,.polaroid:focus-visible{outline-color:var(--paper);outline-offset:3px}
+
+.event-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 auto 34px}
+.address-button{display:inline-block;min-width:150px;min-height:44px;padding:10px 28px;border:1px solid #edddcacc;color:inherit;text-decoration:none;font-family:var(--label);font-size:15px;font-weight:700;transition:background .2s}
+.address-button:hover{background:#f8e7d619}
+
+.countdown-section{margin:0 auto}
+.countdown-section h3{font-family:var(--script);font-size:30px;font-weight:400;line-height:1.4;margin:0 0 10px}
+.countdown{display:flex;justify-content:center;gap:12px;align-items:flex-start;font-variant-numeric:tabular-nums}
+.countdown>div{min-width:40px}.countdown>div:first-child{min-width:54px}
+.countdown span{font-size:36px;font-weight:600;line-height:1.1}
+.countdown b{font-size:28px;font-weight:400;line-height:1.1}
+.countdown small{display:block;font-family:var(--label);font-size:12px;margin-top:4px;font-weight:700}
+
+.film-section{margin-top:46px}
+.film-section h2{font-family:var(--script);font-size:36px;font-weight:400;line-height:1.4;margin:0 0 10px}
+.film-frame{width:min(91%,320px);aspect-ratio:981/1604;position:relative;margin:auto;filter:drop-shadow(0 8px 10px #23000a45)}
+.film-frame>img{width:100%;height:100%;object-fit:contain}
+.film-frame video{position:absolute;left:16%;top:13%;width:68%;height:auto;aspect-ratio:9/16;object-fit:cover;background:#292529;border:1px solid #a1a1a6;box-shadow:0 0 0 3px #d9d9de,0 0 0 4px #888991;border-radius:2px;pointer-events:none}
+
+/* ===== مزايا المحرّر: بطاقات ورقية كالتجميعة ===== */
+.sheet{position:relative;width:min(100%,390px);margin:0 auto 30px;padding:32px 28px;background:var(--card);color:var(--ink);box-shadow:0 10px 18px #25000955,0 1px 2px #0003}
+.sheet::before{content:"";position:absolute;inset:10px;border:1px solid #2f2826;pointer-events:none}
+.letter{transform:rotate(-.6deg)}.program{transform:rotate(.5deg)}.notes{transform:rotate(-.4deg)}
+.sheet-title{font-family:var(--script);font-size:32px;font-weight:400;line-height:1.4;margin:0 0 14px;color:var(--hand)}
+.letter-sub{font-family:var(--label);font-size:15px;font-weight:700;line-height:1.7;margin:0 0 12px}
+.letter-verse{font-size:18px;font-weight:700;line-height:1.9;margin:0 0 12px;color:var(--hand)}
+.letter-text{font-size:18px;line-height:1.95;margin:0}
+.families{display:flex;gap:18px;justify-content:center;margin-bottom:34px;padding-inline:22px}
+.family{flex:1 1 0;min-width:0}
+.family__label{display:block;font-family:var(--label);font-size:14px;font-weight:700;color:var(--hand);margin-bottom:6px}
+.family__names{font-size:16px;line-height:1.75;margin:0;overflow-wrap:anywhere}
+.tl-row{display:flex;gap:14px;align-items:baseline;justify-content:space-between;padding:9px 0;border-bottom:1px solid #c3b9ab;text-align:start}
+.tl-row:last-child{border-bottom:0}
+.tl-time{flex:none;font-family:var(--label);font-size:14px;font-weight:700;color:var(--hand)}
+.tl-title{flex:1;font-size:17px;line-height:1.6;text-align:end}
+.notes-list{list-style:none;margin:0;padding:0}
+.notes-list li{font-size:17px;line-height:1.8;padding:6px 0}
+.notes-list li::before{content:"♡";display:block;font-size:13px;line-height:1.2;color:var(--hand)}
+#da3wa-note{margin-bottom:12px}
+.closing-families{font-size:17px;font-weight:700;line-height:1.7;margin:6px 0 0}
+.closing-hashtag{font-family:var(--label);font-size:14px;font-weight:700;margin:6px 0 0;direction:ltr;unicode-bidi:isolate}
+.contact{margin-top:24px}
+.contact-label{display:block;font-family:var(--label);font-size:14px;font-weight:700;margin-bottom:10px}
+.contact-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+
+/* ===== «مرّروا للأسفل»: تظهر بعد الفتح وتختفي مع أول تمرير ===== */
+.scroll-cue{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:20;margin:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 18px 5px;border:1px solid #d9d9de80;border-radius:999px;background:#4d061599;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--paper);font-family:var(--label);font-size:14px;font-weight:700;line-height:1.3;white-space:nowrap;pointer-events:none;transform:translateX(-50%);transition:opacity .4s,transform .4s;box-shadow:0 6px 18px #23000a59}
+.scroll-cue svg{width:16px;height:16px;fill:none;stroke:#e4e4e8;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;animation:scroll-cue 1.45s ease-in-out infinite}
+.scroll-cue.is-hidden{opacity:0;transform:translate(-50%,10px)}
+@keyframes scroll-cue{50%{transform:translateY(4px)}}
+
+/* ===== أقسام المنصّة ===== */
+/* التقويم وتأكيد الحضور والفوتر تُحقن قبل </main> — لا تظهر تحت الغلاف، والسكربت ينقلها بعد الفيلم */
+#cover:not([hidden]) ~ :not(#details){display:none!important}
+/* الأسطوانة هي زرّ الموسيقى؛ زرّ المشغّل العائم مخفي */
+#da3wa-music{display:none!important}
+.platform-slot{margin-top:44px}.platform-slot:empty{display:none}
+#da3wa-cal .cal-title{color:var(--paper)!important;text-shadow:none!important;font-weight:400!important;font-size:34px!important}
+
+.details-footer{margin-top:36px}
+.formal{font-family:var(--script);font-size:clamp(28px,8vw,36px);line-height:1.45;margin:0 0 6px}
+.closing-names{font-size:42px;margin-top:18px}
+.back-button{display:block;min-height:44px;margin:30px auto 0;padding:12px 22px;font-family:var(--label);font-size:14px;font-weight:700}
+.back-button:hover{opacity:.65}
+
+/* ===== معرض الصور ===== */
+dialog{color:var(--paper);background:var(--wine);border:1px solid #d2c2bc80;box-shadow:0 20px 100px #1200088c;max-height:calc(100svh - 30px);overflow:auto;text-align:center}
+dialog::backdrop{background:#25020ac9;backdrop-filter:blur(5px)}
+.close-dialog{position:absolute;top:-3px;left:-6px;min-width:44px;min-height:44px;font-size:28px}
+.photo-viewer{width:calc(100% - 24px);max-width:530px;padding:14px 16px 12px;border:2px solid #aaaab1;box-shadow:0 0 0 3px #f0e8df50,0 20px 100px #1200088c}
+.photo-viewer-heading{position:relative;min-height:43px}
+.photo-viewer-heading h2{font-family:var(--script);font-weight:400;font-size:32px;margin:0;line-height:1.4}
+.photo-viewer #full-photo{display:block;width:100%;height:65svh;object-fit:contain;margin:8px auto 0;background:#420715;border:1px solid #cfccd290}
+.photo-navigation{display:flex;justify-content:space-between;align-items:center;padding-top:9px;gap:10px;font-family:var(--label);font-size:15px;font-weight:700}
+.photo-navigation button{min-height:44px;min-width:80px;padding:8px;font-weight:700}
+.photo-navigation button:hover{background:#f8e7d612}
+#photo-counter{white-space:nowrap}
+.no-script{text-align:center;padding:20px}
+
+/* ===== الكردية: جملة الدعوة ثلاثة أسطر وكلمتا العنوان أطول — العنوان أصغر وأدنى كي لا يتراكبا ===== */
+:root[lang="ckb"] .std-invite{font-size:2.8cqw;line-height:1.4}
+:root[lang="ckb"] .std-title{top:37%}
+:root[lang="ckb"] .std-title span{font-size:11cqw}
+:root[lang="ckb"] .std-title span:nth-child(2){margin-left:10cqw}
+:root[lang="ckb"] .hand{font-size:5.6cqw}
+
+/* ===== الإنكليزية: طابع بطاقات «Save the Date» كما في دعوة الـVIP ===== */
+:root[lang="en"]{--label:var(--serif)}
+:root[lang="en"] .eyebrow{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}
+:root[lang="en"] .names{font-size:clamp(42px,12.4vw,58px);line-height:1.25}
+:root[lang="en"] .open-label{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+:root[lang="en"] .sheet-title{font-size:36px;line-height:1.2}
+:root[lang="en"] .family__label,:root[lang="en"] .tl-time,:root[lang="en"] .contact-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+:root[lang="en"] .photo-date{font-size:12px;font-weight:600;font-style:italic;letter-spacing:.08em}
+:root[lang="en"] .meet-kicker{font-size:15px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+:root[lang="en"] .meet-venue{font-size:clamp(46px,14vw,66px);line-height:1.12;margin:6px 0 10px}
+:root[lang="en"] .meet-date{font-size:16px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+:root[lang="en"] .std-invite{font-size:2.6cqw;letter-spacing:.08em;line-height:1.3;text-transform:uppercase}
+:root[lang="en"] .std-title{top:21%;line-height:.86}
+:root[lang="en"] .std-title span{display:inline-block;font-size:19cqw}
+:root[lang="en"] .std-title span:nth-child(2){font-size:14cqw;margin-left:1cqw}
+:root[lang="en"] .std-title span:nth-child(3){display:block;font-size:19cqw;margin-left:15cqw}
+:root[lang="en"] .std-names{font-size:5.4cqw;line-height:1.5;padding:.6cqw 4.2cqw}
+:root[lang="en"] .postcard{text-align:left}
+:root[lang="en"] .post-held,:root[lang="en"] .post-when,:root[lang="en"] .post-venue{padding-left:12%;padding-right:27%;text-transform:uppercase;letter-spacing:.07em}
+:root[lang="en"] .post-held{font-size:2.3cqw;font-weight:600}
+:root[lang="en"] .post-when{margin-top:1.2cqw;font-size:3cqw;line-height:1.3}
+:root[lang="en"] .post-venue{font-size:3cqw;line-height:1.3}
+:root[lang="en"] .postmark{left:auto;right:3.5%;transform:rotate(-8deg)}
+:root[lang="en"] .postmark text{transform:none;letter-spacing:.8px}
+:root[lang="en"] .post-lines{left:12%;right:6%}
+:root[lang="en"] .hand{font-size:7cqw;line-height:1.1}
+:root[lang="en"] .hand-sign{padding-left:0;padding-right:22%}
+:root[lang="en"] .post-formal{font-size:2.4cqw;letter-spacing:.14em;text-transform:uppercase}
+:root[lang="en"] .record-caption{font-size:2.7cqw;letter-spacing:.14em;text-transform:uppercase}
+:root[lang="en"] .address-button{font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+:root[lang="en"] .countdown-section h3{font-family:var(--serif);font-size:16px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px}
+:root[lang="en"] .countdown small{font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+:root[lang="en"] .film-section h2{font-size:40px;line-height:1.3}
+:root[lang="en"] .formal{font-size:clamp(30px,8.6vw,40px);line-height:1.35}
+:root[lang="en"] .closing-names{font-size:46px;margin-top:20px}
+:root[lang="en"] .scroll-cue{font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+:root[lang="en"] .back-button{font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+:root[lang="en"] .close-dialog{left:auto;right:-6px}
+:root[lang="en"] .photo-navigation,:root[lang="en"] .photo-navigation button{font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+
+@keyframes open-keepsake{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes spin-record{to{transform:rotate(360deg)}}
+@media(min-width:700px){body{background:radial-gradient(ellipse at 50% 30%,#ffffff10,#00000059 85%),var(--wine)}.invitation{background:radial-gradient(ellipse at 50% 40%,#ffffff14,#0000000f 90%),var(--wine);box-shadow:0 0 120px #2b020c50;min-height:100svh}.cover{padding-top:48px;padding-bottom:48px}.details{padding-top:48px}}
+@media(max-height:740px){.cover{padding-top:25px;padding-bottom:25px}.cover-heading{margin-bottom:14px}.open-label{margin-top:12px}.eyebrow{font-size:14px;margin-bottom:6px}.cover .names{font-size:42px}.photo-date{font-size:10px;line-height:18px}.photo-viewer #full-photo{height:60svh}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.printed-paper{transform:translateY(calc(-100% - 4px))}.cover.is-printing .printed-paper{transform:translateY(0)}}

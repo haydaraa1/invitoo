@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice">
+<defs>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="70"/></filter>
+  <filter id="glow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="9"/></filter>
+  <filter id="hair"><feGaussianBlur stdDeviation=".9"/></filter>
+  <radialGradient id="vig" cx=".5" cy=".42" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient>
+</defs>
+<g filter="url(#soft)">
+  <path d="M1200 120C900 260 640 560 380 760S-80 1060-200 1180L-200 1460C40 1260 420 1060 700 860S1080 520 1260 420Z" fill="#ffffff" opacity=".2"/>
+  <path d="M1240 760C980 900 720 1100 460 1300S40 1640-160 1780L-160 1960C120 1820 500 1560 780 1360S1120 1060 1280 980Z" fill="#ffffff" opacity=".14"/>
+  <path d="M1180 -120C900 40 700 220 420 400S20 640-160 720L-160 860C120 760 460 560 720 380S1060 120 1220 40Z" fill="#000000" opacity=".34"/>
+  <path d="M1260 1300C1000 1440 760 1600 520 1760S180 1980 40 2060L380 2080C560 1940 820 1780 1040 1640S1260 1500 1320 1460Z" fill="#000000" opacity=".3"/>
+</g>
+<g fill="none" stroke-linecap="round">
+  <path d="M1140 380C860 520 560 760 300 1020S-40 1360-120 1460" stroke="#f3e2ae" stroke-width="16" opacity=".09" filter="url(#glow)"/>
+  <path d="M1140 380C860 520 560 760 300 1020S-40 1360-120 1460" stroke="#f6ead0" stroke-width="2.2" opacity=".5" filter="url(#hair)"/>
+  <path d="M1180 470C900 640 640 860 400 1100S40 1460-60 1600" stroke="#e8d39a" stroke-width="1.4" opacity=".35" filter="url(#hair)"/>
+  <path d="M1160 1040C940 1160 720 1320 520 1500S200 1800 80 1960" stroke="#f3e2ae" stroke-width="12" opacity=".07" filter="url(#glow)"/>
+  <path d="M1160 1040C940 1160 720 1320 520 1500S200 1800 80 1960" stroke="#f6ead0" stroke-width="1.8" opacity=".4" filter="url(#hair)"/>
+</g>
+<rect width="1080" height="1920" fill="url(#vig)"/>
+</svg>
