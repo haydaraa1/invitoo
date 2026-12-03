@@ -1,0 +1,391 @@
+/* «بجعة العنّاب» (قالب عامّ) — كولاجٌ عنّابي وعاجي على ورقٍ أبيض: ظرفٌ بدانتيل وبطانةٍ من نقش البجع، ختم شمع،
+   فاوانيا، بجعتان مخمليّتان، وقلب دانتيل. الكولاج مرسومٌ على عرض 720 وحدة (--u) فيبقى بنِسبه على كل شاشة.
+   ألوانه متغيّراتٌ في :root بالبادئة --bj-، يربطها link-template-colors.mjs فتتبع «ألوان القالب». */
+@font-face {
+  font-family: "Aldhabi";
+  src: url("./assets/shared/fonts-aldhabi.woff2") format("woff2");
+  font-display: swap;
+}
+:root {
+  --bj-paper: #fdfafc;
+  --bj-wine: #45151d;
+  --bj-wine-deep: #2e0c13;
+  --bj-wine-soft: #7a3a46;
+  --bj-ink: #3a1a20;
+  --bj-ink-soft: #6e4a50;
+  --bj-gold: #b39367;
+  --bj-cream: #ede3d8;
+  --bj-line: rgba(90, 30, 40, .28);
+  --bj-script: "Aldhabi", "Aref Ruqaa", serif;
+  --bj-title: "Aref Ruqaa", "Scheherazade New", serif;
+  /* شهرزاد للنصّ: أميري يزيح الحركات في سفاري iOS 26 */
+  --bj-text: "Scheherazade New", "Noto Naskh Arabic", serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--bj-paper); }
+body {
+  margin: 0;
+  font-family: var(--bj-text);
+  color: var(--bj-ink);
+  text-align: center;
+  background: var(--bj-paper);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+body.bj-locked { overflow: hidden; height: 100svh; }
+img { display: block; max-width: none; }
+p, h1, h2, ul, ol, figure { margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+a { color: inherit; }
+.bj-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+/* مشغّل المنصّة يعمل خلف الأسطوانة؛ زرّه العائم لا يظهر */
+#da3wa-music { display: none !important; }
+
+/* العرض كله عمودٌ واحد بعرض هاتف، ووحدة الكولاج جزءٌ من 720 من عرضه */
+#invite {
+  container-type: inline-size;
+  width: min(100%, 560px);
+  margin: 0 auto;
+  --u: calc(100cqw / 720);
+  overflow-wrap: anywhere;
+}
+.bj-locked #invite > :not(.bj-stage) { visibility: hidden; }
+
+/* ═══ الكولاج ═══ */
+/* الزنابق تخرج عن يسار الكولاج والباقة عن يمينه بوحدات: في صفحةٍ RTL كان سفاري يوسّع الصفحة بها فيظهر هامشٌ أبيض
+   يسار الشريط وما تحته. ما يفيض أفقياً وحده يُقصّ: الظرف في الدخولية يتوسّط الشاشة وقد يعلو أعلى الكولاج
+   (شعار الحروف فوقه)، فلا قصّ عمودي — وclip وحده يسمح بمحورين مختلفين */
+.bj-stage { position: relative; height: calc(1385 * var(--u)); overflow-x: clip; }
+.bj-stage > * { position: absolute; }
+.bj-i {
+  opacity: 0;
+  translate: 0 calc(16 * var(--u));
+  scale: .93;
+  transition: opacity .7s ease, translate .9s cubic-bezier(.2, .8, .25, 1), scale .9s cubic-bezier(.2, .8, .25, 1);
+  transition-delay: calc(var(--d, 0) * 95ms + 150ms);
+}
+.is-placed .bj-i { opacity: 1; translate: 0 0; scale: 1; }
+/* سمة height في الوسم تحجز المكان قبل التحميل؛ المقاس الفعلي من العرض */
+img.bj-i, .bj-i > img, .bj-env img { height: auto; }
+.bj-i > img, .bj-env-open, .bj-env-back, .bj-env-pocket, .bj-env-flap img, .bj-seal img { width: 100%; }
+
+/* الظرف: صندوقه 480×528 — اللسان المفتوح أعلاه (211)، والجسم تحته (317) */
+.bj-env {
+  left: calc(122 * var(--u));
+  top: calc(14 * var(--u));
+  width: calc(480 * var(--u));
+  height: calc(528 * var(--u));
+  z-index: 1;
+  transform-origin: 0 0;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.bj-env > * { position: absolute; left: 0; }
+/* اللسان المفتوح ينزل تحت حافّة الظهر بوحدة: الظهر فوقه يغطّي سطره الأخير فلا يظهر خطّ بين البطانتين */
+.bj-env-open { top: calc(1.5 * var(--u)); transform-origin: 50% 100%; transform: scaleY(0); }
+.bj-env-back { top: 40%; }
+/* البطانة: صورةٌ واحدة متّصلة من رأس اللسان المفتوح إلى قاع الجيب، مربّعها في إطار الظرف (paper.mjs) [30، 30، 940، 1070]
+   من 1000×1100 — اللسان 1000×440 والظهر 1000×660 تحته. كل نصفٍ يقصّها بثقب طبقته: الظهر بحافّتيه، واللسان بقناعه.
+   اللسان المفتوح أنزل بوحدةٍ ونصف من مكانه (فوق)، فصورته ترتفع بقدرها لتلتقي بنصفها في الظهر بلا عتبة */
+.bj-lining { width: 100%; overflow: hidden; }
+.bj-env .bj-lining > img { position: absolute; left: 3%; width: 94%; max-width: none; object-fit: cover; }
+.bj-lining--flap {
+  top: calc(1.5 * var(--u)); aspect-ratio: 900 / 396; transform-origin: 50% 100%; transform: scaleY(0);
+  -webkit-mask: url("./assets/lining-mask.png") 0 0 / 100% 100% no-repeat;
+  mask: url("./assets/lining-mask.png") 0 0 / 100% 100% no-repeat;
+}
+.bj-env .bj-lining--flap > img { top: calc(6.818% - 1.5 * var(--u)); height: 243.18%; }
+.bj-lining--back { top: 40%; aspect-ratio: 900 / 594; }
+.bj-env .bj-lining--back > img { top: -62.12%; height: 162.12%; }
+/* الجيب أعلى من الجسم بحاشية الدانتيل؛ ما فوق الجسم يُقصّ ما دام الظرف مغلقاً */
+.bj-env-pocket { top: 36.36%; clip-path: inset(5.7% 0 0 0); }
+.bj-env-flap { top: 40%; width: 100%; transform-origin: 50% 0; perspective: 1000px; }
+.bj-env-flap img { position: relative; }
+/* الاسمان بالواو سطراً واحداً على اللسان، يصغر حتى يسعه */
+.bj-env-names {
+  position: absolute;
+  inset: 7% 10% auto;
+  font: 400 calc(var(--bj-efs, 50) * var(--u))/1.2 var(--bj-script);
+  white-space: nowrap;
+  color: #ebdcc2;
+  text-shadow: 0 calc(2 * var(--u)) calc(3 * var(--u)) rgba(0, 0, 0, .4);
+  transition: opacity .35s ease;
+}
+.bj-seal {
+  left: 42.3%;
+  top: 66.5%;
+  width: 15.4%;
+  z-index: 3;
+  transition: transform .5s cubic-bezier(.3, 1.6, .5, 1);
+}
+.bj-seal img { width: 100%; }
+.bj-mono {
+  position: absolute;
+  inset: 52% 0 auto;
+  font: 700 calc(15 * var(--u))/1 "Times New Roman", "Scheherazade New", serif;
+  letter-spacing: .02em;
+  color: #c4b08d;
+  text-shadow: calc(-.6 * var(--u)) calc(-.6 * var(--u)) 0 rgba(255, 252, 240, .8), calc(.7 * var(--u)) calc(.8 * var(--u)) 0 rgba(110, 88, 56, .55);
+  direction: ltr;
+}
+.bj-mono i { font-style: normal; font-size: .82em; margin: 0 .06em; }
+.bj-deco { transition: opacity .5s ease; pointer-events: none; }
+.bj-deco--white { left: 64%; top: 30%; width: 42%; }
+.bj-deco--burg { left: -11%; top: 55%; width: 29%; }
+/* النصّ المقوّس: كل كلمةٍ span تدور حول مركز القوس (script.js arcText) فتبقى حروفها موصولة */
+.bj-arc { margin: 0; color: transparent; white-space: nowrap; }
+.bj-arc > span { position: absolute; left: 0; top: 0; white-space: nowrap; transform-origin: 50% 50%; }
+.bj-hint { left: -4%; top: 101%; width: 108%; height: 22%; font: 400 calc(29 * var(--u))/1 var(--bj-text); }
+.bj-hint > span { color: var(--bj-ink); }
+.bj-env.is-closed { cursor: pointer; }
+.bj-env.is-closed .bj-seal { animation: bj-breathe 2.4s ease-in-out infinite; }
+@keyframes bj-breathe { 50% { transform: scale(1.06); } }
+
+/* الفتح: اللسان المغلق ينقلب لأعلى (يختفي عند ٩٠°)، ثم يظهر وجهه الداخلي ببطانته واقفاً فوق الظرف */
+.bj-env.is-opening .bj-env-flap { transition: transform .55s cubic-bezier(.5, 0, .9, .4); transform: rotateX(90deg); }
+.bj-env.is-opening .bj-env-names { opacity: 0; }
+.bj-env.is-open .bj-env-flap { visibility: hidden; }
+.bj-env.is-open .bj-env-open, .bj-env.is-open .bj-lining--flap { transition: transform .6s cubic-bezier(.15, .7, .3, 1); transform: scaleY(1); }
+.bj-env.is-open .bj-env-pocket { clip-path: inset(0 0 0 0); }
+.bj-env.is-open .bj-deco { opacity: 0; }
+.bj-env.is-flying { transition: transform 1.25s cubic-bezier(.6, 0, .2, 1); }
+/* في مكانه بلا طبقةٍ خاصة: الختم يعلو زاوية البطاقة كما في المرجع، وبقية الظرف تحتها */
+.is-placed .bj-env:not(.is-flying) { z-index: auto; }
+.is-placed .bj-env:not(.is-flying) .bj-seal { z-index: 4; }
+
+/* الباقة فوق زاوية البطاقة */
+.bj-bouquet { left: calc(398 * var(--u)); top: calc(206 * var(--u)); width: calc(330 * var(--u)); z-index: 6; pointer-events: none; }
+
+/* بطاقة الدعوة */
+.bj-card { left: calc(326 * var(--u)); top: calc(366 * var(--u)); width: calc(398 * var(--u)); z-index: 3; }
+.bj-card-in {
+  position: absolute;
+  inset: 13.5% 11% 9%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(5 * var(--u));
+  color: var(--bj-ink);
+}
+/* سفاري يعطي سطراً في عمود flex ممركز (align-items:center) عرضَ محتواه كاملاً فلا يلتفّ ويخرج من البطاقة
+   (سطر دعوةٍ أو اسم قاعةٍ طويل على آيفون):
+   عرضٌ محدّد بعرض البطاقة لكل سطرٍ نصّي يجعله يلتفّ في كل محرّك */
+.bj-card-in > *, .bj-heart-in > *, .bj-rsvpcard-in > *, .bj-badge-in > *, .bj-story-in > *, .bj-banner-in > * { max-width: 100%; }
+.bj-card-in > p, .bj-badge-in > p, .bj-story-in > p, .bj-story-in > div, .bj-banner-names { width: 100%; }
+.bj-card-in > p, .bj-badge-in > p, .bj-banner-names { text-wrap: balance; }
+/* سطر الدعوة أضيق من البطاقة: ختم الشمع على زاويتها اليسرى، فالسطر الطويل («يتشرّفان بدعوتكم لمشاركتهما فرحة العمر») يلتفّ سطرين متوازنين بعيداً عنه */
+.bj-card-in > .bj-kicker { width: 80%; font: 700 calc(19 * var(--u))/1.5 var(--bj-text); color: var(--bj-ink-soft); }
+/* ارتفاعٌ صريح بنسبة viewBox (120×20): بـheight:auto كان سفاري يطويه صفراً، فيلتصق سطر الدعوة بالاسم الأول وتلمسه
+   صواعد الذهبي الطويلة («ط» في «مصطفى») */
+.bj-flourish { width: calc(80 * var(--u)); height: calc(13.4 * var(--u)); fill: none; stroke: var(--bj-gold); stroke-width: 1.6; margin: calc(2 * var(--u)) 0; flex: none; }
+.bj-names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font: 400 calc(var(--bj-fs, 92) * var(--u))/1.02 var(--bj-script);
+  color: #4a1a24;
+  max-width: 100%;
+  margin: calc(4 * var(--u)) 0;
+}
+.bj-names span { max-width: 100%; }
+.bj-amp { font-weight: 400; font-size: .72em; line-height: .8; color: var(--bj-gold); }
+.bj-heartrule { display: flex; align-items: center; gap: calc(8 * var(--u)); width: 62%; color: var(--bj-gold); font-size: calc(12 * var(--u)); }
+.bj-heartrule i { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--bj-gold)); }
+.bj-heartrule i:last-child { transform: scaleX(-1); }
+.bj-date { font: 700 calc(21 * var(--u))/1.45 var(--bj-text); color: var(--bj-ink); }
+.bj-time, .bj-addr { font: 400 calc(19 * var(--u))/1.45 var(--bj-text); color: var(--bj-ink-soft); }
+.bj-venue { font: 700 calc(20 * var(--u))/1.45 var(--bj-text); color: var(--bj-ink); }
+
+/* البيضاوي العنّابي وصورته */
+.bj-oval { left: calc(4 * var(--u)); top: calc(318 * var(--u)); width: calc(196 * var(--u)); z-index: 2; }
+.bj-oval .bj-photo, .bj-cream .bj-photo, .bj-rsvp-oval .bj-photo { position: absolute; border-radius: 50%; object-fit: cover; }
+.bj-oval .bj-photo { left: 14.5%; top: 11.5%; width: 71%; height: 77%; object-position: 50% 50%; }
+/* صورةٌ رفعها الزبون من محرّره لا تمرّ بتلوين المولّد: تقريبه بالفلتر كي لا تنشزّ عن عائلة الكولاج */
+.bj-photo.is-upload { filter: sepia(.22) saturate(.72) contrast(.95) brightness(1.03); }
+.bj-frame { position: relative; width: 100%; height: auto; }
+
+/* الأسطوانة */
+.bj-vinyl {
+  left: calc(198 * var(--u));
+  top: calc(452 * var(--u));
+  width: calc(168 * var(--u));
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  z-index: 4;
+  cursor: pointer;
+  filter: drop-shadow(0 calc(5 * var(--u)) calc(6 * var(--u)) rgba(40, 10, 16, .35));
+  -webkit-tap-highlight-color: transparent;
+}
+.bj-vinyl svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.bj-disc { transform-origin: 100px 100px; }
+.bj-vinyl.is-playing .bj-disc { animation: bj-spin 3.2s linear infinite; }
+@keyframes bj-spin { to { transform: rotate(360deg); } }
+.bj-vinyl-text { position: absolute; inset: 0; font: 400 calc(23 * var(--u))/1 var(--bj-script); pointer-events: none; }
+.bj-vinyl-text > span { color: #f4ece2; }
+.bj-play { fill: #120f10; }
+.bj-pause { fill: #120f10; display: none; }
+.bj-vinyl.is-playing .bj-play { display: none; }
+.bj-vinyl.is-playing .bj-pause { display: inline; }
+
+/* قلب البرنامج */
+.bj-heart { left: calc(26 * var(--u)); top: calc(528 * var(--u)); width: calc(280 * var(--u)); z-index: 5; rotate: -6deg; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+/* صندوق صورة القلب الشفاف يغطّي مركز الأسطوانة: كانت لمسة زرّ التشغيل تذهب إلى «البرنامج». القلب يلتقط اللمس من داخله وحده */
+.bj-heart { pointer-events: none; }
+.bj-heart-in { pointer-events: auto; position: absolute; inset: 22% 18% 30%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(6 * var(--u)); rotate: -8deg; }
+.bj-heart-in b { font: 400 calc(48 * var(--u))/1 var(--bj-script); color: var(--bj-ink); }
+.bj-heart-in u, .bj-rsvpcard-in u { font: 700 calc(17 * var(--u))/1.2 var(--bj-text); color: var(--bj-ink); text-underline-offset: .3em; }
+
+.bj-swan { z-index: 6; pointer-events: none; }
+.bj-swan--1 { left: calc(280 * var(--u)); top: calc(618 * var(--u)); width: calc(100 * var(--u)); }
+.bj-swan--2 { left: calc(410 * var(--u)); top: calc(990 * var(--u)); width: calc(118 * var(--u)); z-index: 8; }
+/* فوق زاوية القلب لا فوق سطور البطاقة: كانت أوراقها تغطّي نصف سطر القاعة الطويل («قاعة اليكانت | مطعم كرم بغدادي») */
+.bj-callas { left: calc(168 * var(--u)); top: calc(704 * var(--u)); width: calc(290 * var(--u)); z-index: 7; pointer-events: none; }
+
+/* ورقة الحكاية */
+.bj-story { left: calc(58 * var(--u)); top: calc(764 * var(--u)); width: calc(366 * var(--u)); z-index: 5; }
+.bj-story-in {
+  position: absolute;
+  inset: 14% 13% 10.5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: calc(9 * var(--u));
+  overflow: hidden;
+}
+.bj-story-title { display: flex; gap: calc(12 * var(--u)); align-items: flex-end; font: 400 calc(46 * var(--u))/1.1 var(--bj-script); color: var(--bj-ink); }
+.bj-story-title span:last-child { translate: 0 calc(14 * var(--u)); }
+.bj-verse { font: 700 calc(15 * var(--u))/1.6 var(--bj-text); color: var(--bj-wine-soft); }
+.bj-story-text { margin-top: calc(12 * var(--u)); font: 400 calc(var(--bj-st, 15.5) * var(--u))/1.62 var(--bj-text); color: var(--bj-ink); text-align: justify; text-align-last: center; }
+.bj-story-text p + p { margin-top: calc(9 * var(--u)); }
+.bj-sign { margin-top: auto; font: 400 calc(34 * var(--u))/1.2 var(--bj-script); color: var(--bj-ink); }
+
+/* بطاقة التأكيد */
+.bj-rsvpcard { left: calc(432 * var(--u)); top: calc(802 * var(--u)); width: calc(282 * var(--u)); z-index: 6; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.bj-rsvpcard-in { position: absolute; inset: 14% 14% 16%; display: flex; flex-direction: column; align-items: center; justify-content: center; rotate: 11deg; color: var(--bj-ink); }
+.bj-rsvpcard-in b { font: 700 calc(36 * var(--u))/1.15 var(--bj-title); }
+.bj-rsvpcard-in small { font: 400 calc(18 * var(--u))/1.6 var(--bj-text); color: var(--bj-ink-soft); margin: calc(2 * var(--u)) 0 calc(8 * var(--u)); }
+
+/* البيضاوي العاجي */
+.bj-cream { left: calc(414 * var(--u)); top: calc(1072 * var(--u)); width: calc(252 * var(--u)); z-index: 7; }
+.bj-cream .bj-photo { left: 13.5%; top: 12.5%; width: 73%; height: 75.5%; object-position: 50% 50%; }
+.bj-lilies { left: calc(-14 * var(--u)); top: calc(1030 * var(--u)); width: calc(104 * var(--u)); z-index: 6; pointer-events: none; }
+.bj-thanks { left: 0; right: 0; top: calc(1336 * var(--u)); font: 400 calc(30 * var(--u))/1.3 var(--bj-script); color: var(--bj-ink); z-index: 2; }
+
+/* ═══ الشريط ═══ */
+.bj-banner { position: relative; overflow: hidden; color: #fff; }
+/* الصورة كاملةً بنسبتها (٥:٤) لا شريطاً مقصوصاً: الاسمان والعدّاد على النهر في أعلاها، والعروسان تحتهما */
+.bj-banner > img { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; filter: saturate(.9) brightness(.85); }
+/* صورة العدّاد من المحرّر: تلوينٌ يقرّبها من الكولاج، وأغمق قليلاً كي يُقرأ الاسمان والعدّاد فوقها */
+.bj-banner > img.is-upload { filter: sepia(.22) saturate(.72) contrast(.95) brightness(.8); }
+.bj-banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 6, 10, .42), rgba(20, 6, 10, .08) 55%, rgba(20, 6, 10, .3)); }
+.bj-banner-in { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: calc(64 * var(--u)); gap: calc(14 * var(--u)); text-shadow: 0 1px 6px rgba(0, 0, 0, .45); }
+.bj-banner-names { font: 400 calc(64 * var(--u))/1.2 var(--bj-script); color: #fffaf3; padding: 0 6%; }
+.bj-count { display: flex; gap: calc(26 * var(--u)); }
+.bj-count div { display: flex; flex-direction: column; align-items: center; min-width: calc(70 * var(--u)); }
+.bj-count b { font: 400 calc(44 * var(--u))/1.1 var(--bj-text); color: #fffaf3; opacity: .92; }
+.bj-count span { font: 700 calc(16 * var(--u))/1.4 var(--bj-text); color: #f3e6d6; opacity: .85; }
+
+/* ═══ البرنامج ═══ */
+.bj-program { padding: calc(70 * var(--u)) calc(28 * var(--u)) calc(10 * var(--u)); }
+.bj-script-title { display: flex; align-items: center; justify-content: center; gap: calc(10 * var(--u)); font: 400 calc(46 * var(--u))/1.3 var(--bj-script); color: var(--bj-ink); }
+.bj-script-title img { width: calc(64 * var(--u)); height: auto; opacity: .55; filter: grayscale(.4); }
+.bj-script-title--sm { font-size: calc(38 * var(--u)); }
+.bj-badges { list-style: none; margin-top: calc(34 * var(--u)); }
+.bj-badge { position: relative; width: calc(330 * var(--u)); margin-inline-start: calc(20 * var(--u)); }
+.bj-badge:nth-child(even) { margin-inline-start: calc(314 * var(--u)); }
+.bj-badge + .bj-badge { margin-top: calc(-30 * var(--u)); }
+.bj-badge > img { width: 100%; height: auto; }
+.bj-badge-in { position: absolute; inset: 33% 16% 13%; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: calc(3 * var(--u)); color: var(--bj-ink); }
+.bj-badge-time { font: 700 calc(27 * var(--u))/1.15 var(--bj-text); }
+.bj-badge-sprig { width: calc(46 * var(--u)); height: auto; fill: none; stroke: var(--bj-wine-soft); stroke-width: 1.4; }
+.bj-badge-icon { width: calc(104 * var(--u)); height: calc(68 * var(--u)); fill: none; stroke: #6b2a35; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.bj-badge-title { font: 700 calc(19 * var(--u))/1.35 var(--bj-text); }
+.bj-badge-foot { font: 400 calc(11 * var(--u))/1.2 var(--bj-text); color: var(--bj-ink-soft); }
+.bj-heart-ic { display: block; width: 1em; height: .9em; fill: currentColor; margin: 0 auto; }
+.bj-badge-foot .bj-heart-ic { color: var(--bj-wine-soft); margin-bottom: .15em; }
+/* خيطٌ ملتفّ من شارةٍ إلى التي تليها */
+/* الشارات تتعرّج: الأولى يميناً (RTL) فخيطها ينزل يساراً إلى رأس التي تليها، والثانية يساراً فخيطها ينزل يميناً */
+.bj-link { position: absolute; top: 74%; width: calc(250 * var(--u)); height: calc(140 * var(--u)); fill: none; stroke: #2e1a1d; stroke-width: 1.6; overflow: visible; z-index: -1; }
+.bj-badge:nth-child(odd) .bj-link { right: 58%; transform: scaleX(-1); }
+.bj-badge:nth-child(even) .bj-link { left: 58%; }
+.bj-link path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.2s ease .3s; }
+.bj-badge.in .bj-link path { stroke-dashoffset: 0; }
+.bj-dance { padding: calc(40 * var(--u)) 8% calc(20 * var(--u)); font: 400 calc(46 * var(--u))/1.45 var(--bj-script); color: var(--bj-ink); }
+
+/* ═══ تأكيد الحضور ═══ */
+.bj-rsvp { padding: calc(30 * var(--u)) 0 0; scroll-margin-top: 10px; }
+.bj-rsvp-oval { position: relative; width: calc(470 * var(--u)); margin: 0 auto; }
+.bj-rsvp-oval .bj-photo { left: 14.5%; top: 11.5%; width: 71%; height: 77%; object-position: 50% 50%; }
+.bj-rsvp-title { margin-top: calc(26 * var(--u)); font: 700 calc(60 * var(--u))/1.35 var(--bj-title); color: var(--bj-wine-deep); }
+.bj-rsvp-sub { padding: 0 8%; font: 400 calc(42 * var(--u))/1.5 var(--bj-script); color: var(--bj-ink); }
+#rsvpSlot #da3wa-rsvp { padding-top: calc(18 * var(--u)); }
+
+/* ═══ الورقة الأخيرة ═══ */
+.bj-sheet { margin: calc(30 * var(--u)) calc(22 * var(--u)) calc(30 * var(--u)); padding: calc(40 * var(--u)) calc(30 * var(--u)) calc(30 * var(--u)); background: var(--bj-cream); border-radius: calc(26 * var(--u)); box-shadow: 0 calc(10 * var(--u)) calc(26 * var(--u)) rgba(60, 20, 28, .14); }
+.bj-block + .bj-block, .bj-save + .bj-block { margin-top: calc(36 * var(--u)); padding-top: calc(30 * var(--u)); border-top: 1px solid var(--bj-line); }
+.bj-line { font: 400 calc(23 * var(--u))/1.6 var(--bj-text); }
+.bj-line--strong { font-weight: 700; }
+.bj-soft { font: 400 calc(19 * var(--u))/1.6 var(--bj-text); color: var(--bj-ink-soft); }
+.bj-save { margin-top: calc(20 * var(--u)); }
+.bj-venue-photo { width: 100%; height: auto; border-radius: calc(14 * var(--u)); margin: calc(10 * var(--u)) 0; }
+.bj-mapframe { margin-top: calc(14 * var(--u)); border-radius: calc(14 * var(--u)); overflow: hidden; border: 1px solid var(--bj-line); }
+.bj-mapframe iframe { display: block; width: 100%; height: calc(260 * var(--u)); border: 0; }
+.bj-map { display: inline-block; margin-top: calc(16 * var(--u)); padding: calc(10 * var(--u)) calc(26 * var(--u)); border-radius: 999px; background: var(--bj-wine); color: #fbf3ea; text-decoration: none; font: 700 calc(19 * var(--u))/1.4 var(--bj-text); }
+.bj-notes ul { list-style: none; }
+.bj-notes li { font: 400 calc(21 * var(--u))/1.7 var(--bj-text); }
+.bj-notes li + li { margin-top: calc(6 * var(--u)); }
+.bj-contact { display: flex; justify-content: center; gap: calc(12 * var(--u)); font: 400 calc(21 * var(--u))/1.8 var(--bj-text); }
+.bj-contact a { text-decoration: none; font-weight: 700; color: var(--bj-wine); }
+.bj-end { padding: calc(40 * var(--u)) calc(22 * var(--u)) 0; }
+.bj-closing-note { font: 400 calc(40 * var(--u))/1.4 var(--bj-script); color: var(--bj-ink); }
+.bj-families { margin-top: calc(10 * var(--u)); font: 700 calc(20 * var(--u))/1.6 var(--bj-text); color: var(--bj-ink-soft); }
+.bj-hash { margin-top: calc(8 * var(--u)); font: 400 calc(18 * var(--u))/1.6 var(--bj-text); color: var(--bj-wine-soft); }
+
+/* الظهور مع التمرير */
+[data-reveal] { opacity: 0; translate: 0 calc(20 * var(--u)); transition: opacity .8s ease, translate .9s cubic-bezier(.2, .8, .25, 1); }
+[data-reveal].in { opacity: 1; translate: 0 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bj-i, [data-reveal], .bj-env, .bj-env * { transition: none !important; animation: none !important; }
+  .bj-vinyl.is-playing .bj-disc { animation: none; }
+}
+
+/* ═══ «ترتيب الواجهة التقليدي» (heroVerseFirst) — محصورٌ بـhtml.da3wa-intro-on، فالدعوة بدونه كما كانت ═══
+   المنصّة تبني الآية ← التشرّف ← العائلتين ← الدعوة داخل [data-da3wa-intro] في بطاقة الدعوة، قبل سطر الدعوة (#kicker)
+   الذي يختفي حين تُكتب العائلتان. البطاقة صغيرةٌ في الكولاج، فالكلام بوحدة الكولاج (--u) بحجم سطر الدعوة نفسه،
+   والاسمان سطراً واحداً، والقاعة وعنوانها يُطويان من البطاقة (لهما قسم «المكان» تحت). fit() يصغّر الاسمين حتى تتّسع البطاقة */
+html.da3wa-intro-on .bj-card-in { inset: 12.5% 10% 8.5%; gap: calc(3 * var(--u)); }
+html.da3wa-intro-on .bj-card-in > [data-da3wa-intro] {
+  --di-accent: var(--bj-gold);
+  --di-verse-color: var(--bj-wine-soft);
+  --di-font: var(--bj-text);
+  --di-verse-size: calc(18.5 * var(--u));
+  --di-text-size: calc(18.5 * var(--u));
+  --di-fam-size: calc(17 * var(--u));
+  width: 100%;
+  color: var(--bj-ink);
+}
+html.da3wa-intro-on .bj-card-in .da3wa-intro { margin-bottom: 0; }
+html.da3wa-intro-on .bj-card-in .da3wa-intro__verse { line-height: 1.7; }
+html.da3wa-intro-on .bj-card-in .da3wa-intro__verse::after { width: calc(70 * var(--u)); height: 1px; margin-top: calc(4 * var(--u)); }
+html.da3wa-intro-on .bj-card-in .da3wa-intro__lead { margin-top: calc(5 * var(--u)) !important; line-height: 1.4; }
+html.da3wa-intro-on .bj-card-in .da3wa-intro__fams { margin: calc(4 * var(--u)) 0 0; gap: 0 calc(5 * var(--u)); }
+html.da3wa-intro-on .bj-card-in .da3wa-intro__fams p { font-weight: 700; line-height: 1.35; }
+html.da3wa-intro-on .bj-card-in > .bj-venue, html.da3wa-intro-on .bj-card-in > .bj-addr, html.da3wa-intro-on .bj-card-in > .bj-flourish--end { display: none; }
+html.da3wa-intro-on .bj-card-in > .bj-flourish { margin: 0; }
+html.da3wa-intro-on .bj-names {
+  flex-flow: row wrap;
+  justify-content: center;
+  align-items: baseline;
+  column-gap: .18em;
+  margin: calc(2 * var(--u)) 0;
+  /* fit() يقيس كل اسمٍ وحده: بسطرٍ واحد يُسقَّف الحجم كي لا يبلغ الاسمان معاً البجعة على حافة البطاقة */
+  font-size: calc(min(var(--bj-fs, 92), 62) * var(--u));
+  line-height: 1.15;
+}
+html.da3wa-intro-on .bj-names .bj-amp { line-height: 1; }
