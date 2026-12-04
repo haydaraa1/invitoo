@@ -527,7 +527,7 @@
       "title": "Graduation 10",
       "category": "تخرج",
       "description": "",
-      "thumbnail": "",
+      "thumbnail": "templates/wedding-10/thumbnail.webp",
       "preview": "templates/graduation-10/index.html",
       "price": 20000,
       "active": true,
