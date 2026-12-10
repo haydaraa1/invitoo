@@ -1,10 +1,39 @@
 {
   "rewrites": [
-    { "source": "/i/:slug", "destination": "/invitation.html" },
-    { "source": "/admin", "destination": "/admin.html" }
+    {
+      "source": "/i/:slug",
+      "destination": "/invitation.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/admin.html"
+    }
   ],
   "headers": [
-    { "source": "/admin.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
-    { "source": "/site-data.json", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+    {
+      "source": "/admin.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/site-data.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/templates/:slug",
+      "destination": "/templates/:slug/",
+      "permanent": true
+    }
   ]
 }
