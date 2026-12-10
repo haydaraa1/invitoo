@@ -1,0 +1,495 @@
+/* قالب «ريم» — من دعوة «دار الرّيم» بصورة واجهةٍ جديدة: بيتٌ زجاجي بورده الأبيض، وأريكة مذهّبة على منصّة، وغزالٌ
+   صغير على أرضيته. لوحته من الصورة وباب الدخول: أخضر الباب المطليّ، عاج الورد الأبيض، ذهب الأريكة، ونور
+   البيت ساقطاً على الورق من خلال قضبان نافذته. متغيّراته بـ--rm- فتتبع «ألوان القالب» وحدها. */
+:root {
+  --rm-door: #4e5b41;
+  --rm-door-deep: #3d4834;
+  --rm-leaf: #2f3a26;
+  --rm-moss: #68694c;
+  --rm-brass: #b8955a;
+  --rm-rose: #8f7442;
+  --rm-frame: #f6eee0;
+  --rm-glass: #fffdf8;
+  --rm-sun: #faf4ec;
+  --rm-names: "Gulzar", "Noto Naskh Arabic", serif;
+  --rm-text: "Markazi Text", "Noto Naskh Arabic", serif;
+  --rm-w: min(100vw, 500px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--rm-door-deep); }
+body {
+  margin: 0;
+  font-family: var(--rm-text);
+  font-size: 22px;
+  line-height: 1.7;
+  color: var(--rm-leaf);
+  text-align: center;
+  background: var(--rm-door-deep);
+  -webkit-font-smoothing: antialiased;
+}
+body.rm-locked { overflow: hidden; height: 100svh; }
+img, video, canvas { display: block; max-width: 100%; }
+p, h1, h2, ul, ol { margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+a { color: inherit; }
+
+/* ═══ الدخول ═══ */
+.rm-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  cursor: pointer;
+  background: #6c6f52;
+  outline: none;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity .5s ease;
+}
+.rm-stage {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: min(100%, 56.25vh);
+  transform: translateX(-50%);
+  overflow: hidden;
+}
+/* الملصق خلفية الغلاف الذي يحمل الفيديو، لا سمة الفيديو وحدها: سفاري يُسقط poster لحظة التشغيل قبل أن
+   يجهز أول إطار، فتومض خلفية الصفحة. والفيديو يُعرض كما هو بلا زوم، والدقّة هزّة نزول لا تكبير */
+.rm-film {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: url("assets/door.webp") center / cover no-repeat;
+  transition: transform .09s ease-out;
+}
+.rm-film video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.rm-gate.is-knocked .rm-film { transform: translateY(2px); }
+.rm-light {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, #fffdf6 0 36%, #fff6e4 72%, var(--rm-sun) 100%);
+}
+.rm-gate.is-playing .rm-light { animation: rm-bloom 7.2s linear forwards; }
+@keyframes rm-bloom {
+  0%, 90% { opacity: 0; }
+  100% { opacity: 1; }
+}
+.rm-knocks {
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(env(safe-area-inset-bottom) + 7vh + var(--bar, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+  pointer-events: none;
+  transition: opacity .4s;
+}
+.rm-hint {
+  padding: 6px 26px 8px;
+  border-radius: 999px;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #fff4dd;
+  background: rgba(var(--rm-door-deep-rgb, 61, 72, 52), 0.92);
+  box-shadow: 0 0 0 1px rgba(214, 178, 110, .85), 0 8px 24px rgba(36, 42, 24, .34);
+  animation: rm-call 2.4s ease-in-out infinite;
+}
+@keyframes rm-call {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(214, 178, 110, .85), 0 0 0 0 rgba(214, 178, 110, .55); }
+  55% { box-shadow: 0 0 0 1px rgba(214, 178, 110, .85), 0 0 0 12px rgba(214, 178, 110, 0); }
+}
+.rm-dots { display: flex; gap: 13px; }
+.rm-dots i {
+  width: 14px;
+  height: 14px;
+  border: 1.6px solid #fff4dd;
+  border-radius: 50%;
+  background: rgba(var(--rm-door-deep-rgb, 61, 72, 52), 0.7);
+  box-shadow: 0 2px 8px rgba(36, 42, 24, .45);
+  transition: background-color .18s;
+}
+.rm-dots i.is-hit { background: #e3bf7a; }
+.rm-gate.is-opening .rm-knocks { opacity: 0; }
+.rm-gate.is-opening .rm-hint { animation: none; }
+/* أثر الدقّة في موضع الإصبع */
+.rm-ring {
+  position: fixed;
+  z-index: 41;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border: 2px solid #fff4dd;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: rm-ring .7s ease-out forwards;
+}
+@keyframes rm-ring {
+  from { opacity: .95; transform: scale(.4); }
+  to { opacity: 0; transform: scale(3.2); }
+}
+body.is-landed .rm-gate { opacity: 0; pointer-events: none; }
+.rm-gate:focus-visible .rm-hint { outline: 2px solid #fff4dd; outline-offset: 3px; }
+
+/* على الشاشة العريضة الباب عمودٌ، وجانباه طلاء الباب نفسه */
+@media (min-aspect-ratio: 3 / 4) {
+  .rm-gate { background: var(--rm-door-deep); }
+}
+
+/* ═══ الصفحة ═══ */
+#invite {
+  position: relative;
+  width: var(--rm-w);
+  margin-inline: auto;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  background: var(--rm-sun);
+  box-shadow: 0 0 60px rgba(24, 30, 16, .4);
+}
+
+/* ═══ الواجهة: الصورة وحدها بلا خلفية، والأسماء وجملها عليها مباشرة ═══ */
+.rm-hero { position: relative; background: var(--rm-sun); }
+.rm-photo { position: relative; overflow: hidden; }
+.rm-photo img { width: 100%; height: auto; }
+.rm-rays {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--rm-w) * 1.32);
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+  background:
+    linear-gradient(112deg, transparent 28%, rgba(255, 244, 205, .75) 36%, transparent 45%),
+    linear-gradient(104deg, transparent 44%, rgba(255, 244, 205, .85) 52%, transparent 62%),
+    linear-gradient(96deg, transparent 58%, rgba(255, 244, 205, .6) 64%, transparent 72%);
+  animation: rm-breathe 7s ease-in-out infinite alternate;
+}
+@keyframes rm-breathe {
+  from { opacity: .35; }
+  to { opacity: 1; }
+}
+#petals { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero__content {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  padding: calc(env(safe-area-inset-top) + 26px) 18px 0;
+  color: #fff8ea;
+  text-shadow: 0 1px 2px rgba(24, 30, 14, .6), 0 2px 18px rgba(24, 30, 14, .62);
+}
+/* ظلٌّ زيتوني على الصورة نفسها، لا خلفية: يتبع طول الكتابة فلا يخرج منه اسمٌ طويل أو شعار */
+.hero__content::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -96px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(rgba(42, 36, 18, .7), rgba(42, 36, 18, .58) 46%, rgba(42, 36, 18, .34) 74%, transparent);
+}
+.rm-names {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: .3em;
+  white-space: nowrap;
+  font: 400 var(--rm-fs, clamp(56px, 17.4vw, 78px))/1.7 var(--rm-names);
+  color: #fffaf0;
+}
+.rm-names.is-wrap { flex-direction: column; align-items: center; gap: 0; line-height: 1.6; }
+.rm-names .rm-amp { font: 400 .62em/1 var(--rm-text); color: #f3d596; }
+/* تتبع عرض الشاشة كالصورة نفسها: بحجمٍ ثابت تزيد الأسطر على الجوال الصغير فينزل التاريخ على رأس الغزال */
+.rm-sub { margin-top: 4px; font-size: clamp(22px, 6.67vw, 28px); line-height: 1.4; text-wrap: balance; }
+.rm-hero-date {
+  margin-top: 2px;
+  font-size: clamp(21px, 6.4vw, 27px);
+  font-weight: 600;
+  line-height: 1.4;
+  color: #f8e2b4;
+}
+.rm-hero.is-uploaded .rm-rays { display: none; }
+
+/* ترتيب الواجهة التقليدي: الكلام فوق الأسماء، فتصغر الأسماء قليلاً كي يبقى الكلّ أعلى الصورة */
+.rm-intro { margin-bottom: 4px; }
+/* الآية وحدها في الأعلى بخطٍّ قرآني أصغر، يفصلها عن الكلام تحتها خطٌّ ذهبي قصير */
+.rm-intro-verse { font: 400 clamp(16px, 4.8vw, 20px)/1.95 "Amiri Quran", "Amiri", var(--rm-text); color: #f8e2b4; text-wrap: balance; }
+.rm-intro-verse::after { content: ""; display: block; width: 96px; height: 2px; margin: 12px auto 0; background: linear-gradient(90deg, transparent, #f3d596 30%, #f3d596 70%, transparent); }
+.rm-intro-lead { margin-top: 16px; font-size: clamp(19px, 5.6vw, 23px); line-height: 1.45; text-wrap: balance; }
+.rm-intro-families { display: grid; grid-template-columns: auto auto auto; justify-content: center; align-items: center; gap: 4px 8px; margin: 14px -8px 0; }
+.rm-intro-families.is-single { grid-template-columns: 1fr; }
+.rm-intro-families p { font-size: clamp(15px, 4.5vw, 20px); font-weight: 600; line-height: 1.45; white-space: pre-line; text-wrap: balance; }
+.rm-intro-and { font-size: clamp(18px, 5.2vw, 22px); color: #f3d596; }
+.rm-hero.is-verse-first .rm-names { margin-top: 12px; font-size: var(--rm-fs, clamp(40px, 12vw, 56px)); line-height: 1.5; }
+
+/* هبوط الواجهة بعد الباب: كل شيء يظهر في مكانه بلا حركة كاميرا */
+body:not(.is-landed) .hero__content > * { opacity: 0; }
+.hero__content > * { transition: opacity .6s ease .15s; }
+
+/* ═══ الغرفة: ورقٌ يسقط عليه ضوء النافذة من خلال قضبانها ═══ */
+.rm-room {
+  position: relative;
+  background: var(--rm-sun) url("assets/sunlight.webp") center top / 100% auto no-repeat;
+}
+.rm-title { font: 400 33px/1.9 var(--rm-names); color: var(--rm-door); }
+
+/* ═══ لوحة الدعوة: النافذة ═══ */
+.rm-letter { padding: 42px 16px 52px; }
+.rm-window { --rm-bar: calc((var(--rm-w) - 32px) * .03); position: relative; }
+.rm-head { position: relative; padding-top: 1px; }
+.rm-fan { width: 100%; height: auto; }
+.rm-vines { position: absolute; inset: -3.4% 0 auto; width: 100%; height: auto; pointer-events: none; }
+.rm-panes {
+  margin-top: -1px;
+  border: solid var(--rm-frame);
+  border-width: 0 var(--rm-bar) var(--rm-bar);
+  background: var(--rm-glass);
+  box-shadow: 0 0 0 1px #c4a974, 0 16px 34px rgba(120, 82, 44, .16);
+}
+.rm-pane { padding: 20px 20px 22px; }
+.rm-pane + .rm-pane { border-top: 7px solid var(--rm-frame); box-shadow: inset 0 1px 0 #d9c196; }
+.rm-verse { font-size: 26px; font-weight: 600; line-height: 1.55; color: var(--rm-door); text-wrap: balance; }
+.rm-poem { font-size: 24px; line-height: 1.6; text-wrap: pretty; }
+.rm-poem p { margin: 0; }
+.rm-poem p + p { margin-top: 10px; }
+.rm-person b {
+  display: block;
+  font: 400 clamp(40px, 12vw, 52px)/1.78 var(--rm-names);
+  color: var(--rm-leaf);
+}
+.rm-person small {
+  display: block;
+  font-size: 21px;
+  line-height: 1.5;
+  color: var(--rm-moss);
+}
+.rm-couple-amp {
+  display: block;
+  margin: 6px 0 2px;
+  font: 400 26px/1 var(--rm-text);
+  color: var(--rm-brass);
+}
+
+/* ═══ العدّاد: ألواح الباب المطليّ ═══ */
+.rm-door {
+  padding: 34px 18px 40px;
+  background: linear-gradient(174deg, var(--rm-door) 40%, var(--rm-door-deep));
+}
+.rm-door .rm-title { color: #fbf0dc; padding-bottom: 12px; }
+.rm-panels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.rm-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 3 / 4.1;
+  border-radius: 3px;
+  color: #fbf0dc;
+  background: linear-gradient(160deg, #5b6a4d, #485540);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .1),
+    inset 0 0 0 6px #4b5840,
+    inset 0 0 0 7px rgba(24, 30, 16, .45),
+    inset 2px 3px 0 8px rgba(255, 255, 255, .06),
+    0 3px 7px rgba(20, 26, 12, .4);
+}
+.rm-panel b { font-size: clamp(32px, 10vw, 42px); font-weight: 600; line-height: 1.1; }
+.rm-panel span { font-size: 20px; line-height: 1.3; color: #d9cfa8; }
+
+/* ═══ التفاصيل ═══ */
+.rm-details { padding: 44px 20px 50px; }
+#program, #notes, #contact { margin-top: 42px; }
+/* الموعد بثلاثة ألواح كنافذة الصورة: قوسٌ أعلى في الوسط وجناحان، ولكلٍّ إطاره */
+.rm-date {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr 1fr;
+  align-items: end;
+  max-width: 350px;
+  margin: 8px auto 12px;
+  filter: drop-shadow(0 10px 14px rgba(120, 82, 44, .14));
+}
+.rm-date-side, .rm-date-day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 7px solid var(--rm-frame);
+  background: var(--rm-glass);
+  box-shadow: 0 0 0 1px #c4a974;
+}
+.rm-date-side { min-height: 104px; padding: 4px; font-size: 22px; font-weight: 600; line-height: 1.3; color: var(--rm-door); text-wrap: balance; }
+.rm-date-day {
+  position: relative;
+  z-index: 1;
+  min-height: 158px;
+  margin-inline: -1px;
+  padding-top: 16px;
+  border-radius: 50% 50% 0 0 / 38% 38% 0 0;
+  font-size: 66px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--rm-door);
+}
+.rm-line { font-size: 25px; line-height: 1.5; }
+.rm-soft { font-size: 22px; line-height: 1.5; color: var(--rm-moss); }
+.rm-sprig { width: min(78%, 300px); height: auto; margin: 30px auto 12px; }
+.rm-venue { font-size: 28px; font-weight: 600; line-height: 1.4; color: var(--rm-door); text-wrap: balance; }
+.rm-mapframe {
+  overflow: hidden;
+  width: 100%;
+  max-width: 350px;
+  aspect-ratio: 1;
+  margin: 14px auto 0;
+  border: 8px solid var(--rm-frame);
+  border-radius: 50% 50% 6px 6px / 34% 34% 6px 6px;
+  background: #efe3cc;
+  box-shadow: 0 0 0 1px #c4a974;
+}
+/* ملصق «فتح في الخرائط» أعلى الإطار يقصّه القوس، وزرّ الخريطة تحته يؤدّي عمله: يُرفع الإطار فوق الحافة */
+.rm-mapframe iframe { display: block; width: 100%; height: calc(100% + 64px); margin-top: -64px; border: 0; }
+.rm-map {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 6px 26px 8px;
+  border-radius: 999px;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #fff4dd;
+  text-decoration: none;
+  background: var(--rm-door);
+  box-shadow: inset 0 0 0 1px rgba(214, 178, 110, .8);
+}
+.rm-map:focus-visible, .rm-scroll:focus-visible, .rm-contact a:focus-visible { outline: 2px solid var(--rm-door); outline-offset: 3px; }
+
+.rm-program { list-style: none; max-width: 350px; margin: 8px auto 0; background: var(--rm-frame); padding: 7px; box-shadow: 0 0 0 1px #c4a974; }
+.rm-program li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: baseline;
+  padding: 10px 14px;
+  background: var(--rm-glass);
+  text-align: start;
+}
+.rm-program li + li { margin-top: 5px; }
+.rm-program b { font-size: 24px; font-weight: 600; line-height: 1.35; color: var(--rm-door); }
+.rm-program span { font-size: 22px; line-height: 1.35; color: var(--rm-moss); white-space: nowrap; }
+
+.rm-notes ul {
+  list-style: none;
+  max-width: 350px;
+  margin: 8px auto 0;
+  padding: 6px 18px;
+  border: 7px solid var(--rm-frame);
+  background: var(--rm-glass);
+  box-shadow: 0 0 0 1px #c4a974;
+}
+.rm-notes li { padding-block: 10px; font-size: 24px; line-height: 1.5; text-wrap: balance; }
+.rm-notes li + li { border-top: 1px solid #e0cfae; }
+
+.rm-contact { font-size: 24px; line-height: 1.6; }
+.rm-contact span:not(:empty)::after { content: ": "; }
+.rm-contact a { color: var(--rm-door); font-weight: 600; text-decoration: none; }
+
+#rsvpSlot { margin-top: 38px; }
+#rsvpSlot:empty { display: none; }
+
+.rm-end { margin-top: 10px; }
+.rm-end .rm-sprig { margin-top: 18px; }
+.rm-closing { font: 400 30px/1.8 var(--rm-names); color: var(--rm-door); white-space: pre-line; text-wrap: balance; }
+.rm-families { margin-top: 10px; font-size: 23px; line-height: 1.6; color: var(--rm-moss); white-space: pre-line; text-wrap: balance; }
+
+/* ═══ «مرّر للأسفل»: في أسفل الشاشة الأولى من الواجهة، جزءٌ منها يصعد معها (طلب كرار) ═══
+   فوق شريط الديمو والتجربة، ولا يتجاوز الواجهة إن كانت أقصر من الشاشة (صورة مرفوعة، شاشة حاسوب) */
+.rm-scroll {
+  position: absolute;
+  z-index: 3;
+  inset-inline: 0;
+  top: min(calc(100svh - 74px - var(--bar, 0px)), calc(100% - 74px));
+  width: max-content;
+  margin-inline: auto;
+  padding: 4px 22px 6px;
+  border: 0;
+  border-radius: 999px;
+  font: 600 19px/1.5 var(--rm-text);
+  color: #fff4dd;
+  cursor: pointer;
+  background: rgba(var(--rm-door-deep-rgb, 61, 72, 52), 0.9);
+  box-shadow: inset 0 0 0 1px rgba(214, 178, 110, .8), 0 6px 18px rgba(36, 42, 24, .3);
+  transition: opacity .6s ease .4s;
+  animation: rm-rise 1.9s ease-in-out infinite alternate;
+}
+body:not(.is-landed) .rm-scroll { opacity: 0; }
+@keyframes rm-rise {
+  from { transform: translateY(0); }
+  to { transform: translateY(-6px); }
+}
+
+/* ═══ الظهور مع التمرير ═══ */
+[data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity 1s ease, transform 1s cubic-bezier(.2, .7, .3, 1); }
+[data-reveal].in { opacity: 1; transform: none; }
+
+/* أقسام المنصّة بلغة التصميم: «احفظ الموعد» لوحٌ من النافذة، والتأكيد والتهاني بخطّ التصميم */
+.rm-save {
+  max-width: 350px;
+  margin: 30px auto 0;
+  padding: 8px 16px 20px;
+  border: 7px solid var(--rm-frame);
+  background: var(--rm-glass);
+  box-shadow: 0 0 0 1px #c4a974, 0 12px 26px rgba(120, 82, 44, .1);
+}
+#saveDate #da3wa-cal { padding: 0; font-family: var(--rm-text); }
+#saveDate #da3wa-cal .cal-title, #saveDate #da3wa-cal .cal-top, #saveDate #da3wa-cal .cal-body { display: none; }
+#saveDate #da3wa-cal .cal { max-width: none; overflow: visible; background: none; border: 0; border-radius: 0; box-shadow: none; }
+#saveDate #da3wa-cal .cal-foot { padding: 0; border: 0; }
+#saveDate #da3wa-cal .cal-cap { margin: 0 0 12px; font-size: 20px; font-weight: 400; color: var(--rm-moss); }
+#saveDate #da3wa-cal .cal-btns { flex-wrap: nowrap; gap: 8px; }
+#saveDate #da3wa-cal .cal-btns a {
+  flex: 1;
+  justify-content: center;
+  padding: 5px 8px 7px;
+  border-color: var(--rm-door);
+  font-size: 20px;
+  line-height: 1.5;
+  font-family: var(--rm-text);
+  color: var(--rm-door);
+}
+#saveDate #da3wa-cal .cal-btns a:first-child { color: #fff4dd; background: var(--rm-door); }
+
+.rm-venue-photo {
+  width: min(78%, 280px);
+  aspect-ratio: 4 / 5;
+  margin: 8px auto 14px;
+  object-fit: cover;
+  border: 8px solid var(--rm-frame);
+  border-radius: 50% 50% 6px 6px / 32% 32% 6px 6px;
+  box-shadow: 0 0 0 1px #c4a974;
+}
+
+#rsvpSlot #da3wa-rsvp, #invite > #da3wa-mem { font-family: var(--rm-text); }
+#rsvpSlot #da3wa-rsvp { padding-inline: 0; padding-bottom: 12px; }
+/* «گلزار» بوزنٍ واحد: العنوان العريض يُزيَّف إن تُرك */
+#rsvpSlot #da3wa-rsvp h3, #invite > #da3wa-mem h2, #invite > #da3wa-mem h3 { font-weight: 400; line-height: 1.9; }
+
+/* الملاحظة البارزة ملاحظة مهمة: تُقرأ بخطّ النصّ الواضح وبحجم أكبر */
+#notes #da3wa-note .hn-kick { font-family: var(--rm-text); font-size: 19px; line-height: 1.4; }
+#notes #da3wa-note .hn-text { font-family: var(--rm-text); font-size: clamp(26px, 7vw, 30px); font-weight: 600; line-height: 1.4; color: var(--rm-door); text-wrap: balance; }
+
+/* الشعار من المحرّر فوق الأسماء، يظهر معها */
+.hero__content #da3wa-initials-logo { width: min(var(--da3wa-logo-width), 92px); height: min(var(--da3wa-logo-width), 92px); margin: 0 auto 2px; }
+
+/* الشعار المرفوع بخلفية بيضاء يصير مستطيلاً فوق الأرضية: يُذاب بياضه في لون الضوء تحته */
+.hero__content #da3wa-initials-logo[data-kind="image"] { isolation: isolate; overflow: hidden; border-radius: 50%; background: var(--rm-glass); box-shadow: 0 0 0 1px #c4a974; }
+.hero__content #da3wa-initials-logo[data-kind="image"] > img { mix-blend-mode: multiply; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  [data-reveal] { opacity: 1; transform: none; }
+}
