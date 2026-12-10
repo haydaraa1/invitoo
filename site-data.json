@@ -862,6 +862,28 @@
       "price": 20000,
       "active": true,
       "order": 76
+    },
+    {
+      "id": "glam",
+      "title": "Glam",
+      "category": "مناسبات",
+      "description": "",
+      "thumbnail": "",
+      "preview": "templates/glam/index.html",
+      "price": 20000,
+      "active": true,
+      "order": 77
+    },
+    {
+      "id": "hadeel",
+      "title": "Hadeel",
+      "category": "مناسبات",
+      "description": "",
+      "thumbnail": "",
+      "preview": "templates/hadeel/index.html",
+      "price": 20000,
+      "active": true,
+      "order": 78
     }
   ],
   "pages": {}
