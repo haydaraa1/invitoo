@@ -1077,54 +1077,9 @@
       ]);
     </script>
  
-<script>
-/* INVITO: render homepage template cards from the same live data as /templates */
-(function () {
-  'use strict';
-  var esc = function (v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]); }); };
-  var url = function (v) { if (!v) return ''; return /^https?:\/\//i.test(v) || v.charAt(0) === '/' ? v : '/' + v; };
-  function load() {
-    return fetch('/api/site-data', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .catch(function () { return fetch('/site-data.json', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }); });
-  }
-  load().then(function (db) {
-    var all = (db.templates || []).filter(function (t) { return t && t.active !== false; })
-      .sort(function (a, b) { return (Number(a.order) || 0) - (Number(b.order) || 0); });
-    var main = document.querySelector('main');
-    var grid = main && main.querySelector(':scope > div');
-    var chips = document.querySelector('nav .flex.flex-wrap');
-    if (!main || !grid || !chips) return;
-    var cats = (db.categories && db.categories.length ? db.categories : Array.from(new Set(all.map(function (t) { return t.category; }).filter(Boolean))))
-      .filter(function (c) { return all.some(function (t) { return t.category === c; }); });
-    var current = '';
-    function renderChips() {
-      chips.innerHTML = '<button type="button" class="n-chip ' + (!current ? 'is-on' : '') + '" data-category="">كل القوالب<span class="n-count">' + all.length + '</span></button>' +
-        cats.map(function (c) { var count = all.filter(function (t) { return t.category === c; }).length;
-          return '<button type="button" class="n-chip ' + (current === c ? 'is-on' : '') + '" data-category="' + esc(c) + '">' + esc(c) + '<span class="n-count">' + count + '</span></button>'; }).join('');
-    }
-    function renderCards() {
-      var list = all.filter(function (t) { return !current || t.category === current; });
-      grid.innerHTML = list.map(function (t) {
-        var preview = '/templates/' + encodeURIComponent(t.id);
-        var thumb = url(t.thumbnail);
-        return '<a class="n-card group" href="' + esc(preview) + '"><div class="n-card-media">' +
-          (thumb ? '<img loading="lazy" src="' + esc(thumb) + '" alt="' + esc(t.title || '') + '" class="relative h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]">' : '') +
-          '<span class="n-card-frame" aria-hidden="true"></span><span class="n-card-cta">معاينة القالب</span></div>' +
-          '<div class="px-4 pb-4 pt-3.5 text-center"><span class="n-eyebrow">' + esc(t.category || '') + '</span>' +
-          '<h2 class="mt-1 text-sm font-medium text-[var(--n-ink)]">' + esc(t.title || t.id) + '</h2>' +
-          (t.description ? '<p class="mt-1 text-xs leading-6 text-[var(--n-muted)]">' + esc(t.description) + '</p>' : '') +
-          '</div></a>';
-      }).join('') || '<p class="col-span-full py-10 text-center text-sm text-[var(--n-muted)]">لا توجد قوالب في هذا القسم حالياً.</p>';
-    }
-    chips.addEventListener('click', function (e) {
-      var b = e.target.closest('button[data-category]'); if (!b) return;
-      current = b.getAttribute('data-category') || ''; renderChips(); renderCards();
-    });
-    renderChips(); renderCards();
-  }).catch(function (e) { console.warn('INVITO: تعذر تحميل القوالب من بيانات الموقع', e); });
-})();
-</script>
 
 
+
+<script src="/template-catalog.js" defer></script>
 </body>
 </html>
