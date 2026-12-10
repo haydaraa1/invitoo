@@ -49,7 +49,7 @@ const WEDDING_CONFIG = (typeof window!=="undefined" && window.__INVITE__ && wind
   // ===== الخاتمة =====
   closingNote: "بوجودكم تكتمل فرحتنا",
   hashtag: "#أمير_ونور",
-  contactLabel: "للاستفسار والتأكيد",
+  contactLabel: "",
   contactName: "أبو أمير",
   contactPhone: "+9647700000000",   // رقم التواصل (واتساب)
   closingFamilies: "عائلة حسن  &  عائلة جاسم",

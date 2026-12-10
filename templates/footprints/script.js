@@ -47,7 +47,7 @@ const WEDDING_CONFIG = (typeof window!=="undefined" && window.__INVITE__ && wind
   // ===== الخاتمة =====
   closingNote: "بوجودكم تكتمل فرحتنا",
   hashtag: "#أهلاً_يوسف",
-  contactLabel: "للاستفسار والتأكيد",
+  contactLabel: "",
   contactName: "أبو يوسف",
   contactPhone: "+9647700000000",   // رقم التواصل (واتساب)
   closingHost: "بدعوة من عائلة العبيدي",
@@ -174,7 +174,7 @@ function buildNotes(items) {
   const ul = document.getElementById("notesList");
   if (!ul || !Array.isArray(items)) return;
   ul.innerHTML = "";
-  const marks = ["🍼", "🤍", "🧸", "🎀", "✨"];
+  const marks = ["🍼", "💌", "🧸", "🎀", ""];
   items.forEach((txt, i) => {
     const li = document.createElement("li");
     li.className = "notes__item";
@@ -214,7 +214,7 @@ function buildCoverHearts(count) {
   if (reduced()) return;
   const layer = document.getElementById("coverHearts");
   if (!layer) return;
-  const glyphs = ["🍼", "🤍", "🩷", "💙", "🧸", "🎀", "⭐"];
+  const glyphs = ["🍼", "💌", "🩷", "💙", "🧸", "🎀", "⭐"];
   for (let i = 0; i < count; i++) {
     const s = document.createElement("span");
     s.textContent = glyphs[i % glyphs.length];
@@ -288,7 +288,7 @@ function startFloaties(count) {
   if (reduced()) return;
   const layer = document.getElementById("floaties");
   if (!layer) return;
-  const glyphs = ["🍼", "🤍", "🩷", "💙", "🧸", "🎀", "⭐"];
+  const glyphs = ["🍼", "💌", "🩷", "💙", "🧸", "🎀", "⭐"];
   for (let i = 0; i < count; i++) {
     const s = document.createElement("span");
     s.className = "floaty";

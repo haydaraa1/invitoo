@@ -172,7 +172,7 @@ function buildNotes(items) {
   const ul = document.getElementById("notesList");
   if (!ul || !Array.isArray(items)) return;
   ul.innerHTML = "";
-  const marks = ["🍼", "☁️", "🎈", "⭐", "🤍"];
+  const marks = ["🍼", "☁️", "🎈", "⭐", "💌"];
   items.forEach((txt, i) => {
     const li = document.createElement("li");
     li.className = "notes__item";
@@ -212,7 +212,7 @@ function buildCoverSky(count) {
   if (reduced()) return;
   const layer = document.getElementById("coverSky");
   if (!layer) return;
-  const glyphs = ["☁️", "🎈", "⭐", "🤍", "🍼", "✨"];
+  const glyphs = ["☁️", "🎈", "⭐", "💌", "🍼", ""];
   for (let i = 0; i < count; i++) {
     const s = document.createElement("span");
     s.textContent = glyphs[i % glyphs.length];
@@ -286,7 +286,7 @@ function startFloaties(count) {
   if (reduced()) return;
   const layer = document.getElementById("floaties");
   if (!layer) return;
-  const glyphs = ["☁️", "🎈", "⭐", "🤍", "🍼", "✨", "🕊️"];
+  const glyphs = ["☁️", "🎈", "⭐", "💌", "🍼", "", "🕊️"];
   for (let i = 0; i < count; i++) {
     const s = document.createElement("span");
     s.className = "floaty";

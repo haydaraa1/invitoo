@@ -38,7 +38,7 @@ const WEDDING_CONFIG = (typeof window!=="undefined" && window.__INVITE__ && wind
 
   closingNote: "حضوركم يزيّن فرحتنا",
   hashtag: "#نيكولا_وسهام",
-  contactLabel: "للاستفسار والتأكيد",
+  contactLabel: "",
   contactName: "أبو نيكولا",
   contactPhone: "+9647700000000",
   closingFamilies: "عائلة حنّا  &  عائلة عبد العزيز",

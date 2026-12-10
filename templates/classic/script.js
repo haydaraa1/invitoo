@@ -41,7 +41,7 @@ const WEDDING_CONFIG = (typeof window !== "undefined" && window.__INVITE__ && wi
 
   closingNote: "حضوركم يزيّن فرحتنا",
   hashtag: "#آدم_وميرا",
-  contactLabel: "للاستفسار والتأكيد",
+  contactLabel: "",
   contactName: "أبو آدم",
   contactPhone: "+9647700000000",
   closingFamilies: "عائلة عبد الله  &  عائلة حسن",

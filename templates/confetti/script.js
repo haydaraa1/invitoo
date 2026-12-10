@@ -47,7 +47,7 @@ const WEDDING_CONFIG = (typeof window!=="undefined" && window.__INVITE__ && wind
   // ===== الخاتمة =====
   closingNote: "بوجودكم تكتمل فرحتنا",
   hashtag: "#عيد_ميلاد_لمار",
-  contactLabel: "للاستفسار والتأكيد",
+  contactLabel: "",
   contactName: "أبو لمار",
   contactPhone: "+9647700000000",   // رقم التواصل (واتساب)
   host: "بدعوة من عائلة الجبوري",
