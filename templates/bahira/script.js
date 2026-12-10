@@ -38,7 +38,7 @@ const WEDDING_CONFIG = (typeof window !== "undefined" && window.__INVITE__ && wi
 
   closingNote: "حضوركم يزيّن فرحتنا",
   hashtag: "",
-  contactLabel: "للاستفسار والتأكيد",
+  contactLabel: "",
   contactName: "",
   contactPhone: "",
   closingFamilies: "",

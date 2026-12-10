@@ -247,7 +247,7 @@
   const highlight = $("da3wa-note");
   showIf("notesList", notes.length > 0);
   showIf("notes", notes.length > 0 || Boolean(highlight));
-  set("contactLabel", line(config.contactLabel) || "للاستفسار والتأكيد");
+  set("contactLabel", line(config.contactLabel) || "");
   let anyContact = false;
   [["contactName", "contactPhone", "contact1"], ["contactName2", "contactPhone2", "contact2"]].forEach(([n, p, row]) => {
     const phone = line(config[p]);
