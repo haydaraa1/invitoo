@@ -16,7 +16,7 @@
   --num: "Cormorant Garamond", "Amiri", serif;
   --latin: "Pinyon Script", "Cormorant Garamond", cursive;
   --ease: cubic-bezier(.2, .7, .2, 1);
-  --bar: 0px; /* ارتفاع شريط «اطلبه» في الديمو — يضبطه script.js */
+  --bar: 0px; /* ارتفاع شريط «اطلبيه هسة» في الديمو — يضبطه script.js */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
