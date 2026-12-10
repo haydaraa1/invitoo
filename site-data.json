@@ -906,6 +906,28 @@
       "price": 20000,
       "active": true,
       "order": 80
+    },
+    {
+      "id": "ivory-palace",
+      "title": "Ivory Palace",
+      "category": "مناسبات",
+      "description": "",
+      "thumbnail": "",
+      "preview": "templates/ivory-palace/index.html",
+      "price": 20000,
+      "active": true,
+      "order": 81
+    },
+    {
+      "id": "laylat-henna",
+      "title": "Laylat Henna",
+      "category": "مناسبات",
+      "description": "",
+      "thumbnail": "",
+      "preview": "templates/laylat-henna/index.html",
+      "price": 20000,
+      "active": true,
+      "order": 82
     }
   ],
   "pages": {}
