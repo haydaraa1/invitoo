@@ -17,7 +17,9 @@ module.exports = async (req, res) => {
       if (t && t.id && !merged.some(x => x.id === t.id)) merged.push(t);
     }
     const result = { ...catalog, ...base, templates: merged };
-    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=10, stale-while-revalidate=30');
+    res.setHeader('Cache-Control', 'no-store, max-age=0');
+    res.setHeader('CDN-Cache-Control', 'no-store');
+    res.setHeader('Vercel-CDN-Cache-Control', 'no-store');
     return res.status(200).json(result);
   } catch (e) {
     return res.status(500).json({ error: 'server' });
