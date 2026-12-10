@@ -928,6 +928,94 @@
       "price": 20000,
       "active": true,
       "order": 82
+    },
+    {
+      "id": "letter",
+      "title": "Letter",
+      "category": "مناسبات",
+      "description": "",
+      "thumbnail": "",
+      "preview": "templates/letter/index.html",
+      "price": 20000,
+      "active": true,
+      "order": 83
+    },
+    {
+      "id": "lulua",
+      "title": "Lulua",
+      "category": "مناسبات",
+      "description": "",
+      "thumbnail": "",
+      "preview": "templates/lulua/index.html",
+      "price": 20000,
+      "active": true,
+      "order": 84
+    },
+    {
+      "id": "mahlaha",
+      "title": "Mahlaha",
+      "category": "مناسبات",
+      "description": "",
+      "thumbnail": "",
+      "preview": "templates/mahlaha/index.html",
+      "price": 20000,
+      "active": true,
+      "order": 85
+    },
+    {
+      "id": "makhmal",
+      "title": "Makhmal",
+      "category": "مناسبات",
+      "description": "",
+      "thumbnail": "",
+      "preview": "templates/makhmal/index.html",
+      "price": 20000,
+      "active": true,
+      "order": 86
+    },
+    {
+      "id": "midnight",
+      "title": "Midnight",
+      "category": "مناسبات",
+      "description": "",
+      "thumbnail": "",
+      "preview": "templates/midnight/index.html",
+      "price": 20000,
+      "active": true,
+      "order": 87
+    },
+    {
+      "id": "moon",
+      "title": "Moon",
+      "category": "مناسبات",
+      "description": "",
+      "thumbnail": "",
+      "preview": "templates/moon/index.html",
+      "price": 20000,
+      "active": true,
+      "order": 88
+    },
+    {
+      "id": "nazra",
+      "title": "Nazra",
+      "category": "مناسبات",
+      "description": "",
+      "thumbnail": "",
+      "preview": "templates/nazra/index.html",
+      "price": 20000,
+      "active": true,
+      "order": 89
+    },
+    {
+      "id": "neon",
+      "title": "Neon",
+      "category": "مناسبات",
+      "description": "",
+      "thumbnail": "",
+      "preview": "templates/neon/index.html",
+      "price": 20000,
+      "active": true,
+      "order": 90
     }
   ],
   "pages": {}
