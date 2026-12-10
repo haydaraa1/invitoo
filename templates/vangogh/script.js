@@ -42,7 +42,7 @@ const WEDDING_CONFIG = (typeof window !== "undefined" && window.__INVITE__ && wi
 
   closingNote: "حضوركم نجمةٌ في سمائنا",
   hashtag: "#ليلة_النجوم",
-  contactLabel: "للاستفسار والتأكيد",
+  contactLabel: "",
   contactName: "أبو محمد",
   contactPhone: "+9647700000000",
   closingFamilies: "عائلة عبد الله  &  عائلة حسن",

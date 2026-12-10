@@ -45,7 +45,7 @@ const WEDDING_CONFIG = (typeof window!=="undefined" && window.__INVITE__ && wind
   // ===== الخاتمة =====
   closingNote: "بوجودكم تكتمل فرحتنا",
   hashtag: "#عيد_ميلاد_ميرا",
-  contactLabel: "للاستفسار والتأكيد",
+  contactLabel: "",
   contactName: "أم ميرا",
   contactPhone: "+9647700000000",   // رقم التواصل (واتساب)
   closingHost: "بدعوة من عائلة الزبيدي",
@@ -176,7 +176,7 @@ function buildNotes(items) {
   const ul = document.getElementById("notesList");
   if (!ul || !Array.isArray(items)) return;
   ul.innerHTML = "";
-  const marks = ["🧸", "🎈", "🎁", "🍯", "✨"];
+  const marks = ["🧸", "🎈", "🎁", "🍯", ""];
   items.forEach((txt, i) => {
     const li = document.createElement("li");
     li.className = "notes__item";

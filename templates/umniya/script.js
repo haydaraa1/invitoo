@@ -241,7 +241,7 @@
   }
   function checkCandles() {
     if (wished || candles.some((b) => b.classList.contains("lit"))) return;
-    wished = true; wishMessage.textContent = `كل عام و${name} بألف خير 🤍`;
+    wished = true; wishMessage.textContent = `كل عام و${name} بألف خير 💌`;
     relight.hidden = false; blowAll.disabled = true; celebrate();
   }
   /* الشموع متقاربة ومناطق لمسها متداخلة: كل لمسة تُطفئ شمعتها، أو أقرب شمعةٍ ما زالت مشتعلة */
