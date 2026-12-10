@@ -884,6 +884,28 @@
       "price": 20000,
       "active": true,
       "order": 78
+    },
+    {
+      "id": "harir",
+      "title": "Harir",
+      "category": "مناسبات",
+      "description": "",
+      "thumbnail": "",
+      "preview": "templates/harir/index.html",
+      "price": 20000,
+      "active": true,
+      "order": 79
+    },
+    {
+      "id": "harir-abyad",
+      "title": "Harir Abyad",
+      "category": "مناسبات",
+      "description": "",
+      "thumbnail": "",
+      "preview": "templates/harir-abyad/index.html",
+      "price": 20000,
+      "active": true,
+      "order": 80
     }
   ],
   "pages": {}
