@@ -1016,6 +1016,94 @@
       "price": 20000,
       "active": true,
       "order": 90
+    },
+    {
+      "id": "qabda",
+      "title": "Qabda",
+      "category": "مناسبات",
+      "description": "",
+      "thumbnail": "",
+      "preview": "templates/qabda/index.html",
+      "price": 20000,
+      "active": true,
+      "order": 91
+    },
+    {
+      "id": "qaftan",
+      "title": "Qaftan",
+      "category": "مناسبات",
+      "description": "",
+      "thumbnail": "",
+      "preview": "templates/qaftan/index.html",
+      "price": 20000,
+      "active": true,
+      "order": 92
+    },
+    {
+      "id": "qasr",
+      "title": "Qasr",
+      "category": "مناسبات",
+      "description": "",
+      "thumbnail": "",
+      "preview": "templates/qasr/index.html",
+      "price": 20000,
+      "active": true,
+      "order": 93
+    },
+    {
+      "id": "reem",
+      "title": "Reem",
+      "category": "مناسبات",
+      "description": "",
+      "thumbnail": "",
+      "preview": "templates/reem/index.html",
+      "price": 20000,
+      "active": true,
+      "order": 94
+    },
+    {
+      "id": "reverie",
+      "title": "Reverie",
+      "category": "مناسبات",
+      "description": "",
+      "thumbnail": "",
+      "preview": "templates/reverie/index.html",
+      "price": 20000,
+      "active": true,
+      "order": 95
+    },
+    {
+      "id": "ring",
+      "title": "Ring",
+      "category": "مناسبات",
+      "description": "",
+      "thumbnail": "",
+      "preview": "templates/ring/index.html",
+      "price": 20000,
+      "active": true,
+      "order": 96
+    },
+    {
+      "id": "rosegold",
+      "title": "Rosegold",
+      "category": "مناسبات",
+      "description": "",
+      "thumbnail": "",
+      "preview": "templates/rosegold/index.html",
+      "price": 20000,
+      "active": true,
+      "order": 97
+    },
+    {
+      "id": "royal",
+      "title": "Royal",
+      "category": "مناسبات",
+      "description": "",
+      "thumbnail": "",
+      "preview": "templates/royal/index.html",
+      "price": 20000,
+      "active": true,
+      "order": 98
     }
   ],
   "pages": {}
