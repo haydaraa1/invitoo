@@ -1104,6 +1104,72 @@
       "price": 20000,
       "active": true,
       "order": 98
+    },
+    {
+      "id": "rozana",
+      "title": "Rozana",
+      "category": "مناسبات",
+      "description": "",
+      "thumbnail": "",
+      "preview": "templates/rozana/index.html",
+      "price": 20000,
+      "active": true,
+      "order": 99
+    },
+    {
+      "id": "sharfa",
+      "title": "Sharfa",
+      "category": "مناسبات",
+      "description": "",
+      "thumbnail": "",
+      "preview": "templates/sharfa/index.html",
+      "price": 20000,
+      "active": true,
+      "order": 100
+    },
+    {
+      "id": "starlit",
+      "title": "Starlit",
+      "category": "مناسبات",
+      "description": "",
+      "thumbnail": "",
+      "preview": "templates/starlit/index.html",
+      "price": 20000,
+      "active": true,
+      "order": 101
+    },
+    {
+      "id": "storybook",
+      "title": "Storybook",
+      "category": "مناسبات",
+      "description": "",
+      "thumbnail": "",
+      "preview": "templates/storybook/index.html",
+      "price": 20000,
+      "active": true,
+      "order": 102
+    },
+    {
+      "id": "surprise",
+      "title": "Surprise",
+      "category": "مناسبات",
+      "description": "",
+      "thumbnail": "",
+      "preview": "templates/surprise/index.html",
+      "price": 20000,
+      "active": true,
+      "order": 103
+    },
+    {
+      "id": "tatweej",
+      "title": "Tatweej",
+      "category": "مناسبات",
+      "description": "",
+      "thumbnail": "",
+      "preview": "templates/tatweej/index.html",
+      "price": 20000,
+      "active": true,
+      "order": 104
     }
   ],
   "pages": {}
