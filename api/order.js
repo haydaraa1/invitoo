@@ -1,0 +1,113 @@
+const crypto = require('crypto');
+const sb = require('./_sb');
+const catalog = require('../site-data.json');
+
+const RAND = 'abcdefghjkmnpqrstuvwxyz23456789';
+function newSlug() {
+  const bytes = crypto.randomBytes(10);
+  let out = '';
+  for (let i = 0; i < 10; i++) out += RAND[bytes[i] % RAND.length];
+  return out;
+}
+
+function cleanStr(v, max) {
+  return typeof v === 'string' ? v.trim().slice(0, max) : '';
+}
+
+module.exports = async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+  if (!sb.configured()) return res.status(503).json({ error: 'لم تُضبط قاعدة البيانات بعد (Supabase)' });
+
+  try {
+    const body = req.body && typeof req.body === 'object' ? req.body : {};
+    const template = cleanStr(body.template, 60);
+    if (!/^[a-zA-Z0-9_-]{1,60}$/.test(template)) {
+      return res.status(400).json({ error: 'معرّف القالب غير صالح' });
+    }
+
+    // التحقق من وجود القالب وأنه فعّال
+    let liveSite = null;
+    try { liveSite = await sb.kvGet('site_data'); } catch (_) {}
+    const templates = [
+      ...((liveSite && Array.isArray(liveSite.templates)) ? liveSite.templates : []),
+      ...(Array.isArray(catalog.templates) ? catalog.templates : [])
+    ];
+    const tplObj = templates.find((t) => t && t.id === template && t.active !== false);
+    if (!tplObj) return res.status(404).json({ error: 'القالب غير موجود أو غير متاح' });
+
+    const customerName = cleanStr(body.customerName, 120);
+    const customerContact = cleanStr(body.customerContact, 120);
+    const rawTitle = cleanStr(body.title, 140);
+    const title = rawTitle || (customerName ? `${tplObj.title || template} — ${customerName}` : `طلب: ${tplObj.title || template}`);
+
+    // قبول النصوص غير الفارغة فقط (الحقول الفارغة تبقى كما هي في القالب)
+    const cleanTexts = {};
+    if (body.texts && typeof body.texts === 'object' && !Array.isArray(body.texts)) {
+      const entries = Object.entries(body.texts).slice(0, 250);
+      for (const [k, v] of entries) {
+        if (typeof k !== 'string' || typeof v !== 'string') continue;
+        const key = k.replace(/\s+/g, ' ').trim();
+        const val = v.trim();
+        if (!key || !val || key.length > 2000 || val.length > 2000) continue;
+        cleanTexts[key] = val.slice(0, 2000);
+      }
+    }
+
+    // قبول روابط الخرائط الآمنة فقط إن غيّرها الزبون
+    const cleanAssets = {};
+    if (body.assets && typeof body.assets === 'object' && !Array.isArray(body.assets)) {
+      const entries = Object.entries(body.assets).slice(0, 10);
+      for (const [k, v] of entries) {
+        if (typeof k !== 'string' || typeof v !== 'string') continue;
+        const key = k.trim();
+        const val = v.trim();
+        if (!key || !val || key.length > 600 || val.length > 600) continue;
+        if (/^https?:\/\//i.test(key) && /^https?:\/\//i.test(val)) {
+          cleanAssets[key] = val;
+        }
+      }
+    }
+
+    const existing = await sb.kvGet('invitations');
+    const invs = Array.isArray(existing) ? existing : [];
+    const used = new Set(invs.map((i) => i && i.id).filter(Boolean));
+    let id = newSlug();
+    while (used.has(id)) id = newSlug();
+
+    const noteParts = [];
+    if (customerName) noteParts.push('الزبون: ' + customerName);
+    if (customerContact) noteParts.push('التواصل: ' + customerContact);
+    if (!noteParts.length) noteParts.push('طلب من الموقع');
+
+    const order = {
+      id,
+      template,
+      title,
+      customerName,
+      customerContact,
+      note: noteParts.join(' | '),
+      active: false,
+      paid: false,
+      status: 'pending',
+      source: 'customer',
+      created: Date.now(),
+      texts: cleanTexts,
+      assets: cleanAssets,
+      replace: []
+    };
+
+    invs.unshift(order);
+    await sb.kvSet('invitations', invs);
+
+    return res.status(200).json({
+      ok: true,
+      id,
+      template,
+      title,
+      status: 'pending'
+    });
+  } catch (e) {
+    return res.status(500).json({ error: String(e.message || e) });
+  }
+};

@@ -20,10 +20,19 @@ module.exports = async (req, res) => {
     }
 
     if (action === 'save' && req.method === 'POST') {
-      const { siteData, invitations } = req.body || {};
+      const { siteData, invitations, knownIds } = req.body || {};
       if (!siteData || typeof siteData !== 'object' || !Array.isArray(siteData.templates)) return res.status(400).json({ error: 'بيانات الموقع غير صالحة' });
-      const invs = Array.isArray(invitations) ? invitations : [];
+      let invs = Array.isArray(invitations) ? invitations : [];
       if (invs.some((i) => !okId(i.id))) return res.status(400).json({ error: 'رمز دعوة غير صالح' });
+      if (Array.isArray(knownIds)) {
+        const known = new Set(knownIds);
+        const curIds = new Set(invs.map((i) => i.id));
+        const serverInvs = (await sb.kvGet('invitations')) || [];
+        const newlyArrived = Array.isArray(serverInvs)
+          ? serverInvs.filter((i) => i && okId(i.id) && !known.has(i.id) && !curIds.has(i.id))
+          : [];
+        if (newlyArrived.length) invs = [...newlyArrived, ...invs];
+      }
       await sb.kvSet('site_data', siteData);
       await sb.kvSet('invitations', invs);
       const live = invs.filter((i) => i.active !== false);
@@ -32,7 +41,7 @@ module.exports = async (req, res) => {
       }
       const keep = new Set(live.map((i) => 'pub:' + i.id));
       for (const k of await sb.kvKeys('pub:')) if (!keep.has(k)) await sb.kvDel(k);
-      return res.status(200).json({ ok: true, live: live.length });
+      return res.status(200).json({ ok: true, live: live.length, invitations: invs });
     }
 
     if (action === 'upload' && req.method === 'POST') {

@@ -17,19 +17,28 @@ iframe{display:block;width:100%;max-width:520px;height:100vh;height:100dvh;margi
 <iframe id="f" allow="autoplay; fullscreen" hidden></iframe>
 <script>
 (function () {
-  var slug = (location.pathname.match(/\/i\/([^\/?#]+)/) || [])[1] || new URLSearchParams(location.search).get('c') || '';
+  var qs = new URLSearchParams(location.search);
+  var slug = (location.pathname.match(/\/i\/([^\/?#]+)/) || [])[1] || qs.get('c') || '';
   slug = slug.replace(/[^a-zA-Z0-9_-]/g, '');
+  var adminPrev = qs.get('admin_preview') === '1';
   function fail() { document.getElementById('msg').style.display = 'block'; }
   if (!slug) return fail();
   function get(u) { return fetch(u, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
-  get('/api/invitation?c=' + slug).catch(function () { return get('/i-data/' + slug + '.json'); })
-    .then(function (inv) {
-      if (inv.active === false || !inv.template) return fail();
+  var job;
+  if (adminPrev) {
+    try {
+      var raw = localStorage.getItem('invito_admin_prev_' + slug);
+      if (raw) job = Promise.resolve(JSON.parse(raw));
+    } catch (e) {}
+  }
+  if (!job) job = get('/api/invitation?c=' + slug).catch(function () { return get('/i-data/' + slug + '.json'); });
+  job.then(function (inv) {
+      if ((!adminPrev && inv.active === false) || !inv.template) return fail();
       if (inv.title) document.title = inv.title;
       var f = document.getElementById('f');
       var base = '/templates/' + encodeURIComponent(inv.template) + '/';
       return fetch(base + 'frame/index.html', { method: 'HEAD' }).then(function (r) { return r.ok; }, function () { return false; }).then(function (hasFrame) {
-        f.src = base + (hasFrame ? 'frame/' : '') + '?c=' + encodeURIComponent(slug);
+        f.src = base + (hasFrame ? 'frame/' : '') + '?c=' + encodeURIComponent(slug) + (adminPrev ? '&preview=admin' : '');
         f.hidden = false;
       });
     })

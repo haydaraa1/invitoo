@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>طلب وتخصيص الدعوة</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#cad3c7;--paper:#f5f2ea;--gold:#B9955E;--gold-d:#424c40;--rule:#E4D6BC;--ink:#3A322A;--muted:#5a5449;--ok:#4d7a4a;--red:#a8432f
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Tajawal','Segoe UI',Tahoma,sans-serif;font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+
+header{position:sticky;top:0;z-index:30;background:rgba(245,242,234,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);padding:10px 16px}
+.hd-in{max-width:860px;margin:auto;display:flex;align-items:center;gap:12px}
+.back{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);background:#fff;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;color:var(--gold-d)}
+.back:hover{border-color:var(--gold)}
+.hd-title{flex:1;min-width:0}
+.hd-title h1{margin:0;font-family:'Amiri',serif;font-size:20px;color:var(--gold-d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd-title small{display:block;font-size:12px;color:var(--muted)}
+.price-pill{background:var(--gold);color:#fff;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+
+main{max-width:860px;margin:18px auto 110px;padding:0 14px}
+.card{background:var(--paper);border:1px solid var(--rule);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 8px 24px rgba(58,50,42,.06)}
+.card h2{margin:0 0 10px;font-family:'Amiri',serif;font-size:20px;color:var(--gold-d);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+
+.tpl-head{display:flex;gap:14px;align-items:center}
+.tpl-thumb{width:70px;height:94px;border-radius:12px;background:var(--rule) center/cover;border:1px solid var(--rule);flex-shrink:0}
+.tpl-info{flex:1;min-width:0}
+.tpl-cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--gold);background:rgba(185,149,94,.12);padding:2px 10px;border-radius:999px}
+.tpl-info h3{margin:4px 0 2px;font-size:18px}
+.tpl-info p{margin:0;font-size:13px;color:var(--muted)}
+
+.fields-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.fg label{display:block;font-size:13px;font-weight:700;color:var(--gold-d);margin-bottom:4px}
+.fg label b{color:var(--red)}
+.fg input,.fg textarea{width:100%;border:1.5px solid var(--rule);background:#fff;border-radius:11px;padding:9px 12px;transition:border-color .15s,box-shadow .15s}
+.fg input:focus,.fg textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(185,149,94,.16)}
+.fg small{display:block;font-size:11.5px;color:var(--muted);margin-top:3px}
+
+.note{background:rgba(185,149,94,.1);border:1px dashed var(--gold);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--ink);margin-bottom:14px}
+.toolbar{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.toolbar input{flex:1;min-width:180px;border:1.5px solid var(--rule);background:#fff;border-radius:999px;padding:8px 14px}
+.toolbar input:focus{outline:none;border-color:var(--gold)}
+.cnt{font-size:12.5px;font-weight:700;color:var(--gold-d);background:#fff;border:1px solid var(--rule);padding:5px 12px;border-radius:999px}
+
+.er{border:1px solid var(--rule);background:#fff;border-radius:14px;padding:12px;margin-bottom:10px;transition:border-color .15s,background .15s}
+.er.mod{border-color:var(--gold);background:#fffdf7}
+.er-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:6px}
+.er-orig{font-size:13px;color:var(--muted);word-break:break-word;line-height:1.5}
+.er-orig span{display:inline-block;font-size:11px;color:var(--gold);font-weight:700;margin-inline-end:6px}
+.er textarea,.er input[type=url]{width:100%;border:1px solid var(--rule);background:var(--paper);border-radius:10px;padding:8px 11px;resize:vertical;min-height:40px}
+.er textarea:focus,.er input[type=url]:focus{outline:none;border-color:var(--gold);background:#fff}
+.er .clr{border:1px solid var(--rule);background:var(--paper);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:11.5px;cursor:pointer;white-space:nowrap}
+.er .clr:hover{border-color:var(--gold);color:var(--ink)}
+
+.actions-bar{position:fixed;bottom:0;left:0;right:0;z-index:35;background:rgba(245,242,234,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--rule);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px))}
+.actions-in{max-width:860px;margin:auto;display:flex;gap:10px;align-items:center}
+.btn{border:1.5px solid var(--gold);background:#fff;color:var(--gold-d);padding:10px 18px;border-radius:999px;cursor:pointer;font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn.fill{flex:1;background:var(--gold-d);border-color:var(--gold);color:#fff;box-shadow:0 8px 20px rgba(66,76,64,.25)}
+.btn.fill:hover{background:var(--gold)}
+.btn[disabled]{opacity:.55;pointer-events:none}
+
+.state{text-align:center;padding:36px 16px;color:var(--muted)}
+.spinner{width:32px;height:32px;border:3px solid var(--rule);border-top-color:var(--gold);border-radius:50%;animation:sp .8s linear infinite;margin:0 auto 12px}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* نافذة المعاينة */
+.modal{position:fixed;inset:0;z-index:80;background:rgba(27,23,18,.84);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;gap:10px}
+.modal.hidden,.hidden{display:none!important}
+.modal-top{width:100%;max-width:460px;display:flex;align-items:center;justify-content:space-between;color:#f5f2ea;font-size:13.5px}
+.modal-close{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.15);color:#fff;border-radius:999px;padding:6px 16px;cursor:pointer;font-weight:700}
+.phone{width:100%;max-width:440px;height:min(82vh,760px);border-radius:24px;overflow:hidden;border:2px solid var(--gold);background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.phone iframe{width:100%;height:100%;border:0;display:block;background:#fff}
+
+/* شاشة النجاح */
+.done-box{text-align:center;padding:28px 18px}
+.done-ico{width:64px;height:64px;border-radius:50%;background:rgba(77,122,74,.14);color:var(--ok);font-size:32px;display:grid;place-items:center;margin:0 auto 12px}
+.done-box h2{justify-content:center;font-size:24px;margin-bottom:6px}
+.order-code{display:inline-block;background:#fff;border:1.5px dashed var(--gold);border-radius:12px;padding:8px 18px;font-family:monospace;font-size:18px;font-weight:800;letter-spacing:1.5px;color:var(--gold-d);margin:10px 0;direction:ltr}
+.done-actions{display:flex;flex-direction:column;gap:10px;max-width:340px;margin:18px auto 0}
+.btn-wa{background:#25d366;border-color:#25d366;color:#fff}
+.btn-ig{background:#c13584;border-color:#c13584;color:#fff}
+
+#toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 20px;border-radius:999px;z-index:99;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;font-size:13.5px}
+#toast.show{opacity:1}
+
+#extractFrame{position:fixed;left:-9999px;top:0;width:390px;height:844px;visibility:hidden;pointer-events:none;border:0}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd-in">
+    <a class="back" id="backLink" href="/templates/">← رجوع للقالب</a>
+    <div class="hd-title">
+      <h1 id="hdTitle">تخصيص وطلب الدعوة</h1>
+      <small id="hdSub">عدّل المعلومات التي تريدها واترك الباقي كما هو</small>
+    </div>
+    <span class="price-pill hidden" id="hdPrice"></span>
+  </div>
+</header>
+
+<main id="mainWrap">
+  <!-- تحميل -->
+  <div class="card state" id="loadBox">
+    <div class="spinner"></div>
+    <div>جارٍ قراءة معلومات ونصوص القالب…</div>
+  </div>
+
+  <!-- خطأ -->
+  <div class="card state hidden" id="errBox">
+    <p id="errMsg" style="color:var(--red);font-weight:700"></p>
+    <p><a class="btn" href="/templates/">العودة إلى معرض القوالب</a></p>
+  </div>
+
+  <!-- نموذج التخصيص -->
+  <div id="formWrap" class="hidden">
+    <section class="card">
+      <div class="tpl-head">
+        <div class="tpl-thumb" id="tplThumb"></div>
+        <div class="tpl-info">
+          <span class="tpl-cat" id="tplCat"></span>
+          <h3 id="tplTitle"></h3>
+          <p id="tplDesc"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>معلومات الطلب والتواصل</h2>
+      <div class="fields-grid">
+        <div class="fg">
+          <label for="cName">اسم الزبون أو عنوان الدعوة</label>
+          <input id="cName" maxlength="120" placeholder="مثال: زفاف علي وزهراء">
+          <small>يُستخدم لتمييز طلبك وعنوان الدعوة</small>
+        </div>
+        <div class="fg">
+          <label for="cContact">رقم الواتساب أو حساب الإنستغرام <b>*</b></label>
+          <input id="cContact" maxlength="120" placeholder="مثال: 07701234567 أو @username" required>
+          <small>ضروري للتواصل وإتمام الدفع اليدوي وإرسال رابط دعوتك</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span>نصوص ومعلومات القالب</span>
+        <span class="cnt" id="chgCnt">لم تتغيّر نصوص بعد</span>
+      </h2>
+      <div class="note">
+        عدّل أي نص أو اسم أو تاريخ أو مكان تريده أدناه. <b>أي حقل تتركه فارغاً سيبقى كما هو في القالب الأصلي.</b>
+      </div>
+      <div class="toolbar">
+        <input id="searchBox" type="search" placeholder="ابحث داخل نصوص القالب (مثل: الاسم، القاعة، التاريخ…)">
+      </div>
+      <div id="textList"></div>
+      <div id="mapWrap" class="hidden" style="margin-top:14px;padding-top:14px;border-top:1px dashed var(--rule)"></div>
+    </section>
+  </div>
+
+  <!-- شاشة النجاح -->
+  <section class="card done-box hidden" id="doneBox">
+    <div class="done-ico">✓</div>
+    <h2>تم استلام طلب دعوتك بنجاح</h2>
+    <p style="margin:4px 0;color:var(--muted)">تم حفظ معلوماتك الخاصة على القالب وإرسالها إلى لوحة التحكم.</p>
+    <div class="order-code" id="doneCode"></div>
+    <p style="font-size:14px;max-width:460px;margin:8px auto;color:var(--ink)">
+      بعد إتمام <b>الدفع اليدوي</b> وتأكيده، سيتم تفعيل رابط دعوتك الخاص وإرساله إليك مباشرة.
+    </p>
+    <div class="done-actions" id="doneActions"></div>
+  </section>
+</main>
+
+<div class="actions-bar hidden" id="actBar">
+  <div class="actions-in">
+    <button type="button" class="btn" id="btnPreview">👁 معاينة تعديلاتي</button>
+    <button type="button" class="btn fill" id="btnSubmit">✓ طلب الدعوة</button>
+  </div>
+</div>
+
+<!-- نافذة معاينة التعديلات -->
+<div class="modal hidden" id="prevModal">
+  <div class="modal-top">
+    <span>معاينة القالب بمعلوماتك</span>
+    <button type="button" class="modal-close" id="prevClose">✕ إغلاق المعاينة</button>
+  </div>
+  <div class="phone">
+    <iframe id="prevFrame" allow="autoplay; fullscreen"></iframe>
+  </div>
+</div>
+
+<iframe id="extractFrame" tabindex="-1" aria-hidden="true"></iframe>
+<div id="toast"></div>
+
+<script>
+(function () {
+  'use strict';
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+
+  function toast(msg) {
+    const t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toast.tm);
+    toast.tm = setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  const qs = new URLSearchParams(location.search);
+  const tplId = (qs.get('tpl') || qs.get('t') || '').replace(/[^a-zA-Z0-9_-]/g, '');
+
+  let siteData = null;
+  let tplObj = null;
+  let baseUrl = '';
+  let extractedTexts = []; // [{ orig, display }]
+  let mapLinkOrig = '';
+  const values = new Map(); // orig -> new string
+  let mapLinkNew = '';
+
+  function showError(msg) {
+    $('#loadBox').classList.add('hidden');
+    $('#errMsg').textContent = msg;
+    $('#errBox').classList.remove('hidden');
+  }
+
+  async function loadSiteData() {
+    try {
+      const r = await fetch('/api/site-data', { cache: 'no-store' });
+      if (r.ok) return await r.json();
+    } catch (_) {}
+    const r2 = await fetch('/site-data.json', { cache: 'no-store' });
+    if (!r2.ok) throw new Error('تعذّر تحميل بيانات القوالب');
+    return await r2.json();
+  }
+
+  async function resolveTemplateEntry(id) {
+    const framePath = `/templates/${encodeURIComponent(id)}/frame/index.html`;
+    try {
+      const r = await fetch(framePath, { method: 'HEAD', cache: 'no-store' });
+      if (r.ok) return `/templates/${encodeURIComponent(id)}/frame/`;
+    } catch (_) {}
+    return `/templates/${encodeURIComponent(id)}/`;
+  }
+
+  function isWordSplitEl(el) {
+    if (!el || !el.children || el.children.length < 2) return false;
+    for (let i = 0; i < el.children.length; i++) {
+      const c = el.children[i];
+      if (c.tagName !== 'SPAN' || !c.classList || !c.classList.contains('w')) return false;
+    }
+    return true;
+  }
+
+  const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'SVG', 'TEXTAREA', 'SELECT', 'OPTION', 'TEMPLATE']);
+  const COUNTDOWN_ID_RE = /^(c|cd)(D|Days|H|Hours|M|Mins|Minutes|S|Secs|Seconds)$/i;
+  const PUNCT_ONLY_RE = /^[\s"'“”«»&·|—–\-•.,:;()\/\\✦💌🤍✨🌸💍🎓🎂👶\u200c-\u200f*]+$/;
+
+  function extractFromDocument(doc) {
+    const body = doc.body || doc.documentElement;
+    const seen = new Set();
+    const out = [];
+
+    function pushText(raw) {
+      const t = norm(raw);
+      if (!t || PUNCT_ONLY_RE.test(t) || seen.has(t)) return;
+      seen.add(t);
+      out.push(t);
+    }
+
+    function walk(node) {
+      if (!node) return;
+      if (node.nodeType === Node.TEXT_NODE) {
+        pushText(node.nodeValue);
+        return;
+      }
+      if (node.nodeType !== Node.ELEMENT_NODE) return;
+      if (SKIP_TAGS.has(node.tagName)) return;
+      if (node.id === 'da3wa-democta' || node.id === 'invito-order-bar' || (node.classList && node.classList.contains('invito-order-bar'))) return;
+      if (node.id && (COUNTDOWN_ID_RE.test(node.id) || node.id === 'da3wa-err' || node.id === 'da3wa-capmax')) return;
+      if (node.classList && (node.classList.contains('cap-max') || node.classList.contains('cd__num') || node.classList.contains('gcta'))) return;
+      if (isWordSplitEl(node)) {
+        pushText(node.textContent);
+        return;
+      }
+      for (let c = node.firstChild; c; c = c.nextSibling) walk(c);
+    }
+
+    walk(body);
+
+    // البحث عن رابط الخريطة إن وُجد
+    let mapHref = '';
+    const links = body.querySelectorAll('a[href]');
+    for (const a of links) {
+      const h = (a.getAttribute('href') || '').trim();
+      if (/^https?:\/\/(maps\.google|www\.google\.com\/maps|goo\.gl\/maps|maps\.app\.goo\.gl)/i.test(h) || (a.id === 'mapBtn' && /^https?:\/\//i.test(h))) {
+        mapHref = h;
+        break;
+      }
+    }
+
+    return { texts: out, mapHref };
+  }
+
+  function loadAndExtract(entryUrl) {
+    return new Promise((resolve, reject) => {
+      const fr = $('#extractFrame');
+      const sep = entryUrl.includes('?') ? '&' : '?';
+      let done = false;
+      const timer = setTimeout(() => finish(), 6500);
+
+      function finish() {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        try {
+          const doc = fr.contentDocument;
+          if (!doc || !doc.body) return reject(new Error('تعذّرت قراءة القالب'));
+          resolve(extractFromDocument(doc));
+        } catch (e) {
+          reject(e);
+        }
+      }
+
+      function poll() {
+        if (done) return;
+        try {
+          const w = fr.contentWindow;
+          const d = fr.contentDocument;
+          if (d && d.readyState !== 'loading' && w && w.__invitoReady) {
+            setTimeout(finish, 120);
+            return;
+          }
+        } catch (_) {}
+        setTimeout(poll, 60);
+      }
+
+      fr.onload = () => {
+        setTimeout(() => {
+          if (!done) {
+            try {
+              const w = fr.contentWindow;
+              if (w && w.__invitoReady) finish();
+            } catch (_) {}
+          }
+        }, 180);
+      };
+      fr.src = entryUrl + sep + 'preview=extract_raw';
+      setTimeout(poll, 120);
+    });
+  }
+
+  function updateCount() {
+    let n = 0;
+    for (const v of values.values()) if (v.trim()) n++;
+    if (mapLinkNew.trim()) n++;
+    $('#chgCnt').textContent = n ? `تم تعديل ${n} حقل` : 'لم تتغيّر نصوص بعد';
+  }
+
+  function renderFields() {
+    const adminTexts = (tplObj && tplObj.texts) || {};
+    const eff = (orig) => {
+      if (Object.prototype.hasOwnProperty.call(adminTexts, orig)) return adminTexts[orig];
+      const nk = norm(orig);
+      for (const k of Object.keys(adminTexts)) if (norm(k) === nk) return adminTexts[k];
+      return orig;
+    };
+
+    const listEl = $('#textList');
+    if (!extractedTexts.length) {
+      listEl.innerHTML = '<p class="state">لم تُعثر على نصوص قابلة للتعديل في هذا القالب.</p>';
+    } else {
+      listEl.innerHTML = extractedTexts.map((orig, idx) => {
+        const display = eff(orig);
+        const rows = Math.min(4, Math.max(1, Math.ceil(display.length / 42)));
+        return `<div class="er" data-idx="${idx}" data-q="${esc((display + ' ' + orig).toLowerCase())}">
+          <div class="er-top">
+            <div class="er-orig" dir="auto"><span>النص الحالي:</span>${esc(display)}</div>
+            <button type="button" class="clr hidden" data-clr="${idx}">↺ مسح</button>
+          </div>
+          <textarea rows="${rows}" data-i="${idx}" placeholder="اكتب النص الجديد هنا (أو اتركه فارغاً ليبقى كما هو)"></textarea>
+        </div>`;
+      }).join('');
+    }
+
+    if (mapLinkOrig) {
+      const mw = $('#mapWrap');
+      mw.classList.remove('hidden');
+      mw.innerHTML = `<div class="er" id="mapRow">
+        <div class="er-top">
+          <div class="er-orig" dir="auto"><span>رابط الموقع على الخريطة (اختياري):</span><small dir="ltr">${esc(mapLinkOrig)}</small></div>
+          <button type="button" class="clr hidden" id="mapClr">↺ مسح</button>
+        </div>
+        <input type="url" dir="ltr" id="mapInput" placeholder="https://maps.google.com/... (اتركه فارغاً ليبقى كما هو)">
+      </div>`;
+      $('#mapInput').oninput = (e) => {
+        mapLinkNew = e.target.value;
+        const on = !!mapLinkNew.trim();
+        $('#mapRow').classList.toggle('mod', on);
+        $('#mapClr').classList.toggle('hidden', !on);
+        updateCount();
+      };
+      $('#mapClr').onclick = () => {
+        $('#mapInput').value = '';
+        mapLinkNew = '';
+        $('#mapRow').classList.remove('mod');
+        $('#mapClr').classList.add('hidden');
+        updateCount();
+      };
+    }
+
+    listEl.oninput = (e) => {
+      const ta = e.target;
+      if (ta.dataset.i == null) return;
+      const idx = Number(ta.dataset.i);
+      const orig = extractedTexts[idx];
+      const val = ta.value;
+      if (val.trim()) values.set(orig, val);
+      else values.delete(orig);
+      const row = ta.closest('.er');
+      const on = !!val.trim();
+      row.classList.toggle('mod', on);
+      row.querySelector('.clr').classList.toggle('hidden', !on);
+      updateCount();
+    };
+
+    listEl.onclick = (e) => {
+      const btn = e.target.closest('[data-clr]');
+      if (!btn) return;
+      const idx = Number(btn.dataset.clr);
+      const row = btn.closest('.er');
+      const ta = row.querySelector('textarea');
+      ta.value = '';
+      values.delete(extractedTexts[idx]);
+      row.classList.remove('mod');
+      btn.classList.add('hidden');
+      updateCount();
+    };
+
+    $('#searchBox').oninput = (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      listEl.querySelectorAll('.er').forEach((r) => {
+        r.style.display = !q || r.dataset.q.includes(q) ? '' : 'none';
+      });
+    };
+  }
+
+  function collectPayload() {
+    const texts = {};
+    for (const [k, v] of values.entries()) {
+      const trimmed = v.trim();
+      if (trimmed) texts[k] = trimmed;
+    }
+    const assets = {};
+    if (mapLinkOrig && mapLinkNew.trim()) {
+      const u = mapLinkNew.trim();
+      if (/^https?:\/\//i.test(u)) assets[mapLinkOrig] = u;
+    }
+    return {
+      template: tplId,
+      customerName: $('#cName').value.trim(),
+      customerContact: $('#cContact').value.trim(),
+      title: $('#cName').value.trim(),
+      texts,
+      assets
+    };
+  }
+
+  // معاينة التعديلات
+  $('#btnPreview').onclick = () => {
+    const payload = collectPayload();
+    try {
+      sessionStorage.setItem('invito_order_preview_' + tplId, JSON.stringify({
+        texts: payload.texts,
+        assets: payload.assets,
+        replace: []
+      }));
+    } catch (_) {}
+    const sep = baseUrl.includes('?') ? '&' : '?';
+    $('#prevFrame').src = baseUrl + sep + 'preview=order&t=' + Date.now();
+    $('#prevModal').classList.remove('hidden');
+  };
+  $('#prevClose').onclick = () => {
+    $('#prevModal').classList.add('hidden');
+    $('#prevFrame').src = 'about:blank';
+  };
+
+  function showSuccess(res, payload) {
+    $('#formWrap').classList.add('hidden');
+    $('#actBar').classList.add('hidden');
+    $('#doneCode').textContent = '#' + res.id;
+    $('#doneBox').classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    const s = (siteData && siteData.site) || {};
+    const changed = Object.keys(payload.texts).length + Object.keys(payload.assets).length;
+    const msg = [
+      'مرحباً، طلبت دعوة إلكترونية جديدة وأرغب بإتمام الدفع اليدوي:',
+      `• رقم الطلب: #${res.id}`,
+      `• القالب: ${tplObj.title || tplId} (${tplId})`,
+      payload.customerName ? `• الاسم: ${payload.customerName}` : '',
+      payload.customerContact ? `• التواصل: ${payload.customerContact}` : '',
+      `• الحقول المعدّلة: ${changed}`
+    ].filter(Boolean).join('\n');
+
+    const actions = [];
+    const wa = String(s.whatsapp || '').replace(/\D/g, '');
+    if (wa) {
+      actions.push(`<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(msg)}">تأكيد الدفع عبر واتساب</a>`);
+    }
+    if (s.instagram) {
+      actions.push(`<a class="btn btn-ig" target="_blank" rel="noopener" href="${esc(s.instagram)}">تواصل عبر إنستغرام</a>`);
+    }
+    actions.push('<a class="btn" href="/templates/">العودة إلى القوالب</a>');
+    $('#doneActions').innerHTML = actions.join('');
+  }
+
+  function saveLocalOrderFallback(payload) {
+    const RAND = 'abcdefghjkmnpqrstuvwxyz23456789';
+    const bytes = new Uint8Array(10);
+    crypto.getRandomValues(bytes);
+    const id = [...bytes].map((x) => RAND[x % RAND.length]).join('');
+    const order = {
+      id,
+      template: payload.template,
+      title: payload.title || `طلب: ${tplObj.title || tplId}`,
+      customerName: payload.customerName,
+      customerContact: payload.customerContact,
+      note: [payload.customerName ? 'الزبون: ' + payload.customerName : '', payload.customerContact ? 'التواصل: ' + payload.customerContact : ''].filter(Boolean).join(' | ') || 'طلب محلي',
+      active: false,
+      paid: false,
+      status: 'pending',
+      source: 'customer',
+      created: Date.now(),
+      texts: payload.texts,
+      assets: payload.assets,
+      replace: []
+    };
+    try {
+      const list = JSON.parse(localStorage.getItem('invito_local_orders') || '[]');
+      list.unshift(order);
+      localStorage.setItem('invito_local_orders', JSON.stringify(list));
+    } catch (_) {}
+    return { ok: true, id, template: payload.template, title: order.title, status: 'pending' };
+  }
+
+  $('#btnSubmit').onclick = async () => {
+    const contact = $('#cContact').value.trim();
+    if (!contact) {
+      toast('يرجى كتابة رقم الواتساب أو حساب الإنستغرام للتواصل');
+      $('#cContact').focus();
+      return;
+    }
+    const payload = collectPayload();
+    if (mapLinkNew.trim() && !/^https?:\/\//i.test(mapLinkNew.trim())) {
+      toast('رابط الخريطة يجب أن يبدأ بـ https:// أو http://');
+      $('#mapInput').focus();
+      return;
+    }
+    const changedCount = Object.keys(payload.texts).length + Object.keys(payload.assets).length;
+    if (changedCount === 0 && !confirm('لم تغيّر أياً من نصوص القالب — هل تريد إرسال الطلب كما هو؟')) return;
+
+    const btn = $('#btnSubmit');
+    btn.disabled = true;
+    btn.textContent = 'جارٍ إرسال الطلب…';
+    try {
+      const r = await fetch('/api/order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const isLocalHost = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+      if (!r.ok && isLocalHost && (r.status === 404 || r.status === 405 || r.status === 501)) {
+        const localRes = saveLocalOrderFallback(payload);
+        showSuccess(localRes, payload);
+        return;
+      }
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || ('خطأ ' + r.status));
+      showSuccess(j, payload);
+    } catch (e) {
+      toast(e.message || 'تعذّر إرسال الطلب، حاول مرة أخرى');
+      btn.disabled = false;
+      btn.textContent = '✓ طلب الدعوة';
+    }
+  };
+
+  async function init() {
+    if (!tplId) {
+      showError('لم يُحدَّد القالب المطلوب.');
+      return;
+    }
+    try {
+      siteData = await loadSiteData();
+      const s = siteData.site || {};
+      const rs = document.documentElement.style;
+      if (s.primaryColor) rs.setProperty('--gold', s.primaryColor);
+      if (s.bgColor) rs.setProperty('--bg', s.bgColor);
+      if (s.inkColor) rs.setProperty('--ink', s.inkColor);
+      if (s.favicon) document.querySelector('link[rel=icon]').href = s.favicon;
+
+      tplObj = (siteData.templates || []).find((t) => t && t.id === tplId && t.active !== false);
+      if (!tplObj) {
+        showError('القالب المطلوب غير موجود أو غير متاح حالياً.');
+        return;
+      }
+
+      $('#backLink').href = `/templates/${encodeURIComponent(tplId)}/`;
+      $('#hdTitle').textContent = `طلب قالب: ${tplObj.title || tplId}`;
+      document.title = `طلب ${tplObj.title || tplId} — ${s.name || 'INVITO'}`;
+      const price = tplObj.price || s.price;
+      if (price) {
+        $('#hdPrice').textContent = Number(price).toLocaleString('ar-IQ-u-nu-latn') + ' ' + (s.currency || 'د.ع');
+        $('#hdPrice').classList.remove('hidden');
+      }
+
+      if (tplObj.thumbnail) {
+        const th = tplObj.thumbnail.startsWith('http') || tplObj.thumbnail.startsWith('/') ? tplObj.thumbnail : '/' + tplObj.thumbnail;
+        $('#tplThumb').style.backgroundImage = `url("${th}")`;
+      }
+      $('#tplCat').textContent = tplObj.category || '';
+      $('#tplTitle').textContent = tplObj.title || tplId;
+      $('#tplDesc').textContent = tplObj.description || '';
+
+      baseUrl = await resolveTemplateEntry(tplId);
+      const ex = await loadAndExtract(baseUrl);
+      extractedTexts = ex.texts;
+      mapLinkOrig = ex.mapHref || '';
+
+      renderFields();
+      $('#loadBox').classList.add('hidden');
+      $('#formWrap').classList.remove('hidden');
+      $('#actBar').classList.remove('hidden');
+    } catch (e) {
+      showError(e.message || 'حدث خطأ أثناء تحميل القالب');
+    }
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>

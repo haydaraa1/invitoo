@@ -1,6 +1,7 @@
 {
   "rewrites": [
     { "source": "/i/:slug", "destination": "/invitation.html" },
+    { "source": "/order", "destination": "/order.html" },
     { "source": "/admin", "destination": "/admin.html" }
   ],
   "headers": [
