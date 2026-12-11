@@ -606,15 +606,19 @@ function renderInv(){
     const dt=i.created?new Date(i.created).toLocaleDateString('ar-IQ'):'';
     const cnt=Object.keys(i.texts||{}).length;
     const sub=[i.note||'',cnt?`${cnt} تعديل`:'',dt].filter(Boolean).join(' · ');
-    return `<tr data-id="${esc(i.id)}"><td><b>${esc(i.title||'بدون اسم')}</b> ${badge} ${src}<br><small class="status">${esc(sub)}</small></td><td>${esc(tplName(i.template))}</td><td><small dir="ltr">${esc(pubLink(i))}</small><br><small class="status">الحضور: <span dir="ltr">${esc(guestsLink(i))}</span></small></td><td>${pending?'<button class="btn sm ok" data-a="activate">✓ تفعيل (تم الدفع)</button>':''}<button class="btn sm" data-a="edit">تعديل</button><button class="btn sm" data-a="prev">معاينة</button><button class="btn sm" data-a="copy">نسخ الرابط</button><button class="btn sm" data-a="guests">نسخ رابط الحضور</button><button class="btn sm" data-a="wa">واتساب</button></td></tr>`;
+    return `<tr data-id="${esc(i.id)}"><td><b>${esc(i.title||'بدون اسم')}</b> ${badge} ${src}<br><small class="status">${esc(sub)}</small></td><td>${esc(tplName(i.template))}</td><td><small class="status">رابط الدعوة:</small><br><small dir="ltr">${esc(pubLink(i))}</small><br><small class="status">رابط الحضور:</small><br><small dir="ltr">${esc(guestsLink(i))}</small></td><td>${pending?'<button class="btn sm ok" data-a="activate">✓ تفعيل (تم الدفع)</button>':''}<button class="btn sm" data-a="edit">تعديل</button><button class="btn sm" data-a="prev">معاينة</button><button class="btn sm" data-a="copy">نسخ رابط الدعوة</button><button class="btn sm" data-a="guests">نسخ رابط الحضور</button><button class="btn sm" data-a="both">نسخ الرابطين</button><button class="btn sm" data-a="wa">واتساب</button></td></tr>`;
   }).join('')||'<tr><td colspan="4" class="status">لا توجد دعوات مطابقة.</td></tr>';
 }
 $('#iq').oninput=renderInv;
 if($('#iFilter'))$('#iFilter').onchange=renderInv;
 if($('#iRefresh'))$('#iRefresh').onclick=()=>refreshInv(false);
 async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}x.remove();return ok}}
-function doCopy(i){if(!baseUrl()){toast('اكتب رابط الموقع المنشور أولاً في «معلومات الموقع»');return}copyText(pubLink(i)).then(ok=>toast(ok?'تم نسخ الرابط ✓':'تعذّر النسخ'))}
+function doCopy(i){if(!baseUrl()){toast('اكتب رابط الموقع المنشور أولاً في «معلومات الموقع»');return}copyText(pubLink(i)).then(ok=>toast(ok?'تم نسخ رابط الدعوة ✓':'تعذّر النسخ'))}
 function doGuestsCopy(i){const link=guestsLink(i);copyText(link).then(ok=>toast(ok?'تم نسخ رابط قائمة الحضور ✓':'تعذّر النسخ'));}
+function doCopyBoth(i){if(!baseUrl()){toast('اكتب رابط الموقع المنشور أولاً في «معلومات الموقع»');return}
+  const msg='رابط الدعوة:\n'+pubLink(i)+'\n\nرابط قائمة الحضور:\n'+guestsLink(i);
+  copyText(msg).then(ok=>toast(ok?'تم نسخ الرابطين ✓':'تعذّر النسخ'));
+}
 function waPhone(contact){
   const s=String(contact||'').trim();
   if(!s||s.includes('@')||/[a-zA-Z]/.test(s))return '';
@@ -626,7 +630,7 @@ function waPhone(contact){
 function doWa(i){
   if(!baseUrl()){toast('اكتب رابط الموقع المنشور أولاً في «معلومات الموقع»');return}
   const phone=waPhone(i.customerContact);
-  const msg='دعوتكم الإلكترونية جاهزة:\n'+pubLink(i);
+  const msg='دعوتكم الإلكترونية جاهزة:\n'+pubLink(i)+'\n\nرابط قائمة الحضور:\n'+guestsLink(i);
   window.open((phone?`https://wa.me/${phone}`:'https://wa.me/')+'?text='+encodeURIComponent(msg),'_blank');
 }
 function doPrev(i){
@@ -639,7 +643,7 @@ async function doActivate(i){
   setDirty(true);renderInv();toast('تم تفعيل الدعوة — اضغط 💾 حفظ لنشر الرابط');
 }
 $('#invBody').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=invs.find(x=>x.id===b.closest('tr').dataset.id);if(!i)return;
-  const fn=({activate:()=>doActivate(i),edit:()=>openInv(i.id),copy:()=>doCopy(i),guests:()=>doGuestsCopy(i),wa:()=>doWa(i),prev:()=>doPrev(i)})[b.dataset.a]; if(fn) fn();};
+  const fn=({activate:()=>doActivate(i),edit:()=>openInv(i.id),copy:()=>doCopy(i),guests:()=>doGuestsCopy(i),both:()=>doCopyBoth(i),wa:()=>doWa(i),prev:()=>doPrev(i)})[b.dataset.a]; if(fn) fn();};
 $('#iAdd').onclick=()=>{if(!root&&!online){toast('اختر مجلد الموقع أولاً');return}if(!data.templates.length){toast('لا توجد قوالب');return}openInv(null)};
 
 let cur=null,curNew=false;
