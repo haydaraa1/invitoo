@@ -131,4 +131,7 @@
 
   // safety fallback
   setTimeout(finish, DURATION_MS + 1500);
+
+  // tap/click to skip (no visible button)
+  overlay.addEventListener('click', function(){ finish(); });
 })();
