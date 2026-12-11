@@ -95,7 +95,11 @@ td .btn.sm{margin:1px}
   <p><button class="btn fill" id="bOpen2">📁 اختيار مجلد الموقع</button></p>
   <div id="onbox" class="hidden">
     <h3>الدخول عبر الإنترنت (من أي هاتف أو متصفح)</h3>
-    <p><input type="password" id="apw" placeholder="كلمة مرور المسؤول" autocomplete="current-password"> <button class="btn fill" id="bLogin">دخول</button></p>
+    <p style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <input type="text" id="auser" placeholder="اسم المستخدم" autocomplete="username" style="max-width:220px">
+      <input type="password" id="apw" placeholder="الرمز / كلمة المرور" autocomplete="current-password" style="max-width:220px">
+      <button class="btn fill" id="bLogin">دخول</button>
+    </p>
   </div>
 </div>
 
@@ -258,7 +262,7 @@ td .btn.sm{margin:1px}
 (function(){
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let online=false, apw='', invs=[], loadedInvIds=new Set(), data=null, root=null, staged=new Map(), dirty=false, editing=null, isNew=false, pending=new Map(), urlCache=new Map();
+let online=false, apw='', auser='', invs=[], loadedInvIds=new Set(), data=null, root=null, staged=new Map(), dirty=false, editing=null, isNew=false, pending=new Map(), urlCache=new Map();
 
 const DEFAULT={site:{domain:'',name:'INVITO',tagline:'',logo:'brand/logo.png',favicon:'favicon.ico',price:20000,currency:'د.ع',whatsapp:'',instagram:'',orderButton:'اطلب دعوتك',orderMessage:'مرحباً، أرغب بطلب دعوة إلكترونية من قالب:',primaryColor:'#B9955E',bgColor:'#cad3c7',inkColor:'#3A322A',footer:''},categories:[],templates:[]};
 
@@ -277,7 +281,7 @@ async function putFile(path,blob){
   else staged.set(path,blob);
 }
 const API='/api/admin';
-async function api(action,body,pw){const r=await fetch(API+'?action='+action,{method:body?'POST':'GET',cache:'no-store',headers:{'Content-Type':'application/json','x-admin-password':pw||apw},body:body?JSON.stringify(body):undefined});let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw new Error(j.error||('خطأ '+r.status));return j}
+async function api(action,body,pw,user){const headers={'Content-Type':'application/json','x-admin-password':pw||apw};const u=(user!==undefined?user:auser);if(u)headers['x-admin-user']=u;const r=await fetch(API+'?action='+action,{method:body?'POST':'GET',cache:'no-store',headers,body:body?JSON.stringify(body):undefined});let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw new Error(j.error||('خطأ '+r.status));return j}
 async function onlineUpload(path,blob){
   if(!/^uploads\//.test(path))throw new Error('الرفع عبر الإنترنت لصور وملفات الدعوات فقط');
   if(blob.size<=2.5*1048576){
@@ -340,20 +344,24 @@ $('#fJson').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{data=n
 $('#bOpen').onclick=$('#bOpen2').onclick=openFolder;
 $('#bFile').onclick=()=>$('#fJson').click();
 async function login(silent){
-  const pw=$('#apw').value;if(!pw)return;
+  const pw=$('#apw').value;
+  const user=($('#auser')?$('#auser').value.trim():'');
+  if(!pw||!user){ if(!silent) toast('أدخل اسم المستخدم والرمز'); return; }
   try{
-    await api('check',null,pw);apw=pw;localStorage.setItem('invito_pw',pw);
+    await api('check',null,pw,user);apw=pw;auser=user;localStorage.setItem('invito_pw',pw);localStorage.setItem('invito_user',user);
     const j=await api('load');online=true;root=null;staged.clear();urlCache.clear();let seeded=false;
     if(j.siteData)data=norm(j.siteData);
     else{try{data=norm(await (await fetch('/site-data.json',{cache:'no-store'})).json());seeded=true}catch(e){data=norm(JSON.parse(JSON.stringify(DEFAULT)))}}
     invs=j.invitations||[];loadedInvIds=new Set(invs.map(x=>x&&x.id).filter(Boolean));enter();
     const fb=document.querySelector('nav button[data-t=files]');if(fb)fb.style.display='none';
     if(seeded){setDirty(true);toast('أول دخول: اضغط حفظ لنقل بيانات الموقع إلى قاعدة البيانات')}
-  }catch(e){if(silent)localStorage.removeItem('invito_pw');else toast(e.message)}
+  }catch(e){if(silent){localStorage.removeItem('invito_pw');localStorage.removeItem('invito_user');}else toast(e.message)}
 }
-$('#bLogin').onclick=()=>login(false);$('#apw').onkeydown=e=>{if(e.key==='Enter')login(false)};
-document.addEventListener('click',e=>{if(e.target.id==='lo'){e.preventDefault();localStorage.removeItem('invito_pw');location.reload()}});
-(async()=>{try{const r=await fetch(API+'?action=ping',{cache:'no-store'});const j=await r.json();if(j&&j.ok){$('#onbox').classList.remove('hidden');const s=localStorage.getItem('invito_pw');if(s&&j.configured){$('#apw').value=s;login(true)}}}catch(e){}})();
+$('#bLogin').onclick=()=>login(false);
+$('#apw').onkeydown=e=>{if(e.key==='Enter')login(false)};
+if($('#auser'))$('#auser').onkeydown=e=>{if(e.key==='Enter')login(false)};
+document.addEventListener('click',e=>{if(e.target.id==='lo'){e.preventDefault();localStorage.removeItem('invito_pw');localStorage.removeItem('invito_user');location.reload()}});
+(async()=>{try{const r=await fetch(API+'?action=ping',{cache:'no-store'});const j=await r.json();if(j&&j.ok){$('#onbox').classList.remove('hidden');const s=localStorage.getItem('invito_pw');const u=localStorage.getItem('invito_user');if(s&&u&&j.configured){$('#apw').value=s;if($('#auser'))$('#auser').value=u;login(true)}}}catch(e){}})();
 
 /* ---------- حفظ ---------- */
 async function saveOnline(msg){

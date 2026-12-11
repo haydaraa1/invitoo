@@ -30,12 +30,23 @@ async function kvKeys(prefix) {
   return (await r.json()).map((x) => x.key);
 }
 
+function safeEq(got, want) {
+  const a = Buffer.from(String(got || ''));
+  const b = Buffer.from(String(want || ''));
+  if (!a.length || !b.length || a.length !== b.length) return false;
+  return crypto.timingSafeEqual(a, b);
+}
+
 function authed(req) {
-  const want = process.env.ADMIN_PASSWORD || '';
-  const got = String(req.headers['x-admin-password'] || '');
-  if (!want) return false;
-  const a = Buffer.from(got), b = Buffer.from(want);
-  return a.length === b.length && crypto.timingSafeEqual(a, b);
+  const wantPass = process.env.ADMIN_PASSWORD || '';
+  const wantUser = process.env.ADMIN_USER || process.env.ADMIN_USERNAME || '';
+  const gotPass = String(req.headers['x-admin-password'] || '');
+  const gotUser = String(req.headers['x-admin-user'] || '');
+  if (!wantPass) return false;
+  if (wantUser) {
+    return safeEq(gotUser, wantUser) && safeEq(gotPass, wantPass);
+  }
+  return safeEq(gotPass, wantPass);
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const publicUrl = (obj) => `${base()}/storage/v1/object/public/uploads/${obj}`;
