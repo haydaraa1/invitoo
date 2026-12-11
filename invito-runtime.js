@@ -223,46 +223,101 @@
     if (!slug) return;
     var sent = {};
     function norm(s){ return String(s||'').replace(/\s+/g,' ').trim(); }
-    function pickName(root){
-      var sels = ['input[name="name"]','input[name="fullName"]','input[name="guestName"]','input[type="text"]','input:not([type])','textarea'];
-      for (var i=0;i<sels.length;i++){
-        var el = root.querySelector(sels[i]);
-        if (el && norm(el.value)) return norm(el.value);
+    function valOf(el){ return el ? norm(el.value || el.textContent || '') : ''; }
+    function pickBy(root, selectors){
+      for (var i=0;i<selectors.length;i++){
+        try {
+          var el = root.querySelector(selectors[i]);
+          var v = valOf(el);
+          if (v) return v;
+        } catch(e) {}
       }
-      // fallback: any visible text input in document rsvp area
-      var inputs = root.querySelectorAll('input');
-      for (var j=0;j<inputs.length;j++){
-        var inp = inputs[j];
-        var tp = (inp.getAttribute('type')||'text').toLowerCase();
-        if ((tp==='text'||tp==='tel'||tp==='') && norm(inp.value) && norm(inp.value).length >= 2) return norm(inp.value);
+      return '';
+    }
+    function pickName(root){
+      var name = pickBy(root, [
+        'input[name="name"]','input[name="fullName"]','input[name="guestName"]','input[name="guest_name"]',
+        'input[placeholder*="الاسم"]','input[placeholder*="اسم"]','input[aria-label*="اسم"]',
+        '[data-field="name"] input','[data-name="name"] input'
+      ]);
+      if (name) return name;
+      var sels = ['input[type="text"]','input:not([type])','textarea'];
+      for (var i=0;i<sels.length;i++){
+        var els = root.querySelectorAll(sels[i]);
+        for (var j=0;j<els.length;j++){
+          var el = els[j];
+          var tp = (el.getAttribute('type')||'text').toLowerCase();
+          if (tp === 'hidden' || tp === 'submit' || tp === 'button' || tp === 'checkbox' || tp === 'radio') continue;
+          var v = valOf(el);
+          var ph = norm(el.getAttribute('placeholder')||'');
+          if (/هاتف|phone|جوال|email|بريد|عدد|count|note|message|تهنئ|رسالة/i.test(ph)) continue;
+          if (v && v.length >= 2) return v;
+        }
       }
       return '';
     }
     function pickCount(root){
-      var el = root.querySelector('[name="count"],[name="guests"],[name="attendanceCount"],select');
-      if (el && el.value) { var n = parseInt(el.value,10); if (n>0) return n; }
-      // da3wa style: number in a counter element
-      var m = (root.innerText||'').match(/\b(\d{1,2})\b/);
+      var count = pickBy(root, [
+        'input[name="count"]','input[name="guests"]','input[name="attendanceCount"]','input[name="guestCount"]','input[name="persons"]','input[name="number"]',
+        'select[name="count"]','select[name="guests"]','select[name="attendanceCount"]',
+        'input[placeholder*="عدد"]','input[aria-label*="عدد"]','select[aria-label*="عدد"]'
+      ]);
+      if (count) {
+        var n = parseInt(String(count).replace(/[^\d]/g,''), 10);
+        if (n > 0) return Math.min(50, n);
+      }
+      // try labeled controls in rsvp block
+      var labels = root.querySelectorAll('label,div,span,p');
+      for (var i=0;i<labels.length;i++){
+        var tx = norm(labels[i].textContent||'');
+        if (tx.length < 2 || tx.length > 40) continue;
+        if (/عدد|كم شخص|المرافقين|الحضور/.test(tx)) {
+          var inp = labels[i].querySelector('input,select') || (labels[i].nextElementSibling && labels[i].nextElementSibling.querySelector && labels[i].nextElementSibling.querySelector('input,select')) || labels[i].parentElement && labels[i].parentElement.querySelector('input,select');
+          if (inp) {
+            var n2 = parseInt(String(inp.value||'').replace(/[^\d]/g,''),10);
+            if (n2 > 0) return Math.min(50, n2);
+          }
+        }
+      }
       return 1;
     }
     function pickStatus(root){
-      var active = root.querySelector('[aria-pressed="true"],.active,.selected,.is-active');
+      var active = root.querySelector('[aria-pressed="true"],.active,.selected,.is-active,input[type="radio"]:checked');
       if (active) {
-        var txt = norm(active.textContent||'');
-        if (/اعتذار|لا|decline|no/i.test(txt)) return 'no';
+        var txt = norm(active.textContent || active.value || (active.getAttribute && (active.getAttribute('aria-label')||'')) || '');
+        if (/اعتذار|لا|decline|no|رفض/i.test(txt)) return 'no';
         if (/ربما|maybe/i.test(txt)) return 'maybe';
-        if (/حضور|نعم|yes|confirm/i.test(txt)) return 'confirmed';
+        if (/حضور|نعم|yes|confirm|موافق/i.test(txt)) return 'confirmed';
       }
       return 'confirmed';
+    }
+    function pickNote(root){
+      var note = pickBy(root, [
+        'textarea[name="message"]','textarea[name="note"]','textarea[name="greeting"]','textarea[name="congrats"]','textarea[name="comment"]',
+        'input[name="message"]','input[name="note"]','input[name="greeting"]',
+        'textarea[placeholder*="تهن"]','textarea[placeholder*="رسالة"]','textarea[placeholder*="ملاحظة"]','textarea[placeholder*="كلمة"]',
+        'input[placeholder*="تهن"]','input[placeholder*="رسالة"]','input[placeholder*="ملاحظة"]','input[placeholder*="كلمة"]',
+        '[data-field="message"] textarea','[data-field="message"] input'
+      ]);
+      if (note) return note;
+      var textareas = root.querySelectorAll('textarea');
+      for (var i=0;i<textareas.length;i++){
+        var v = valOf(textareas[i]);
+        if (v) return v;
+      }
+      return '';
     }
     function sendGuest(name, root){
       name = norm(name);
       if (!name || name.length < 2) return;
-      var key = name.toLowerCase();
+      var status = pickStatus(root||document);
+      var count = pickCount(root||document);
+      var note = pickNote(root||document);
+      var key = (name + '|' + status + '|' + count + '|' + note).toLowerCase();
       var now = Date.now();
-      if (sent[key] && (now - sent[key]) < 5000) return;
+      if (sent[key] && (now - sent[key]) < 8000) return;
       sent[key] = now;
-      var payload = { c: slug, name: name, count: pickCount(root||document), status: pickStatus(root||document) };
+      var payload = { c: slug, name: name, count: count, status: status, note: note };
       try {
         fetch('/api/guests', {
           method: 'POST',
@@ -274,7 +329,7 @@
     }
     function findRoot(el){
       if (!el || !el.closest) return document;
-      return el.closest('#da3wa-rsvp, [data-rsvp], .rsvp, [class*="rsvp"], form') || document;
+      return el.closest('#da3wa-rsvp, [data-rsvp], .rsvp, [class*="rsvp"], form, section') || document;
     }
     function handleTrigger(target){
       var root = findRoot(target);
@@ -285,13 +340,12 @@
     document.addEventListener('click', function(e){
       var btn = e.target && e.target.closest ? e.target.closest('button, [role="button"], input[type="submit"], a') : null;
       if (!btn) return;
-      var root = findRoot(btn);
       var txt = norm(btn.textContent || btn.value || '');
       var inRsvp = !!(btn.closest && btn.closest('#da3wa-rsvp, [data-rsvp], .rsvp, [class*="rsvp"]'));
-      var looksSubmit = /تأكيد|ارسال|إرسال|send|submit|rsvp|حضور|سجل|confirm/i.test(txt) || /submit|confirm|send/i.test(btn.className||'') || /submit|confirm|send/i.test(btn.id||'');
+      var looksSubmit = /تأكيد|ارسال|إرسال|send|submit|rsvp|حضور|سجل|confirm|أرسل/i.test(txt) || /submit|confirm|send/i.test(btn.className||'') || /submit|confirm|send/i.test(btn.id||'');
       if (inRsvp || looksSubmit) {
-        setTimeout(function(){ handleTrigger(btn); }, 50);
-        setTimeout(function(){ handleTrigger(btn); }, 800);
+        setTimeout(function(){ handleTrigger(btn); }, 80);
+        setTimeout(function(){ handleTrigger(btn); }, 1000);
       }
     }, true);
     document.addEventListener('submit', function(e){
@@ -301,7 +355,7 @@
         var name = pickName(root);
         if (!name) name = pickName(document);
         if (name) sendGuest(name, root);
-      }, 50);
+      }, 80);
     }, true);
   }
 

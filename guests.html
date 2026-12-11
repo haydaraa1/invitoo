@@ -97,14 +97,17 @@
     $('list').innerHTML = list.map(function(g){
       var st = statusLabel(g && g.status);
       var cnt = Math.max(1, Math.floor(Number(g&&g.count)||1));
+      var note = (g && g.note) ? String(g.note) : '';
       var meta = [];
-      if (cnt > 1) meta.push('عدد الأشخاص: ' + cnt);
+      meta.push('عدد الحضور: ' + cnt);
       if (g && g.phone) meta.push('هاتف: ' + g.phone);
-      if (g && g.note) meta.push(g.note);
       if (g && g.at) meta.push(fmtTime(g.at));
       return '<div class="row">' +
-        '<div><div class="name">' + esc(g && g.name || '') + '</div>' +
-        (meta.length ? '<div class="meta">' + esc(meta.join(' · ')) + '</div>' : '') + '</div>' +
+        '<div style="min-width:0">' +
+          '<div class="name">' + esc(g && g.name || '') + '</div>' +
+          '<div class="meta">' + esc(meta.join(' · ')) + '</div>' +
+          (note ? '<div class="meta" style="margin-top:6px;color:#5f564c"><b>التهنئة:</b> ' + esc(note) + '</div>' : '') +
+        '</div>' +
         '<span class="pill ' + (st.cls === 'yes' ? '' : st.cls) + '">' + esc(st.t) + '</span>' +
       '</div>';
     }).join('');
