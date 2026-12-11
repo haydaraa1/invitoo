@@ -116,12 +116,20 @@
     if (!c) { showErr('رابط القائمة غير صالح (المعرف مفقود).'); $('sub').textContent = 'تعذر تحميل القائمة.'; return; }
     $('sub').textContent = 'جارٍ تحميل القائمة...';
     fetch('/api/guests?c=' + encodeURIComponent(c), { cache:'no-store', headers:{'Accept':'application/json'} })
-      .then(function(r){ return r.json().then(function(d){ return {ok:r.ok, d:d}; }); })
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(d){ return {ok:r.ok, status:r.status, d:d}; }); })
       .then(function(res){
-        if (!res.ok) throw new Error((res.d && res.d.error) || 'تعذر تحميل القائمة');
+        if (!res.ok) {
+          var msg = (res.d && (res.d.error || res.d.message)) || ('HTTP ' + res.status);
+          throw new Error(msg);
+        }
         render(res.d.guests || []);
       })
-      .catch(function(e){ showErr('تعذر تحميل القائمة. تأكد من الرابط أو جرّب لاحقاً.'); $('sub').textContent='تعذر التحميل.'; console.warn(e); });
+      .catch(function(e){
+        var msg = (e && e.message) ? e.message : 'تعذر تحميل القائمة';
+        showErr('تعذر تحميل القائمة: ' + msg);
+        $('sub').textContent='تعذر التحميل.';
+        console.warn(e);
+      });
   }
   $('refreshBtn').onclick = load;
   $('copyBtn').onclick = function(){
