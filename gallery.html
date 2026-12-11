@@ -65,9 +65,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
   const cats=(d.categories&&d.categories.length?d.categories:[...new Set(all.map(t=>t.category))]);
   let cur='';
   function orderLink(t){
-    const msg=encodeURIComponent((s.orderMessage||'مرحباً، أرغب بطلب دعوة من قالب:')+' '+t.title+' ('+t.id+')');
-    if(s.whatsapp)return `https://wa.me/${String(s.whatsapp).replace(/\D/g,'')}?text=${msg}`;
-    return s.instagram||'';
+    return '/order.html?tpl=' + encodeURIComponent(t.id);
   }
   function chips(){
     $('#chips').innerHTML=[['','الكل',all.length],...cats.map(c=>[c,c,all.filter(t=>t.category===c).length])]
@@ -80,7 +78,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
       return `<a class="card" href="${esc(t.preview)}"><div class="im"><img loading="lazy" src="${esc(t.thumbnail)}" alt="${esc(t.title)}"></div>
       <div class="tx"><small>${esc(t.category)}</small><h2>${esc(t.title)}</h2>${t.description?`<p>${esc(t.description)}</p>`:''}
       ${t.price?`<span class="pr">${money(t.price)}</span>`:''}
-      <div class="go"><span>معاينة</span>${link?`<span class="f" data-o="${esc(link)}">${esc(s.orderButton||'اطلب')}</span>`:''}</div></div></a>`}).join('')||'<p class="empty">لا توجد قوالب في هذا القسم.</p>';
+      <div class="go"><span>معاينة</span>${link?`<span class="f" data-o="${esc(link)}">${esc(s.orderButton||'اطلب الدعوة')}</span>`:''}</div></div></a>`}).join('')||'<p class="empty">لا توجد قوالب في هذا القسم.</p>';
   }
   $('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;chips();grid()};
   $('#grid').onclick=e=>{const o=e.target.closest('[data-o]');if(o){e.preventDefault();window.open(o.dataset.o,'_blank','noopener')}};

@@ -1,0 +1,5 @@
+function orderLink(t){
+    const msg=encodeURIComponent((s.orderMessage||'مرحباً، أرغب بطلب دعوة من قالب:')+' '+t.title+' ('+t.id+')');
+    if(s.whatsapp)return `https://wa.me/${String(s.whatsapp).replace(/\D/g,'')}?text=${msg}`;
+    return s.instagram||'';
+  

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>قائمة الحضور</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+  :root{--bg:#F4F1EA;--paper:#FBF8F2;--ink:#2E2A25;--muted:#6f675d;--gold:#B9955E;--line:#E4D6BC;--ok:#5f7a57;--no:#a45b52}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',sans-serif;line-height:1.7}
+  .wrap{max-width:860px;margin:0 auto;padding:20px 14px 40px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 10px 28px rgba(42,33,22,.06)}
+  h1{margin:0;font-size:24px;color:#3f3529} .sub{color:var(--muted);font-size:14px;margin-top:4px}
+  .top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:13px;color:var(--muted)}
+  .badge b{color:var(--ink)}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 14px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer;text-decoration:none}
+  .btn.primary{background:#424c40;color:#fff;border-color:#424c40}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+  .stat .n{font-size:24px;font-weight:700;color:#3f3529}
+  .stat .l{font-size:12px;color:var(--muted)}
+  .list{margin-top:16px;display:grid;gap:10px}
+  .row{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .name{font-weight:700;font-size:15px}
+  .meta{font-size:12px;color:var(--muted);margin-top:2px}
+  .pill{flex-shrink:0;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#eef3ea;color:var(--ok);border:1px solid #dbe6d6}
+  .pill.no{background:#fbf0ee;color:var(--no);border-color:#f0ddda}
+  .pill.maybe{background:#fbf6ea;color:#8a6a2f;border-color:#efe3c8}
+  .empty{padding:28px 16px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:14px;margin-top:16px}
+  .err{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;background:#fbf0ee;color:#8a3f37;border:1px solid #f0ddda}
+  .foot{margin-top:14px;font-size:12px;color:var(--muted);text-align:center}
+  @media (max-width:640px){.stats{grid-template-columns:1fr}.row{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="top">
+        <div>
+          <h1>قائمة الحضور</h1>
+          <div class="sub" id="sub">جارٍ تحميل القائمة...</div>
+        </div>
+        <div class="badge">رقم الدعوة: <b id="cid">—</b></div>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="refreshBtn" type="button">تحديث القائمة</button>
+        <button class="btn" id="copyBtn" type="button">نسخ رابط القائمة</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="n" id="totalCount">0</div><div class="l">إجمالي الردود</div></div>
+        <div class="stat"><div class="n" id="yesCount">0</div><div class="l">مؤكدون الحضور</div></div>
+        <div class="stat"><div class="n" id="peopleCount">0</div><div class="l">عدد الأشخاص</div></div>
+      </div>
+      <div class="err" id="err"></div>
+      <div class="list" id="list"></div>
+      <div class="foot">هذا الرابط ثابت — تتحدّث القائمة تلقائياً عند تسجيل ضيوف جدد من الدعوة.</div>
+    </div>
+  </div>
+<script>
+(function(){
+  var qs = new URLSearchParams(location.search);
+  var c = (qs.get('c') || '').replace(/[^a-zA-Z0-9_-]/g, '');
+  var $ = function(id){ return document.getElementById(id); };
+  $('cid').textContent = c || '—';
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(ch){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]; }); }
+  function fmtTime(t){
+    try { return new Date(Number(t)||Date.now()).toLocaleString('ar-IQ', { dateStyle:'medium', timeStyle:'short' }); }
+    catch(e){ return ''; }
+  }
+  function statusLabel(s){
+    s = String(s||'').toLowerCase();
+    if (s === 'no' || s === 'declined' || s === 'اعتذار' || s === 'لا') return {t:'اعتذر', cls:'no'};
+    if (s === 'maybe' || s === 'ربما') return {t:'ربما', cls:'maybe'};
+    return {t:'مؤكد', cls:'yes'};
+  }
+  function render(guests){
+    var list = Array.isArray(guests) ? guests.slice() : [];
+    list.sort(function(a,b){ return (Number(b&&b.at)||0) - (Number(a&&a.at)||0); });
+    var yes = 0, people = 0;
+    list.forEach(function(g){
+      var st = String(g&&g.status||'confirmed').toLowerCase();
+      var isYes = !(st === 'no' || st === 'declined' || st === 'اعتذار' || st === 'لا');
+      var cnt = Math.max(1, Math.floor(Number(g&&g.count)||1));
+      if (isYes) { yes += 1; people += cnt; }
+    });
+    $('totalCount').textContent = String(list.length);
+    $('yesCount').textContent = String(yes);
+    $('peopleCount').textContent = String(people);
+    $('sub').textContent = list.length ? ('آخر تحديث: ' + fmtTime(list[0] && list[0].at)) : 'لا يوجد مسجلون بعد.';
+    if (!list.length) {
+      $('list').innerHTML = '<div class="empty">لم يسجّل أي ضيف بعد.<br>عندما يضيف المدعوون أسماءهم من الدعوة ستظهر هنا تلقائياً.</div>';
+      return;
+    }
+    $('list').innerHTML = list.map(function(g){
+      var st = statusLabel(g && g.status);
+      var cnt = Math.max(1, Math.floor(Number(g&&g.count)||1));
+      var meta = [];
+      if (cnt > 1) meta.push('عدد الأشخاص: ' + cnt);
+      if (g && g.phone) meta.push('هاتف: ' + g.phone);
+      if (g && g.note) meta.push(g.note);
+      if (g && g.at) meta.push(fmtTime(g.at));
+      return '<div class="row">' +
+        '<div><div class="name">' + esc(g && g.name || '') + '</div>' +
+        (meta.length ? '<div class="meta">' + esc(meta.join(' · ')) + '</div>' : '') + '</div>' +
+        '<span class="pill ' + (st.cls === 'yes' ? '' : st.cls) + '">' + esc(st.t) + '</span>' +
+      '</div>';
+    }).join('');
+  }
+  function showErr(msg){ var el=$('err'); el.style.display='block'; el.textContent=msg; }
+  function clearErr(){ var el=$('err'); el.style.display='none'; el.textContent=''; }
+  function load(){
+    clearErr();
+    if (!c) { showErr('رابط القائمة غير صالح (المعرف مفقود).'); $('sub').textContent = 'تعذر تحميل القائمة.'; return; }
+    $('sub').textContent = 'جارٍ تحميل القائمة...';
+    fetch('/api/guests?c=' + encodeURIComponent(c), { cache:'no-store', headers:{'Accept':'application/json'} })
+      .then(function(r){ return r.json().then(function(d){ return {ok:r.ok, d:d}; }); })
+      .then(function(res){
+        if (!res.ok) throw new Error((res.d && res.d.error) || 'تعذر تحميل القائمة');
+        render(res.d.guests || []);
+      })
+      .catch(function(e){ showErr('تعذر تحميل القائمة. تأكد من الرابط أو جرّب لاحقاً.'); $('sub').textContent='تعذر التحميل.'; console.warn(e); });
+  }
+  $('refreshBtn').onclick = load;
+  $('copyBtn').onclick = function(){
+    var url = location.origin + location.pathname + '?c=' + encodeURIComponent(c);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function(){ $('copyBtn').textContent='تم النسخ'; setTimeout(function(){ $('copyBtn').textContent='نسخ رابط القائمة'; }, 1500); });
+    } else {
+      prompt('انسخ رابط القائمة:', url);
+    }
+  };
+  load();
+  setInterval(load, 15000);
+})();
+</script>
+</body>
+</html>

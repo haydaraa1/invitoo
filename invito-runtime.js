@@ -21,6 +21,34 @@
     (document.head || document.documentElement).appendChild(noCta);
   }
 
+  // علامة مائية في المعاينة العامة فقط (بدون ?c=slug) حتى لا يُحفظ التصميم بدون دفع
+  if (!slug && tplId && window.self === window.top) {
+    (function addInvitoWatermark() {
+      if (document.getElementById('invito-watermark')) return;
+      var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='340' height='220'>" +
+        "<g transform='rotate(-28 170 110)'>" +
+        "<text x='20' y='95' font-size='34' font-family='Georgia,Times,serif' fill='rgba(62,47,34,0.13)' font-weight='700' letter-spacing='6'>INVITO</text>" +
+        "<text x='70' y='150' font-size='18' font-family='Tajawal,Arial,sans-serif' fill='rgba(62,47,34,0.10)' font-weight='600' letter-spacing='2'>invito · معاينة</text>" +
+        "</g></svg>";
+      var url = "url(\"data:image/svg+xml," + encodeURIComponent(svg) + "\")";
+      var wm = document.createElement('div');
+      wm.id = 'invito-watermark';
+      wm.setAttribute('aria-hidden', 'true');
+      wm.style.cssText = 'position:fixed;inset:0;z-index:60;pointer-events:none;background-image:' + url + ';background-repeat:repeat;background-size:340px 220px;';
+      var badge = document.createElement('div');
+      badge.id = 'invito-watermark-badge';
+      badge.style.cssText = 'position:fixed;top:14px;left:14px;z-index:61;pointer-events:none;font-family:Tajawal,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.12em;color:rgba(62,47,34,.30);background:rgba(251,246,236,.58);padding:5px 10px;border-radius:999px;border:1px solid rgba(198,161,91,.24);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);';
+      badge.textContent = 'INVITO PREVIEW';
+      function mount() {
+        if (!document.body) return;
+        if (!document.getElementById('invito-watermark')) document.body.appendChild(wm);
+        if (!document.getElementById('invito-watermark-badge')) document.body.appendChild(badge);
+      }
+      if (document.body) mount();
+      else document.addEventListener('DOMContentLoaded', mount, { once: true });
+    })();
+  }
+
   var hide = document.createElement('style');
   hide.id = 'invito-hide';
   hide.textContent = 'html{visibility:hidden!important}';
@@ -190,8 +218,96 @@
     return !!(window.__next_f || document.querySelector('script[src*="/_next/"]'));
   }
 
+  // التقاط أسماء الحضور من نموذج RSVP داخل الدعوة (للدعوات الحقيقية فقط ?c=)
+  function setupGuestCapture() {
+    if (!slug) return;
+    var sent = {};
+    function norm(s){ return String(s||'').replace(/\s+/g,' ').trim(); }
+    function pickName(root){
+      var sels = ['input[name="name"]','input[name="fullName"]','input[name="guestName"]','input[type="text"]','input:not([type])','textarea'];
+      for (var i=0;i<sels.length;i++){
+        var el = root.querySelector(sels[i]);
+        if (el && norm(el.value)) return norm(el.value);
+      }
+      // fallback: any visible text input in document rsvp area
+      var inputs = root.querySelectorAll('input');
+      for (var j=0;j<inputs.length;j++){
+        var inp = inputs[j];
+        var tp = (inp.getAttribute('type')||'text').toLowerCase();
+        if ((tp==='text'||tp==='tel'||tp==='') && norm(inp.value) && norm(inp.value).length >= 2) return norm(inp.value);
+      }
+      return '';
+    }
+    function pickCount(root){
+      var el = root.querySelector('[name="count"],[name="guests"],[name="attendanceCount"],select');
+      if (el && el.value) { var n = parseInt(el.value,10); if (n>0) return n; }
+      // da3wa style: number in a counter element
+      var m = (root.innerText||'').match(/\b(\d{1,2})\b/);
+      return 1;
+    }
+    function pickStatus(root){
+      var active = root.querySelector('[aria-pressed="true"],.active,.selected,.is-active');
+      if (active) {
+        var txt = norm(active.textContent||'');
+        if (/اعتذار|لا|decline|no/i.test(txt)) return 'no';
+        if (/ربما|maybe/i.test(txt)) return 'maybe';
+        if (/حضور|نعم|yes|confirm/i.test(txt)) return 'confirmed';
+      }
+      return 'confirmed';
+    }
+    function sendGuest(name, root){
+      name = norm(name);
+      if (!name || name.length < 2) return;
+      var key = name.toLowerCase();
+      var now = Date.now();
+      if (sent[key] && (now - sent[key]) < 5000) return;
+      sent[key] = now;
+      var payload = { c: slug, name: name, count: pickCount(root||document), status: pickStatus(root||document) };
+      try {
+        fetch('/api/guests', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          keepalive: true
+        }).catch(function(){});
+      } catch(e) {}
+    }
+    function findRoot(el){
+      if (!el || !el.closest) return document;
+      return el.closest('#da3wa-rsvp, [data-rsvp], .rsvp, [class*="rsvp"], form') || document;
+    }
+    function handleTrigger(target){
+      var root = findRoot(target);
+      var name = pickName(root);
+      if (!name) name = pickName(document);
+      if (name) sendGuest(name, root);
+    }
+    document.addEventListener('click', function(e){
+      var btn = e.target && e.target.closest ? e.target.closest('button, [role="button"], input[type="submit"], a') : null;
+      if (!btn) return;
+      var root = findRoot(btn);
+      var txt = norm(btn.textContent || btn.value || '');
+      var inRsvp = !!(btn.closest && btn.closest('#da3wa-rsvp, [data-rsvp], .rsvp, [class*="rsvp"]'));
+      var looksSubmit = /تأكيد|ارسال|إرسال|send|submit|rsvp|حضور|سجل|confirm/i.test(txt) || /submit|confirm|send/i.test(btn.className||'') || /submit|confirm|send/i.test(btn.id||'');
+      if (inRsvp || looksSubmit) {
+        setTimeout(function(){ handleTrigger(btn); }, 50);
+        setTimeout(function(){ handleTrigger(btn); }, 800);
+      }
+    }, true);
+    document.addEventListener('submit', function(e){
+      var form = e.target;
+      var root = form && form.closest ? (form.closest('#da3wa-rsvp, [data-rsvp], .rsvp, [class*="rsvp"]') || form) : document;
+      setTimeout(function(){
+        var name = pickName(root);
+        if (!name) name = pickName(document);
+        if (name) sendGuest(name, root);
+      }, 50);
+    }, true);
+  }
+
   function start() {
     build();
+    setupGuestCapture();
     var any = Object.keys(textMap).length || Object.keys(assetMap).length || pairs.length;
     var t0 = Date.now(), began = false;
     function waitReady(cb) {

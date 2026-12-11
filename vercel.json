@@ -2,10 +2,12 @@
   "rewrites": [
     { "source": "/i/:slug", "destination": "/invitation.html" },
     { "source": "/order", "destination": "/order.html" },
-    { "source": "/admin", "destination": "/admin.html" }
+    { "source": "/admin", "destination": "/admin.html" },
+    { "source": "/guests", "destination": "/guests.html" }
   ],
   "headers": [
     { "source": "/admin.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
+    { "source": "/guests.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
     { "source": "/site-data.json", "headers": [{ "key": "Cache-Control", "value": "no-store, max-age=0" }, { "key": "CDN-Cache-Control", "value": "no-store" }] }
   ]
 }
