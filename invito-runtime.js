@@ -257,28 +257,60 @@
       return '';
     }
     function pickCount(root){
+      function num(v){
+        var n = parseInt(String(v||'').replace(/[^\d]/g,''), 10);
+        return (n > 0 && n < 100) ? n : 0;
+      }
       var count = pickBy(root, [
         'input[name="count"]','input[name="guests"]','input[name="attendanceCount"]','input[name="guestCount"]','input[name="persons"]','input[name="number"]',
-        'select[name="count"]','select[name="guests"]','select[name="attendanceCount"]',
-        'input[placeholder*="عدد"]','input[aria-label*="عدد"]','select[aria-label*="عدد"]'
+        'select[name="count"]','select[name="guests"]','select[name="attendanceCount"]','select[name="persons"]','select[name="number"]',
+        'input[placeholder*="عدد"]','input[aria-label*="عدد"]','select[aria-label*="عدد"]',
+        '#da3wa-count','[id*="count"] input','[class*="count"] input','[data-count]'
       ]);
-      if (count) {
-        var n = parseInt(String(count).replace(/[^\d]/g,''), 10);
-        if (n > 0) return Math.min(50, n);
+      var n = num(count);
+      if (n) return Math.min(50, n);
+
+      // select elements: pick selected option value/number
+      var selects = root.querySelectorAll('select');
+      for (var i=0;i<selects.length;i++){
+        var sv = selects[i].value || (selects[i].options && selects[i].selectedIndex >= 0 ? selects[i].options[selects[i].selectedIndex].text : '');
+        var sn = num(sv);
+        if (sn && /عدد|count|guest|person|حضور|أفراد|اشخاص/i.test((selects[i].name||'') + ' ' + (selects[i].id||'') + ' ' + (selects[i].getAttribute('aria-label')||''))) return Math.min(50,sn);
       }
-      // try labeled controls in rsvp block
-      var labels = root.querySelectorAll('label,div,span,p');
-      for (var i=0;i<labels.length;i++){
-        var tx = norm(labels[i].textContent||'');
-        if (tx.length < 2 || tx.length > 40) continue;
-        if (/عدد|كم شخص|المرافقين|الحضور/.test(tx)) {
-          var inp = labels[i].querySelector('input,select') || (labels[i].nextElementSibling && labels[i].nextElementSibling.querySelector && labels[i].nextElementSibling.querySelector('input,select')) || labels[i].parentElement && labels[i].parentElement.querySelector('input,select');
-          if (inp) {
-            var n2 = parseInt(String(inp.value||'').replace(/[^\d]/g,''),10);
-            if (n2 > 0) return Math.min(50, n2);
+
+      // common counter UI: minus [number] plus
+      var counterCandidates = root.querySelectorAll('[id*="count"],[class*="count"],[id*="qty"],[class*="qty"],[id*="guest"],[class*="guest"],.counter,.stepper');
+      for (var j=0;j<counterCandidates.length;j++){
+        var el = counterCandidates[j];
+        if (el.tagName === 'SELECT' || el.tagName === 'INPUT') continue;
+        var txt = norm(el.textContent||'');
+        if (/^\d{1,2}$/.test(txt)) { var cn = num(txt); if (cn) return Math.min(50, cn); }
+      }
+
+      // look around "عدد" label
+      var labels = root.querySelectorAll('label,div,span,p,button');
+      for (var k=0;k<labels.length;k++){
+        var tx = norm(labels[k].textContent||'');
+        if (tx.length < 2 || tx.length > 60) continue;
+        if (/عدد|كم شخص|المرافقين|الحضور|عدد الأشخاص|عدد الحضور/.test(tx)) {
+          // check nearby input/select/value
+          var parent = labels[k].parentElement || root;
+          var inp = parent.querySelector('input[type="number"],input[type="text"],input:not([type]),select');
+          if (inp) { var n2 = num(inp.value); if (n2) return Math.min(50,n2); }
+          // check sibling number display
+          var nodes = parent.querySelectorAll('span,div,b,strong');
+          for (var m=0;m<nodes.length;m++){
+            var t2 = norm(nodes[m].textContent||'');
+            if (/^\d{1,2}$/.test(t2)) { var n3 = num(t2); if (n3) return Math.min(50,n3); }
           }
         }
       }
+
+      // last resort: numeric input/select with small value
+      var nums = root.querySelectorAll('input[type="number"]');
+      for (var q=0;q<nums.length;q++){ var nn=num(nums[q].value); if (nn) return Math.min(50,nn); }
+      for (var r=0;r<selects.length;r++){ var nn2=num(selects[r].value); if (nn2 && nn2 <= 20) return Math.min(50,nn2); }
+
       return 1;
     }
     function pickStatus(root){
