@@ -3,45 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>القوالب</title>
+<title>SEVORA — The Art of Digital Invitations</title>
 <link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="/sevora.css">
 <style>
-:root{--bg:#cad3c7;--paper:#f5f2ea;--gold:#B9955E;--ink:#3A322A;--muted:#424c40;--rule:#E4D6BC}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',sans-serif;line-height:1.7}
-header{text-align:center;padding:28px 16px 8px}
-header img{height:64px;max-width:70%;object-fit:contain}
-header h1{margin:6px 0 0;font-size:22px;font-weight:400}
-header p{margin:2px 0 0;color:var(--muted);font-size:14px}
+:root{--bg:#F8EAF5;--paper:rgba(255,248,252,.42);--gold:#8050C5;--ink:#45236F;--muted:#8050C5;--rule:rgba(255,255,255,.55)}
+body{background:transparent}
+header{padding:24px 16px 8px}
+header img{height:58px;max-width:80%;object-fit:contain}
+header h1{margin:6px 0 0;font-size:22px;font-weight:600}
+header p{margin:2px 0 0;color:var(--muted);font-size:13px}
 .price{text-align:center;margin:10px 0 0;font-size:15px}.price b{color:var(--gold)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:16px;justify-content:safe center}
-.chips button{border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 16px;cursor:pointer;white-space:nowrap;font:inherit;font-size:14px}
-.chips button.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.chips button{border:1px solid var(--rule);background:rgba(255,255,255,.35);color:var(--ink);border-radius:999px;padding:7px 17px;cursor:pointer;white-space:nowrap;font:inherit;font-size:13.5px;box-shadow:0 8px 32px rgba(80,40,130,.12);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.chips button.on{background:linear-gradient(135deg,#8050C5,#45236F);border-color:rgba(255,255,255,.6);color:#fff}
 .chips small{opacity:.7;margin-inline-start:4px}
-main{max-width:1000px;margin:auto;padding:4px 16px 30px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+main{max-width:1060px;margin:auto;padding:4px 16px 40px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 @media(min-width:760px){main{grid-template-columns:repeat(3,1fr);gap:22px}}
-.card{background:var(--paper);border:1px solid var(--rule);border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column}
-.card .im{aspect-ratio:3/4;background:var(--rule);overflow:hidden}
+.card{background:rgba(255,255,255,.3);border:1px solid rgba(255,255,255,.55);border-radius:22px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;box-shadow:0 8px 32px rgba(80,40,130,.12);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);transition:transform .3s}
+.card:hover{transform:translateY(-6px)}
+.card .im{aspect-ratio:3/4;background:rgba(255,255,255,.25);overflow:hidden}
 .card img{width:100%;height:100%;object-fit:cover;transition:transform .6s;display:block}
 .card:hover img{transform:scale(1.04)}
-.card .tx{padding:10px 12px 14px;text-align:center}
-.card small{color:var(--gold);font-size:12px;letter-spacing:.5px}
+.card .tx{padding:12px 14px 16px;text-align:center}
+.card small{color:var(--gold);font-size:12px;letter-spacing:.5px;font-weight:700}
 .card h2{margin:0;font-size:16px;font-weight:600}
 .card p{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
 .card .pr{display:block;margin-top:6px;font-size:13px;color:var(--gold);font-weight:700}
 .card .go{display:flex;gap:6px;justify-content:center;margin-top:10px}
-.card .go span{border:1px solid var(--gold);color:var(--gold);border-radius:99px;padding:3px 14px;font-size:13px}
-.card .go span.f{background:var(--gold);color:#fff}
+.card .go span{border:1px solid rgba(128,80,197,.4);color:var(--gold);border-radius:99px;padding:4px 14px;font-size:12.5px;background:rgba(255,255,255,.35)}
+.card .go span.f{background:linear-gradient(135deg,#8050C5,#45236F);color:#fff;border-color:rgba(255,255,255,.5)}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px}
-footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
 </style>
-</head>
-<body>
+</head><body>
+<div class="sv-backdrop" aria-hidden="true"><div class="sv-silk"></div><div class="sv-orb o1"></div><div class="sv-orb o2"></div><div class="sv-orb o3"></div></div>
 <header id="hd"></header>
 <div class="price" id="pr"></div>
 <div class="chips" id="chips"></div>
 <main id="grid"></main>
 <footer id="ft"></footer>
+<script src="/sevora-theme.js" defer></script>
 
 <script>
 (async function(){

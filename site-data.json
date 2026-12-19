@@ -1,9 +1,9 @@
 {
   "site": {
     "domain": "",
-    "name": "INVITO",
-    "tagline": "دعوات إلكترونية فاخرة",
-    "logo": "brand/logo.png",
+    "name": "SEVORA",
+    "tagline": "Where Love Begins. — The Art of Digital Invitations.",
+    "logo": "brand/sevora-wordmark.png",
     "favicon": "favicon.ico",
     "price": 20000,
     "currency": "د.ع",
@@ -11,11 +11,56 @@
     "instagram": "",
     "orderButton": "اطلب دعوتك",
     "orderMessage": "مرحباً، أرغب بطلب دعوة إلكترونية من قالب:",
-    "primaryColor": "#b9955e",
-    "bgColor": "#cad3c7",
-    "inkColor": "#3a322a",
-    "footer": "جميع الحقوق محفوظة",
-    "language": "ar"
+    "primaryColor": "#8050C5",
+    "bgColor": "#F8EAF5",
+    "inkColor": "#45236F",
+    "footer": "SEVORA — Where Love Begins. — The Art of Digital Invitations.",
+    "language": "ar",
+    "themeScope": "section",
+    "categoryThemes": {
+      "زفاف": {
+        "primary": "#8050C5",
+        "bg": "#F8EAF5",
+        "ink": "#45236F",
+        "pinned": true
+      },
+      "حناء": {
+        "primary": "#B69AE8",
+        "bg": "#FFF8FC",
+        "ink": "#45236F",
+        "pinned": true
+      },
+      "عقد قران": {
+        "primary": "#45236F",
+        "bg": "#F8EAF5",
+        "ink": "#45236F",
+        "pinned": true
+      },
+      "تخرج": {
+        "primary": "#8050C5",
+        "bg": "#E9C9E9",
+        "ink": "#45236F",
+        "pinned": true
+      },
+      "عيد ميلاد": {
+        "primary": "#B69AE8",
+        "bg": "#FFF8FC",
+        "ink": "#8050C5",
+        "pinned": true
+      },
+      "مواليد": {
+        "primary": "#E9C9E9",
+        "bg": "#FFF8FC",
+        "ink": "#45236F",
+        "pinned": true
+      },
+      "ختان": {
+        "primary": "#8050C5",
+        "bg": "#F8EAF5",
+        "ink": "#45236F",
+        "pinned": true
+      }
+    }
   },
   "categories": [
     "زفاف",

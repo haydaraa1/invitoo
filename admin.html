@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>لوحة التحكم</title>
+<title>SEVORA — لوحة التحكم</title>
+<link rel="stylesheet" href="/sevora.css">
 <style>
-:root{--bg:#cad3c7;--paper:#f5f2ea;--gold:#B9955E;--gold-d:#424c40;--rule:#E4D6BC;--ink:#3A322A;--muted:#424c40;--red:#a8432f;--ok:#4d7a4a}
-@media (prefers-color-scheme:dark){:root{--bg:#1d1913;--paper:#27221a;--rule:#463d2e;--ink:#efe6d6;--muted:#a89c88;--gold-d:#d3b07a}}
+:root{--bg:#F8EAF5;--paper:#FFF8FC;--gold:#8050C5;--gold-d:#45236F;--rule:rgba(182,154,232,.45);--ink:#45236F;--muted:#8050C5;--red:#a8432f;--ok:#4d7a4a}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',sans-serif;font-size:15px;line-height:1.7}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -21,7 +21,7 @@ header h1{margin:0;font-size:18px;color:var(--gold-d);flex:1;min-width:140px}
 .badge{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:999px;font-weight:700;margin-inline-start:4px}
 .badge.wait{background:#fff3cd;color:#856404;border:1px solid #f0d78c}
 .badge.live{background:#e4f2e3;color:#2f662c;border:1px solid #b8dbb5}
-.badge.cust{background:rgba(185,149,94,.16);color:var(--gold-d);border:1px solid var(--rule)}
+.badge.cust{background:rgba(128,80,197,.16);color:var(--gold-d);border:1px solid var(--rule)}
 .btn.sm{padding:3px 11px;font-size:13px}
 .btn[disabled]{opacity:.45;pointer-events:none}
 nav{display:flex;gap:6px;padding:12px 16px 0;max-width:1100px;margin:auto;flex-wrap:wrap}
@@ -64,7 +64,7 @@ h3{margin:22px 0 10px;color:var(--gold-d);font-size:16px}h3:first-child{margin-t
 .er textarea,.er input[type=text]{width:100%;border:1px solid var(--rule);background:var(--bg);border-radius:8px;padding:6px 10px;resize:vertical}
 .er .pv{width:56px;height:56px;border-radius:8px;border:1px solid var(--rule);background:var(--rule) center/cover no-repeat;display:inline-block;vertical-align:middle;margin-inline-end:8px;text-align:center;line-height:56px;font-size:22px}
 .er .ctl{display:flex;flex-direction:column;gap:5px}
-.er.mod textarea,.er.mod input[type=text]{border-color:var(--gold);background:#fffaf0}
+.er.mod textarea,.er.mod input[type=text]{border-color:var(--gold);background:#fdf7ff}
 .rp{display:grid;grid-template-columns:1fr auto 1fr auto;gap:6px;align-items:center;margin-bottom:6px}
 .rp input{border:1px solid var(--rule);background:var(--bg);border-radius:8px;padding:6px 10px;width:100%}
 .edh{margin:18px 0 6px;color:var(--gold-d);font-size:15px}
@@ -77,10 +77,11 @@ td .btn.sm{margin:1px}
 .note{background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--muted);margin:12px 0}
 </style>
 </head>
-<body>
+<body class="sv-admin">
 
 <header>
-  <h1 id="hTitle">لوحة التحكم</h1>
+  <a class="sv-admin-brand" href="/" aria-label="SEVORA"><img src="/brand/sevora-wordmark.png" alt="SEVORA"></a>
+  <h1 id="hTitle">SEVORA — لوحة التحكم</h1>
   <span class="status" id="stat"></span>
   <button class="btn" id="bOpen">📁 اختيار مجلد الموقع</button>
   <button class="btn" id="bFile">فتح site-data.json</button>
@@ -173,7 +174,7 @@ td .btn.sm{margin:1px}
   </div>
   <h3>الطلب والتواصل</h3>
   <div class="f">
-    <div class="w"><label>رابط الموقع المنشور (مثال https://invito.vercel.app) — يُستخدم لبناء روابط الزبائن</label><input data-s="domain" dir="ltr" placeholder="https://"></div>
+    <div class="w"><label>رابط الموقع المنشور (مثال https://sevora.vercel.app) — يُستخدم لبناء روابط الزبائن</label><input data-s="domain" dir="ltr" placeholder="https://"></div>
     <div><label>رقم واتساب (بصيغة دولية بدون +، مثال 9647701234567)</label><input data-s="whatsapp" dir="ltr"></div>
     <div><label>رابط إنستغرام</label><input data-s="instagram" dir="ltr"></div>
     <div><label>نص زر الطلب</label><input data-s="orderButton"></div>
@@ -186,12 +187,15 @@ td .btn.sm{margin:1px}
   </div>
   <h3>الألوان والنصوص</h3>
   <div class="f">
-    <div><label>لون الذهب (الأساسي)</label><input type="color" data-s="primaryColor"></div>
+    <div><label>اللون الأساسي (بنفسجي SEVORA)</label><input type="color" data-s="primaryColor"></div>
     <div><label>لون الخلفية</label><input type="color" data-s="bgColor"></div>
     <div><label>لون النص</label><input type="color" data-s="inkColor"></div>
     <div class="w"><label>نص أسفل الصفحة</label><input data-s="footer"></div>
     <div class="w"><label>الأقسام (افصل بينها بفاصلة، وهي تظهر كأزرار فلترة)</label><input id="catList"></div>
   </div>
+  <h3>ألوان الأقسام (لكل قسم ثيم مستقل ومُثبّت)</h3>
+  <div class="note">لكل قسم لونه المستقل: الأساسي، الخلفية، ولون النص. «مُثبّت» يعني أن اللون معتمد لهذا القسم؛ ألغِ التثبيت للعودة إلى اللون العام.</div>
+  <div id="catThemes"></div>
 </section>
 </main>
 </div>
@@ -264,7 +268,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let online=false, apw='', auser='', invs=[], loadedInvIds=new Set(), data=null, root=null, staged=new Map(), dirty=false, editing=null, isNew=false, pending=new Map(), urlCache=new Map();
 
-const DEFAULT={site:{domain:'',name:'INVITO',tagline:'',logo:'brand/logo.png',favicon:'favicon.ico',price:20000,currency:'د.ع',whatsapp:'',instagram:'',orderButton:'اطلب دعوتك',orderMessage:'مرحباً، أرغب بطلب دعوة إلكترونية من قالب:',primaryColor:'#B9955E',bgColor:'#cad3c7',inkColor:'#3A322A',footer:''},categories:[],templates:[]};
+const DEFAULT={site:{domain:'',name:'SEVORA',tagline:'Where Love Begins. — The Art of Digital Invitations.',logo:'brand/sevora-wordmark.png',favicon:'favicon.ico',price:20000,currency:'د.ع',whatsapp:'',instagram:'',orderButton:'اطلب الدعوة',orderMessage:'مرحباً، أرغب بطلب دعوة إلكترونية من قالب:',primaryColor:'#8050C5',bgColor:'#F8EAF5',inkColor:'#45236F',footer:'SEVORA — Where Love Begins. — The Art of Digital Invitations.',language:'ar',categoryThemes:{},themeScope:'section'},categories:[],templates:[],pages:{}};
 
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2600)}
 function setDirty(v){dirty=v;$('#bSave').disabled=!data;$('#bSave').textContent=(root||online)?(v?'💾 حفظ التغييرات *':'💾 حفظ'):'⬇ تنزيل ZIP';updStat()}
@@ -392,6 +396,7 @@ function cats(){return data.categories.length?data.categories:[...new Set(data.t
 function renderAll(){fillCatF();renderGrid();fillSite()}
 function fillCatF(){const v=$('#catF').value;$('#catF').innerHTML='<option value="">كل الأقسام</option>'+cats().map(c=>`<option>${esc(c)}</option>`).join('');$('#catF').value=v}
 $('#q').oninput=$('#catF').onchange=renderGrid;
+$('#catList').onchange=()=>{const list=$('#catList').value.split(/[،,]/).map(s=>s.trim()).filter(Boolean);if(list.length){data.categories=list;fillCatThemes();setDirty(true)}};
 function renderGrid(){
   const q=$('#q').value.trim().toLowerCase(),c=$('#catF').value;
   const list=data.templates.slice().sort((a,b)=>(a.order||0)-(b.order||0)).filter(t=>(!c||t.category===c)&&(!q||(t.title+t.id).toLowerCase().includes(q)));
@@ -471,11 +476,31 @@ $('#upAny').onchange=async e=>{let n=0;for(const f of e.target.files){try{await 
 function fillSite(){
   $$('[data-s]').forEach(i=>{i.value=data.site[i.dataset.s]??''});
   $('#catList').value=cats().join('، ');
+  fillCatThemes();
+}
+function catTheme(c){const m=data.site.categoryThemes||{};return m[c]||{primary:'#8050C5',bg:'#F8EAF5',ink:'#45236F',pinned:false}}
+function fillCatThemes(){
+  const box=$('#catThemes');if(!box)return;
+  const cs=cats();
+  box.innerHTML=cs.map(c=>{const x=catTheme(c);return `<div class="sv-cat-row" data-cat="${esc(c)}">
+    <div><label>القسم</label><b>${esc(c)}</b></div>
+    <div><label>الأساسي</label><input type="color" data-k="primary" value="${esc(x.primary||'#8050C5')}"></div>
+    <div><label>الخلفية</label><input type="color" data-k="bg" value="${esc(x.bg||'#F8EAF5')}"></div>
+    <div><label>النص</label><input type="color" data-k="ink" value="${esc(x.ink||'#45236F')}"></div>
+    <label><input type="checkbox" data-k="pinned" ${x.pinned?'checked':''}> مُثبّت</label>
+  </div>`}).join('')||'<p class="status">أضف أقساماً أولاً.</p>';
+  box.querySelectorAll('input[type=color]').forEach(i=>i.oninput=()=>{const row=i.closest('.sv-cat-row');const pin=row&&row.querySelector('[data-k=pinned]');if(pin)pin.checked=true;setDirty(true)});
+  box.querySelectorAll('[data-k=pinned]').forEach(i=>i.onchange=()=>setDirty(true));
+}
+function collectCatThemes(){
+  const m={};$$('#catThemes .sv-cat-row').forEach(r=>{m[r.dataset.cat]={primary:r.querySelector('[data-k=primary]').value,bg:r.querySelector('[data-k=bg]').value,ink:r.querySelector('[data-k=ink]').value,pinned:r.querySelector('[data-k=pinned]').checked}});
+  data.site.categoryThemes=m;
 }
 function collectSite(){
   $$('[data-s]').forEach(i=>{data.site[i.dataset.s]=i.type==='number'?Number(i.value)||0:i.value.trim()});
   const list=$('#catList').value.split(/[،,]/).map(s=>s.trim()).filter(Boolean);
   if(list.length)data.categories=list;
+  collectCatThemes();
 }
 $$('[data-s]').forEach(i=>i.oninput=()=>{if(data){collectSite();setDirty(true)}});
 $('#catList').oninput=()=>{collectSite();setDirty(true);fillCatF()};

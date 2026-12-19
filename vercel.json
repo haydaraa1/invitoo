@@ -1,13 +1,85 @@
 {
   "rewrites": [
-    { "source": "/i/:slug", "destination": "/invitation.html" },
-    { "source": "/order", "destination": "/order.html" },
-    { "source": "/admin", "destination": "/admin.html" },
-    { "source": "/guests", "destination": "/guests.html" }
+    {
+      "source": "/i/:slug",
+      "destination": "/invitation.html"
+    },
+    {
+      "source": "/order",
+      "destination": "/order.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/guests",
+      "destination": "/guests.html"
+    },
+    {
+      "source": "/wedding",
+      "destination": "/category.html?cat=%D8%B2%D9%81%D8%A7%D9%81"
+    },
+    {
+      "source": "/henna",
+      "destination": "/category.html?cat=%D8%AD%D9%86%D8%A7%D8%A1"
+    },
+    {
+      "source": "/birthday",
+      "destination": "/category.html?cat=%D8%B9%D9%8A%D8%AF%20%D9%85%D9%8A%D9%84%D8%A7%D8%AF"
+    },
+    {
+      "source": "/graduation",
+      "destination": "/category.html?cat=%D8%AA%D8%AE%D8%B1%D8%AC"
+    },
+    {
+      "source": "/quran",
+      "destination": "/category.html?cat=%D8%B9%D9%82%D8%AF%20%D9%82%D8%B1%D8%A7%D9%86"
+    },
+    {
+      "source": "/newborn",
+      "destination": "/category.html?cat=%D9%85%D9%88%D8%A7%D9%84%D9%8A%D8%AF"
+    },
+    {
+      "source": "/circumcision",
+      "destination": "/category.html?cat=%D8%AE%D8%AA%D8%A7%D9%86"
+    },
+    {
+      "source": "/custom",
+      "destination": "/category.html?cat=%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%85%D8%AE%D8%B5%D9%91%D8%B5"
+    }
   ],
   "headers": [
-    { "source": "/admin.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
-    { "source": "/guests.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
-    { "source": "/site-data.json", "headers": [{ "key": "Cache-Control", "value": "no-store, max-age=0" }, { "key": "CDN-Cache-Control", "value": "no-store" }] }
+    {
+      "source": "/admin.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/guests.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/site-data.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        },
+        {
+          "key": "CDN-Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    }
   ]
 }

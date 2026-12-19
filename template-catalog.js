@@ -1,4 +1,4 @@
-/* INVITO: keep the homepage and template gallery synchronized with the live catalog. */
+/* SEVORA: keep the homepage and template gallery synchronized with the live catalog. */
 (function () {
   'use strict';
 
@@ -19,7 +19,7 @@
     if (document.getElementById('invito-catalog-order-style')) return;
     var st = document.createElement('style');
     st.id = 'invito-catalog-order-style';
-    st.textContent = '.n-order-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:132px;padding:8px 16px;border-radius:999px;background:#424c40;color:#fff!important;text-decoration:none!important;font-size:12.5px;font-weight:700;border:1px solid #B9955E;box-shadow:0 6px 16px rgba(66,76,64,.18);transition:transform .15s,background .15s}.n-order-btn:hover{background:#B9955E;color:#fff!important}.n-order-btn:active{transform:scale(.97)}.n-card-actions{padding:0 14px 14px;text-align:center}';
+    st.textContent = '.n-order-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:132px;padding:8px 16px;border-radius:999px;background:linear-gradient(135deg,#8050C5,#45236F);color:#fff!important;text-decoration:none!important;font-size:12.5px;font-weight:700;border:1px solid rgba(255,255,255,.55);box-shadow:0 8px 22px rgba(69,35,111,.26);transition:transform .15s,background .15s}.n-order-btn:hover{background:linear-gradient(135deg,#B69AE8,#8050C5);color:#fff!important}.n-order-btn:active{transform:scale(.97)}.n-card-actions{padding:0 14px 14px;text-align:center}';
     (document.head || document.documentElement).appendChild(st);
   }
 
@@ -69,7 +69,7 @@
       })
       .then(render)
       .catch(function (error) {
-        console.warn('INVITO: live catalog unavailable; keeping the pre-rendered catalog.', error);
+        console.warn('SEVORA: live catalog unavailable; keeping the pre-rendered catalog.', error);
       });
   }
 

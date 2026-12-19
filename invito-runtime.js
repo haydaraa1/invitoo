@@ -1,4 +1,4 @@
-/* INVITO runtime — يطبّق بيانات قاعدة البيانات على أي قالب أو صفحة.
+/* SEVORA runtime — يطبّق بيانات قاعدة البيانات على أي قالب أو صفحة.
    - القالب العادي:      /templates/<id>/frame/  أو  /templates/<id>/  (يقرأ تعديلات القالب من site-data.json)
    - دعوة زبون:          ?c=<slug>   (يضيف فوقها تعديلات الزبون من /api/invitation أو i-data/<slug>.json)
    - صفحات الموقع:       /  و  /templates/                 (يقرأ site-data.json > pages)
@@ -23,12 +23,12 @@
 
   // علامة مائية في المعاينة العامة فقط (بدون ?c=slug) حتى لا يُحفظ التصميم بدون دفع
   if (!slug && tplId && window.self === window.top) {
-    (function addInvitoWatermark() {
+    (function addSevoraWatermark() {
       if (document.getElementById('invito-watermark')) return;
       var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='340' height='220'>" +
         "<g transform='rotate(-28 170 110)'>" +
-        "<text x='20' y='95' font-size='34' font-family='Georgia,Times,serif' fill='rgba(62,47,34,0.13)' font-weight='700' letter-spacing='6'>INVITO</text>" +
-        "<text x='70' y='150' font-size='18' font-family='Tajawal,Arial,sans-serif' fill='rgba(62,47,34,0.10)' font-weight='600' letter-spacing='2'>invito · معاينة</text>" +
+        "<text x='20' y='95' font-size='34' font-family='Georgia,Times,serif' fill='rgba(69,35,111,0.13)' font-weight='700' letter-spacing='6'>SEVORA</text>" +
+        "<text x='70' y='150' font-size='18' font-family='Tajawal,Arial,sans-serif' fill='rgba(128,80,197,0.10)' font-weight='600' letter-spacing='2'>SEVORA · معاينة</text>" +
         "</g></svg>";
       var url = "url(\"data:image/svg+xml," + encodeURIComponent(svg) + "\")";
       var wm = document.createElement('div');
@@ -37,8 +37,8 @@
       wm.style.cssText = 'position:fixed;inset:0;z-index:60;pointer-events:none;background-image:' + url + ';background-repeat:repeat;background-size:340px 220px;';
       var badge = document.createElement('div');
       badge.id = 'invito-watermark-badge';
-      badge.style.cssText = 'position:fixed;top:14px;left:14px;z-index:61;pointer-events:none;font-family:Tajawal,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.12em;color:rgba(62,47,34,.30);background:rgba(251,246,236,.58);padding:5px 10px;border-radius:999px;border:1px solid rgba(198,161,91,.24);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);';
-      badge.textContent = 'INVITO PREVIEW';
+      badge.style.cssText = 'position:fixed;top:14px;left:14px;z-index:61;pointer-events:none;font-family:Tajawal,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.12em;color:rgba(69,35,111,.30);background:rgba(255,248,252,.58);padding:5px 10px;border-radius:999px;border:1px solid rgba(182,154,232,.45);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);';
+      badge.textContent = 'SEVORA PREVIEW';
       function mount() {
         if (!document.body) return;
         if (!document.getElementById('invito-watermark')) document.body.appendChild(wm);

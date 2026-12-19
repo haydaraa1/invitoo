@@ -7,17 +7,17 @@
 <title>قائمة الحضور</title>
 <link rel="icon" href="/favicon.ico">
 <style>
-  :root{--bg:#F4F1EA;--paper:#FBF8F2;--ink:#2E2A25;--muted:#6f675d;--gold:#B9955E;--line:#E4D6BC;--ok:#5f7a57;--no:#a45b52}
+  :root{--bg:#F8EAF5;--paper:rgba(255,248,252,.58);--ink:#45236F;--muted:#8050C5;--gold:#8050C5;--line:rgba(182,154,232,.5);--ok:#4d7a4a;--no:#a45b52}
   *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,'Segoe UI',sans-serif;line-height:1.7}
   .wrap{max-width:860px;margin:0 auto;padding:20px 14px 40px}
   .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 10px 28px rgba(42,33,22,.06)}
-  h1{margin:0;font-size:24px;color:#3f3529} .sub{color:var(--muted);font-size:14px;margin-top:4px}
+  h1{margin:0;font-size:24px;color:#45236F} .sub{color:var(--muted);font-size:14px;margin-top:4px}
   .top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
   .badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:13px;color:var(--muted)}
   .badge b{color:var(--ink)}
   .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
   .btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 14px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer;text-decoration:none}
-  .btn.primary{background:#424c40;color:#fff;border-color:#424c40}
+  .btn.primary{background:linear-gradient(135deg,#8050C5,#45236F);color:#fff;border-color:#8050C5}
   @media print{
     body{background:#fff}
     .wrap{max-width:none;padding:0}
@@ -27,22 +27,25 @@
   }
   .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
   .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
-  .stat .n{font-size:24px;font-weight:700;color:#3f3529}
+  .stat .n{font-size:24px;font-weight:700;color:#45236F}
   .stat .l{font-size:12px;color:var(--muted)}
   .list{margin-top:16px;display:grid;gap:10px}
   .row{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
   .name{font-weight:700;font-size:15px}
   .meta{font-size:12px;color:var(--muted);margin-top:2px}
-  .pill{flex-shrink:0;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#eef3ea;color:var(--ok);border:1px solid #dbe6d6}
-  .pill.no{background:#fbf0ee;color:var(--no);border-color:#f0ddda}
-  .pill.maybe{background:#fbf6ea;color:#8a6a2f;border-color:#efe3c8}
+  .pill{flex-shrink:0;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(182,154,232,.18);color:#4d7a4a;border:1px solid rgba(182,154,232,.45)}
+  .pill.no{background:rgba(233,201,233,.35);color:var(--no);border-color:rgba(233,201,233,.7)}
+  .pill.maybe{background:rgba(248,234,245,.6);color:#8050C5;border-color:rgba(182,154,232,.45)}
   .empty{padding:28px 16px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:14px;margin-top:16px}
   .err{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;background:#fbf0ee;color:#8a3f37;border:1px solid #f0ddda}
   .foot{margin-top:14px;font-size:12px;color:var(--muted);text-align:center}
   @media (max-width:640px){.stats{grid-template-columns:1fr}.row{align-items:flex-start;flex-direction:column}}
 </style>
+<link rel="stylesheet" href="/sevora.css">
 </head>
-<body>
+<body class="sv-site">
+<div class="sv-backdrop" aria-hidden="true"><div class="sv-silk"></div><div class="sv-orb o1"></div><div class="sv-orb o2"></div><div class="sv-orb o3"></div></div>
+
   <div class="wrap">
     <div class="card">
       <div class="top">
@@ -114,7 +117,7 @@
         '<div style="min-width:0">' +
           '<div class="name">' + esc(g && g.name || '') + '</div>' +
           '<div class="meta">' + esc(meta.join(' · ')) + '</div>' +
-          (note ? '<div class="meta" style="margin-top:6px;color:#5f564c"><b>التهنئة:</b> ' + esc(note) + '</div>' : '') +
+          (note ? '<div class="meta" style="margin-top:6px;color:#8050C5"><b>التهنئة:</b> ' + esc(note) + '</div>' : '') +
         '</div>' +
         '<span class="pill ' + (st.cls === 'yes' ? '' : st.cls) + '">' + esc(st.t) + '</span>' +
       '</div>';

@@ -1,0 +1,110 @@
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let online=false, apw='', invs=[], loadedInvIds=new Set(), data=null, root=null, staged=new Map(), dirty=false, editing=null, isNew=false, pending=new Map(), urlCache=new Map();
+
+const DEFAULT={site:{domain:'',name:'INVITO',tagline:'',logo:'brand/logo.png',favicon:'favicon.ico',price:20000,currency:'د.ع',whatsapp:'',instagram:'',orderButton:'اطلب دعوتك',orderMessage:'مرحباً، أرغب بطلب دعوة إلكترونية من قالب:',primaryColor:'#B9955E',bgColor:'#cad3c7',inkColor:'#3A322A',footer:''},categories:[],templates:[]};
+
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2600)}
+function setDirty(v){dirty=v;$('#bSave').disabled=!data;$('#bSave').textContent=(root||online)?(v?'💾 حفظ التغييرات *':'💾 حفظ'):'⬇ تنزيل ZIP';updStat()}
+function updStat(){$('#stat').innerHTML=!data?'':online?`<b>● متصل عبر الإنترنت</b>${dirty?' · <i>تغييرات غير محفوظة</i>':''} · <a href="#" id="lo">خروج</a>`:root?`<b>● متصل بالمجلد</b>${dirty?' · <i>تغييرات غير محفوظة</i>':''}`:`<i>● وضع بلا مجلد</i> — سيُنزَّل ZIP`}
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+
+/* ---------- نظام الملفات ---------- */
+async function getDir(path,create){let d=root;for(const p of path.split('/').filter(Boolean)){d=await d.getDirectoryHandle(p,{create:!!create})}return d}
+async function putFile(path,blob){
+  path=path.replace(/^\/+/,'');
+  if(online)return await onlineUpload(path,blob);
+  if(urlCache.has(path)){URL.revokeObjectURL(urlCache.get(path));urlCache.delete(path)}
+  if(root){const i=path.lastIndexOf('/');const d=await getDir(i<0?'':path.slice(0,i),true);const fh=await d.getFileHandle(path.slice(i+1),{create:true});const w=await fh.createWritable();await w.write(blob);await w.close()}
+  else staged.set(path,blob);
+}
+const API='/api/admin';
+async function api(action,body,pw){const r=await fetch(API+'?action='+action,{method:body?'POST':'GET',cache:'no-store',headers:{'Content-Type':'application/json','x-admin-password':pw||apw},body:body?JSON.stringify(body):undefined});let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw new Error(j.error||('خطأ '+r.status));return j}
+async function onlineUpload(path,blob){
+  if(!/^uploads\//.test(path))throw new Error('الرفع عبر الإنترنت لصور وملفات الدعوات فقط');
+  if(blob.size<=2.5*1048576){
+    const b64=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(blob)});
+    return (await api('upload',{path,contentType:blob.type,data:b64})).url;
+  }
+  const s=await api('sign',{path});const fd=new FormData();fd.append('cacheControl','3600');fd.append('',blob);
+  const r=await fetch(s.signedUrl,{method:'PUT',body:fd,headers:{'x-upsert':'true'}});
+  if(!r.ok)throw new Error('فشل رفع الملف الكبير ('+r.status+')');
+  return s.url;
+}
+async function readFile(path){
+  if(staged.has(path))return staged.get(path);
+  if(online)return null;
+  if(root){try{const i=path.lastIndexOf('/');const d=await getDir(i<0?'':path.slice(0,i));return await (await d.getFileHandle(path.slice(i+1))).getFile()}catch(e){return null}}
+  return null;
+}
+async function srcFor(path){
+  if(!path)return '';
+  if(urlCache.has(path))return urlCache.get(path);
+  const f=await readFile(path);
+  if(f){const u=URL.createObjectURL(f);urlCache.set(path,u);return u}
+  return root?'':path;
+}
+async function listDir(path){
+  const out=[];
+  if(root){try{const d=await getDir(path);for await(const [n,h] of d.entries()){if(h.kind==='file'){const f=await h.getFile();out.push({name:n,size:f.size})}else out.push({name:n+'/',size:0,dir:true})}}catch(e){}}
+  for(const [p,b] of staged){if(p.startsWith(path+'/')&&!p.slice(path.length+1).includes('/'))out.push({name:p.slice(path.length+1),size:b.size})}
+  return out.sort((a,b)=>a.name.localeCompare(b.name));
+}
+async function delFile(path){
+  urlCache.delete(path);
+  if(staged.delete(path))return;
+  if(root){const i=path.lastIndexOf('/');const d=await getDir(i<0?'':path.slice(0,i));await d.removeEntry(path.slice(i+1))}
+}
+const fmt=n=>n>1048576?(n/1048576).toFixed(1)+' MB':n>1024?Math.round(n/1024)+' KB':n+' B';
+
+/* ---------- تحميل البيانات ---------- */
+function norm(d){d=d||{};d.site=Object.assign({},DEFAULT.site,d.site);d.categories=d.categories||[];d.templates=d.templates||[];d.pages=d.pages||{};return d}
+function enter(){$('#start').classList.add('hidden');$('#app').classList.remove('hidden');$('#hTitle').textContent='لوحة تحكم '+(data.site.name||'');setDirty(false);renderAll()}
+async function openFolder(){
+  if(!window.showDirectoryPicker){toast('المتصفح لا يدعم اختيار المجلد. استخدم Chrome أو Edge، أو افتح ملف site-data.json');return}
+  try{root=await window.showDirectoryPicker({mode:'readwrite'})}catch(e){return}
+  online=false;
+  staged.clear();urlCache.clear();
+  try{const fh=await root.getFileHandle('site-data.json');data=norm(JSON.parse(await (await fh.getFile()).text()))}
+  catch(e){data=norm(JSON.parse(JSON.stringify(DEFAULT)));toast('لم أجد site-data.json — سيُنشأ عند أول حفظ')}
+  invs=[];try{const fi=await root.getFileHandle('invitations.json');invs=(JSON.parse(await (await fi.getFile()).text()).invitations)||[]}catch(e){}
+  importLocalTestOrders();
+  enter();
+  if(!data.templates.length)await scanTemplates();
+}
+async function scanTemplates(){
+  try{const d=await getDir('templates');let n=0;
+   for await(const [name,h] of d.entries()){if(h.kind!=='directory'||data.templates.some(t=>t.id===name))continue;
+     const m=name.match(/^([a-z]+)/i);data.templates.push({id:name,title:name,category:data.categories[0]||'',description:'',thumbnail:`templates/${name}/thumbnail.webp`,preview:`templates/${name}/index.html`,price:data.site.price,active:true,order:data.templates.length+1});n++}
+   if(n){toast(`أُضيف ${n} قالب من مجلد templates`);setDirty(true);renderAll()}}catch(e){}
+}
+$('#fJson').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{data=norm(JSON.parse(await f.text()));invs=[];root=null;online=false;staged.clear();urlCache.clear();enter()}catch(x){toast('الملف غير صالح')}e.target.value=''};
+$('#bOpen').onclick=$('#bOpen2').onclick=openFolder;
+$('#bFile').onclick=()=>$('#fJson').click();
+async function login(silent){
+  const pw=$('#apw').value;if(!pw)return;
+  try{
+    await api('check',null,pw);apw=pw;localStorage.setItem('invito_pw',pw);
+    const j=await api('load');online=true;root=null;staged.clear();urlCache.clear();let seeded=false;
+    if(j.siteData)data=norm(j.siteData);
+    else{try{data=norm(await (await fetch('/site-data.json',{cache:'no-store'})).json());seeded=true}catch(e){data=norm(JSON.parse(JSON.stringify(DEFAULT)))}}
+    invs=j.invitations||[];loadedInvIds=new Set(invs.map(x=>x&&x.id).filter(Boolean));enter();
+    const fb=document.querySelector('nav button[data-t=files]');if(fb)fb.style.display='none';
+    if(seeded){setDirty(true);toast('أول دخول: اضغط حفظ لنقل بيانات الموقع إلى قاعدة البيانات')}
+  }catch(e){if(silent)localStorage.removeItem('invito_pw');else toast(e.message)}
+}
+$('#bLogin').onclick=()=>login(false);$('#apw').onkeydown=e=>{if(e.key==='Enter')login(false)};
+document.addEventListener('click',e=>{if(e.target.id==='lo'){e.preventDefault();localStorage.removeItem('invito_pw');location.reload()}});
+(async()=>{try{const r=await fetch(API+'?action=ping',{cache:'no-store'});const j=await r.json();if(j&&j.ok){$('#onbox').classList.remove('hidden');const s=localStorage.getItem('invito_pw');if(s&&j.configured){$('#apw').value=s;login(true)}}}catch(e){}})();
+
+/* ---------- حفظ ---------- */
+async function saveOnline(msg){
+  const res=await api('save',{siteData:data,invitations:invs,knownIds:[...loadedInvIds]});
+  if(Array.isArray(res.invitations)){invs=res.invitations;loadedInvIds=new Set(invs.map(x=>x&&x.id).filter(Boolean))}
+  else loadedInvIds=new Set(invs.map(x=>x&&x.id).filter(Boolean));
+  setDirty(false);
+  if(!$('#t-inv').classList.contains('hidden'))renderInv();
+  toast(msg||'تم الحفظ — يظهر الآن للجميع ✓');
+}

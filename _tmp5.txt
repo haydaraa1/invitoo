@@ -1,0 +1,40 @@
+
+<header>
+  <h1 id="hTitle">لوحة التحكم</h1>
+  <span class="status" id="stat"></span>
+  <button class="btn" id="bOpen">📁 اختيار مجلد الموقع</button>
+  <button class="btn" id="bFile">فتح site-data.json</button>
+  <button class="btn fill" id="bSave" disabled>💾 حفظ</button>
+</header>
+<input type="file" id="fJson" accept=".json,application/json" class="hidden">
+
+<div id="start" class="start">
+  <h2>أهلاً بك</h2>
+  <p>اختر <b>مجلد الموقع</b> (المجلد الذي فيه index.html و templates) فتفتح اللوحة بياناتك وتعدّل الملفات مباشرةً داخله.</p>
+  <p>تحتاج متصفح Chrome أو Edge على الكمبيوتر. إن لم يكن متاحاً، افتح ملف site-data.json وستحصل في النهاية على ملف ZIP جاهز.</p>
+  <p><button class="btn fill" id="bOpen2">📁 اختيار مجلد الموقع</button></p>
+  <div id="onbox" class="hidden">
+    <h3>الدخول عبر الإنترنت (من أي هاتف أو متصفح)</h3>
+    <p><input type="password" id="apw" placeholder="كلمة مرور المسؤول" autocomplete="current-password"> <button class="btn fill" id="bLogin">دخول</button></p>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+<nav>
+  <button data-t="tpl" class="on">القوالب</button>
+  <button data-t="inv">الدعوات (روابط الزبائن)</button>
+  <button data-t="pages">صفحات الموقع</button>
+  <button data-t="files">الملفات</button>
+  <button data-t="site">معلومات الموقع</button>
+</nav>
+<main>
+
+<!-- القوالب -->
+<section class="panel" id="t-tpl">
+  <div class="toolbar">
+    <input id="q" placeholder="بحث بالاسم أو الرقم…">
+    <select id="catF"></select>
+    <button class="btn fill" id="bAdd">＋ قالب جديد</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
