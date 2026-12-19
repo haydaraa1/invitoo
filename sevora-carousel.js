@@ -69,7 +69,7 @@
       var opacity = abs === 0 ? 1 : abs === 1 ? 0.78 : abs === 2 ? 0.42 : 0.2;
       var cls = abs === 0 ? ' is-center' : abs === 1 ? ' is-near' : '';
       return '<a class="sv-slide' + cls + '" href="' + esc(previewURL(t)) + '" style="width:' + centerW + 'px;transform:translate3d(' + x + 'px,0,' + (-abs * 90) + 'px) scale(' + scale + ');opacity:' + opacity + ';z-index:' + z + '" aria-label="' + esc(t.title || t.id) + '">' +
-        '<span class="sv-slide-media">' + (imageURL(t.thumbnail) ? '<img loading="lazy" src="' + esc(imageURL(t.thumbnail)) + '" alt="' + esc(t.title || t.id) + '">' : '') + '</span>' +
+        '<span class="sv-slide-media">' + (imageURL(t.thumbnail) ? '<img loading="lazy" draggable="false" src="' + esc(imageURL(t.thumbnail)) + '" alt="' + esc(t.title || t.id) + '">' : '') + '</span>' +
         '<span class="sv-slide-name">' + esc(t.title || t.id) + '</span>' +
         '</a>';
     }).join('');
@@ -88,7 +88,7 @@
 
   function start() {
     stop();
-    timer = setInterval(function () { go(1); }, 3800);
+    timer = setInterval(function () { go(1); }, 2600);
   }
   function stop() { if (timer) { clearInterval(timer); timer = null; } }
 
