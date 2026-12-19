@@ -22,6 +22,7 @@
   var dragging = false;
   var dragX = 0;
   var moved = 0;
+  var painted = false;
 
   var esc = function (v) {
     return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
@@ -55,7 +56,7 @@
     window.__svPaint = { n: n, index: index };
     if (!n) return;
     var w = host.clientWidth || 900;
-    var centerW = Math.min(230, Math.max(150, w * 0.23));
+    var centerW = Math.min(320, Math.max(190, w * 0.28));
     var gap = Math.min(210, Math.max(95, w * 0.19));
     host.innerHTML = templates.map(function (t, i) {
       var d = i - index;
@@ -90,29 +91,15 @@
   }
   function stop() { if (timer) { clearInterval(timer); timer = null; } }
 
-  function boot(data) {
-    var list = data && Array.isArray(data.templates) ? data.templates : [];
-    templates = list.filter(function (t) { return t && t.id && t.active !== false && imageURL(t.thumbnail); })
-      .sort(function (a, b) { return (Number(a.order) || 0) - (Number(b.order) || 0); });
-    window.__svCarouselDebug = { raw: list.length, usable: templates.length };
-    if (!templates.length) return;
-    renderDots();
-    paint();
-    start();
+  function bind() {
+    if (host.__svBound) return;
+    host.__svBound = true;
     host.addEventListener('mouseenter', stop);
     host.addEventListener('mouseleave', start);
     var prev = document.querySelector('.sv-prev');
     var next = document.querySelector('.sv-next');
     if (prev) prev.onclick = function () { go(-1); };
     if (next) next.onclick = function () { go(1); };
-    var dots = host.parentNode.querySelector('.sv-dots');
-    if (dots) dots.onclick = function (e) {
-      var b = e.target.closest('.sv-dot');
-      if (!b) return;
-      index = Number(b.dataset.i) || 0;
-      paint();
-    };
-
     host.addEventListener('pointerdown', function (e) {
       dragging = true; moved = 0; dragX = e.clientX;
       host.classList.add('dragging');
@@ -136,6 +123,61 @@
       if (Math.abs(moved) > 45) { e.preventDefault(); moved = 0; }
     }, true);
     window.addEventListener('resize', paint);
+  }
+
+  function heal() {
+    if (!templates.length) return;
+    var current = document.getElementById('sv-carousel');
+    if (!current) return;
+    host = current;
+    var dotsWrap = host.parentNode && host.parentNode.querySelector('.sv-dots');
+    if (dotsWrap && !dotsWrap.querySelector('.sv-dot')) renderDots();
+    if (!host.querySelector('.sv-slide')) {
+      renderDots();
+      paint();
+      bind();
+      // rebind nav/dot clicks in case React replaced them
+      var prev = document.querySelector('.sv-prev');
+      var next = document.querySelector('.sv-next');
+      if (prev) prev.onclick = function () { go(-1); };
+      if (next) next.onclick = function () { go(1); };
+      var dots = host.parentNode && host.parentNode.querySelector('.sv-dots');
+      if (dots) dots.onclick = function (e) {
+        var b = e.target.closest('.sv-dot');
+        if (!b) return;
+        index = Number(b.dataset.i) || 0;
+        paint();
+      };
+    }
+  }
+
+  function boot(data) {
+    var list = data && Array.isArray(data.templates) ? data.templates : [];
+    templates = list.filter(function (t) { return t && t.id && t.active !== false && imageURL(t.thumbnail); })
+      .sort(function (a, b) { return (Number(a.order) || 0) - (Number(b.order) || 0); });
+    window.__svCarouselDebug = { raw: list.length, usable: templates.length };
+    if (!templates.length) return;
+    renderDots();
+    paint();
+    bind();
+    start();
+    var prev = document.querySelector('.sv-prev');
+    var next = document.querySelector('.sv-next');
+    if (prev) prev.onclick = function () { go(-1); };
+    if (next) next.onclick = function () { go(1); };
+    var dots = host.parentNode && host.parentNode.querySelector('.sv-dots');
+    if (dots) dots.onclick = function (e) {
+      var b = e.target.closest('.sv-dot');
+      if (!b) return;
+      index = Number(b.dataset.i) || 0;
+      paint();
+    };
+    // Self-heal: React/hydration can wipe injected nodes after our first paint.
+    setTimeout(heal, 400);
+    setTimeout(heal, 1200);
+    setTimeout(heal, 3000);
+    setTimeout(heal, 6000);
+    new MutationObserver(function () { heal(); }).observe(document.body, { childList: true, subtree: true });
   }
 
   function load() {

@@ -630,12 +630,10 @@
         <a class="sv-brandmark" href="/" aria-label="SEVORA">
           <img src="/brand/sevora-wordmark.png" alt="SEVORA" width="240" height="62">
           <span class="sv-name">SEVORA</span>
-          <span class="sv-tagline" dir="ltr">Where Love Begins. · The Art of Digital Invitations.</span>
         </a>
       </header>
       <section class="sv-carousel-wrap">
         <div class="sv-carousel-head">
-          <div><h2>دعواتٍ تُروى قبل أن تُقرأ</h2><p>Where Love Begins. · The Art of Digital Invitations.</p></div>
           <div class="sv-carousel-nav"><button class="sv-arrow sv-prev" type="button" aria-label="السابق">‹</button><button class="sv-arrow sv-next" type="button" aria-label="التالي">›</button></div>
         </div>
         <div class="sv-carousel" id="sv-carousel" aria-label="معرض قوالب SEVORA"></div>
@@ -799,9 +797,7 @@
                 ></path>
                 <rect x="3" y="7" width="18" height="4" rx="1"></rect></svg
               >ختان<span class="n-count">1</span></button
-            ><button class="n-chip n-chip-bespoke">
-              المجموعة الخاصة<span class="n-count">2</span></button
-            ><button class="n-chip n-chip-bespoke">
+<button class="n-chip n-chip-bespoke">
               <svg
                 viewBox="0 0 24 24"
                 width="14"
@@ -1045,7 +1041,7 @@
         />
         <p class="mt-4 text-[11px] tracking-[0.08em] text-[var(--n-muted)]">
           ©
-          © 2026 SEVORA — Where Love Begins. — The Art of Digital Invitations.
+          © 2026 SEVORA
         </p>
       </footer>
     </div>
@@ -1080,22 +1076,6 @@
   <script src="/sevora-home.js" defer></script>
   <script src="/sevora-carousel.js" defer></script>
   <script src="/sevora-theme.js" defer></script>
-  <style id="invito-intro-prestyle">#invito-intro-pre{position:fixed;inset:0;z-index:99999;background:#45236F;display:flex;align-items:center;justify-content:center;transition:opacity .6s ease}.invito-intro-spinner{width:28px;height:28px;border:2px solid rgba(182,154,232,.25);border-top-color:#B69AE8;border-radius:50%;animation:invitoIntroSpin 1s linear infinite}@keyframes invitoIntroSpin{to{transform:rotate(360deg)}}</style>
-  <div id="invito-intro-pre" aria-hidden="true"><div class="invito-intro-spinner"></div></div>
-  <script>
-  (function(){
-    var pre=document.getElementById('invito-intro-pre');
-    function removePre(){ if(pre&&pre.parentNode){ pre.style.opacity='0'; setTimeout(function(){ if(pre.parentNode) pre.parentNode.removeChild(pre); var st=document.getElementById('invito-intro-prestyle'); if(st&&st.parentNode) st.parentNode.removeChild(st); },400);} }
-    window.__invitoIntroRemovePre = removePre;
-    var s=document.createElement('script');
-    s.src='/site-intro.js';
-    s.async=true;
-    s.onload=function(){ /* intro handles itself */ };
-    s.onerror=function(){ removePre(); document.documentElement.style.overflow=''; document.body.style.overflow=''; };
-    document.body.appendChild(s);
-    // if intro never loads, don't block site forever
-    setTimeout(removePre, 12000);
-  })();
-  </script>
+
 </body>
 </html>

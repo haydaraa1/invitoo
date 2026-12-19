@@ -17,8 +17,8 @@
   } catch (e) {}
 
   var qs = new URLSearchParams(location.search);
-  if (qs.get('c') || qs.get('preview')) return;
-  if (window.self !== window.top) return;
+  var preview = qs.get('preview') || '';
+  var isCustomer = !!qs.get('c');
 
   var path = location.pathname.replace(/\/index\.html$/, '/');
   var m = path.match(/\/templates\/([^\/]+)(?:\/(?:frame\/?)?)?$/);
@@ -51,7 +51,20 @@
     else document.addEventListener('DOMContentLoaded', mount, { once: true });
   }
 
-  addWatermark();
+  // Customer-invitation links: no watermark, no order bar.
+  if (isCustomer) return;
+
+  // "معاينة القالب بمعلوماتك" (order/admin preview): show watermark only, no order bar.
+  if (preview === 'order' || preview === 'admin') {
+    addWatermark();
+    return;
+  }
+
+  // Any other preview mode: leave as-is.
+  if (preview) return;
+
+  // Normal public template preview: show order bar, no watermark.
+  if (window.self !== window.top) return;
 
   // إن كان القالب يحتوي على شريط #da3wa-democta جاهزاً، نحدّث رابطه ونصّه فقط
   var existingCta = document.getElementById('da3wa-democta');

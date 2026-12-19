@@ -21,8 +21,8 @@
     (document.head || document.documentElement).appendChild(noCta);
   }
 
-  // علامة مائية في المعاينة العامة فقط (بدون ?c=slug) حتى لا يُحفظ التصميم بدون دفع
-  if (!slug && tplId && window.self === window.top) {
+  // العلامة المائية تظهر فقط في "معاينة القالب بمعلوماتك" (preview=order/admin)، لا في المعاينة العامة.
+  if (!slug && tplId && (preview === 'order' || preview === 'admin')) {
     (function addSevoraWatermark() {
       if (document.getElementById('invito-watermark')) return;
       var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='340' height='220'>" +

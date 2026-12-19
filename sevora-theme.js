@@ -179,7 +179,6 @@
         '<div class="im">' + (thumb ? '<img loading="lazy" src="' + esc(thumb) + '" alt="' + esc(t.title || t.id) + '">' : '') + '</div>' +
         '<div class="tx"><small>' + esc(t.category || '') + '</small><h2>' + esc(t.title || t.id) + '</h2>' +
         (t.description ? '<p>' + esc(t.description) + '</p>' : '') +
-        (t.price ? '<span style="color:var(--sv-purple);font-weight:700;font-size:12px">' + money(t.price) + '</span>' : '') +
         '<div class="go"><span>معاينة</span><span class="f" data-order="' + esc(t.id) + '">' +
         esc(site.orderButton || 'اطلب الدعوة') + '</span></div>' +
         '</div></a>';
