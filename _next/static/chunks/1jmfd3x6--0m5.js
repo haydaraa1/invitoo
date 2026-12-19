@@ -766,16 +766,15 @@
 .n-root .n-cur-note{ margin:6px 0 0; font-size:12px; color:var(--n-muted); text-align:center; }
 .n-root{
   /* الألوان مأخوذة من شعار العلامة: ورق كريمي وذهب عتيق واحد */
-  --n-bg:#cad3c7;
-  --n-paper:#f5f2ea;
-  --n-gold:#B9955E;
-  --n-gold-deep:#424c40;
-  --n-rule:#E4D6BC;
-  /* بنّي داكن لا أسود — الأسود على الكريمي يبدو حادًّا ودعائيًّا */
-  --n-ink:#3A322A;
-  --n-muted:#424c40;
+  --n-bg:#F8EAF5;
+  --n-paper:#FFF8FC;
+  --n-gold:#8050C5;
+  --n-gold-deep:#45236F;
+  --n-rule:rgba(182,154,232,.35);
+  --n-ink:#45236F;
+  --n-muted:#6A5A86;
 
-  background:var(--n-bg);
+  background:transparent;
   color:var(--n-ink);
   font-family:'Tajawal','Segoe UI',sans-serif;
   -webkit-font-smoothing:antialiased;

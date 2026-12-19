@@ -210,17 +210,16 @@
           text-align: center;
         }
         .n-root {
-          /* الألوان مأخوذة من شعار العلامة: ورق كريمي وذهب عتيق واحد */
-          --n-bg: #cad3c7;
-          --n-paper: #f5f2ea;
-          --n-gold: #b9955e;
-          --n-gold-deep: #424c40;
-          --n-rule: #e4d6bc;
-          /* بنّي داكن لا أسود — الأسود على الكريمي يبدو حادًّا ودعائيًّا */
-          --n-ink: #3a322a;
-          --n-muted: #424c40;
+          /* SEVORA palette (keeps the initial paint purple, no brown flash). */
+          --n-bg: #F8EAF5;
+          --n-paper: #FFF8FC;
+          --n-gold: #8050C5;
+          --n-gold-deep: #45236F;
+          --n-rule: rgba(182,154,232,.35);
+          --n-ink: #45236F;
+          --n-muted: #6A5A86;
 
-          background: var(--n-bg);
+          background: transparent;
           color: var(--n-ink);
           font-family: "Tajawal", "Segoe UI", sans-serif;
           -webkit-font-smoothing: antialiased;
@@ -629,7 +628,6 @@
       <header class="sv-header">
         <a class="sv-brandmark" href="/" aria-label="SEVORA">
           <img src="/brand/sevora-wordmark.png" alt="SEVORA" width="240" height="62">
-          <span class="sv-name">SEVORA</span>
         </a>
       </header>
       <section class="sv-carousel-wrap">

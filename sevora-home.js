@@ -19,8 +19,7 @@
 
     header.className = 'sv-header';
     header.innerHTML = '<a class="sv-brandmark" href="/" aria-label="SEVORA">' +
-      '<img src="/brand/sevora-wordmark.png" alt="SEVORA" width="240" height="62">' +
-      '<span class="sv-name">SEVORA</span></a>';
+      '<img src="/brand/sevora-wordmark.png" alt="SEVORA" width="240" height="62"></a>';
 
     nav.className = 'sv-nav';
     nav.setAttribute('dir', 'rtl');
