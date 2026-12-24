@@ -17,6 +17,13 @@ module.exports = async (req, res) => {
       if (t && t.id && !merged.some(x => x.id === t.id)) merged.push(t);
     }
     const site = Object.assign({}, localCatalog.site || {}, base.site || {});
+    // Old INVITO database colors must not override the SEVORA purple identity.
+    const legacy = new Set(['#b9955e', '#cad3c7', '#3a322a', '#424c40', '#f5f2ea', '#e4d6bc']);
+    const sevora = { primaryColor: '#8050C5', bgColor: '#F8EAF5', inkColor: '#45236F' };
+    for (const key of Object.keys(sevora)) {
+      const val = String(site[key] || '').trim().toLowerCase();
+      if (!val || legacy.has(val)) site[key] = sevora[key];
+    }
     const result = Object.assign({}, localCatalog, base, {
       site,
       categories: Array.isArray(base.categories) && base.categories.length ? base.categories : localCatalog.categories,

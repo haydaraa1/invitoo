@@ -24,18 +24,45 @@
   };
   var state = null;
 
+  // Missing catalog thumbnails never render as broken image icons.
+  var PLACEHOLDER = 'data:image/svg+xml,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560">' +
+    '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+    '<stop stop-color="#8050C5"/><stop offset="1" stop-color="#45236F"/></linearGradient></defs>' +
+    '<rect width="400" height="560" rx="20" fill="url(#g)"/>' +
+    '<text x="200" y="290" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="42" letter-spacing="6">SEVORA</text>' +
+    '</svg>'
+  );
+  window.addEventListener('error', function (e) {
+    var img = e.target;
+    if (!img || img.tagName !== 'IMG' || img.dataset.svFallback) return;
+    if (!/thumbnail\.(webp|png|jpg)/i.test(img.getAttribute('src') || '')) return;
+    img.dataset.svFallback = '1';
+    img.src = PLACEHOLDER;
+  }, true);
+
   function esc(value) {
     return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
       return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
     });
   }
 
+  var LEGACY = {
+    '#b9955e': 1, '#cad3c7': 1, '#3a322a': 1,
+    '#424c40': 1, '#f5f2ea': 1, '#e4d6bc': 1
+  };
+
   function hex(value, fallback) {
     var v = String(value || '').trim();
+    var h = null;
     if (/^#[0-9a-f]{3}$/i.test(v)) {
-      return '#' + v[1] + v[1] + v[2] + v[2] + v[3] + v[3];
+      h = '#' + v[1] + v[1] + v[2] + v[2] + v[3] + v[3];
+    } else if (/^#[0-9a-f]{6}$/i.test(v)) {
+      h = v.toLowerCase();
     }
-    return /^#[0-9a-f]{6}$/i.test(v) ? v.toLowerCase() : fallback;
+    // Ignore legacy INVITO palette coming from the live database.
+    if (!h || LEGACY[h]) return fallback;
+    return h;
   }
 
   function imageURL(value) {

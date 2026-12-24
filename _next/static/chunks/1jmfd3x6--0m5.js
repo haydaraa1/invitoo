@@ -177,7 +177,7 @@
               }),
               (0, t.jsx)("span", {
                 "aria-live": "polite",
-                className: `text-[11px] leading-4 text-amber-700 transition-opacity duration-300 ${i ? "opacity-100" : "opacity-0"}`,
+                className: `sv-copy-note text-[11px] leading-4 text-amber-700 transition-opacity duration-300 ${i ? "opacity-100" : "opacity-0"}`,
                 children: p(
                   "نُسخ نصّ الطلب — الصقه في المحادثة",
                   "Order text copied — paste it in the chat",
