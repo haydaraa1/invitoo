@@ -1,4 +1,11 @@
 {
+  "redirects": [
+    {
+      "source": "/category.html",
+      "destination": "/",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/i/:slug",
@@ -18,35 +25,35 @@
     },
     {
       "source": "/wedding",
-      "destination": "/category.html?cat=%D8%B2%D9%81%D8%A7%D9%81"
+      "destination": "/"
     },
     {
       "source": "/henna",
-      "destination": "/category.html?cat=%D8%AD%D9%86%D8%A7%D8%A1"
+      "destination": "/"
     },
     {
       "source": "/birthday",
-      "destination": "/category.html?cat=%D8%B9%D9%8A%D8%AF%20%D9%85%D9%8A%D9%84%D8%A7%D8%AF"
+      "destination": "/"
     },
     {
       "source": "/graduation",
-      "destination": "/category.html?cat=%D8%AA%D8%AE%D8%B1%D8%AC"
+      "destination": "/"
     },
     {
       "source": "/quran",
-      "destination": "/category.html?cat=%D8%B9%D9%82%D8%AF%20%D9%82%D8%B1%D8%A7%D9%86"
+      "destination": "/"
     },
     {
       "source": "/newborn",
-      "destination": "/category.html?cat=%D9%85%D9%88%D8%A7%D9%84%D9%8A%D8%AF"
+      "destination": "/"
     },
     {
       "source": "/circumcision",
-      "destination": "/category.html?cat=%D8%AE%D8%AA%D8%A7%D9%86"
+      "destination": "/"
     },
     {
       "source": "/custom",
-      "destination": "/category.html?cat=%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%85%D8%AE%D8%B5%D9%91%D8%B5"
+      "destination": "/"
     }
   ],
   "headers": [

@@ -115,6 +115,32 @@ module.exports = async (req, res) => {
       }
     }
 
+    // حفظ تعديلات الذكاء الاصطناعي (اللون، النصوص، الصور) داخل الطلب
+    let cleanAiEdits = null;
+    if (body.aiEdits && typeof body.aiEdits === 'object' && !Array.isArray(body.aiEdits)) {
+      const ae = body.aiEdits;
+      const theme = (ae.theme && typeof ae.theme === 'object' && ae.theme.main)
+        ? {
+            name: cleanStr(ae.theme.name, 60),
+            main: cleanStr(ae.theme.main, 24),
+            deep: cleanStr(ae.theme.deep, 24),
+            soft: cleanStr(ae.theme.soft, 24)
+          }
+        : null;
+      const texts = Array.isArray(ae.texts)
+        ? ae.texts.slice(0, 30)
+            .filter((t) => t && typeof t === 'object')
+            .map((t) => ({ from: cleanStr(t.from, 200), to: cleanStr(t.to, 200) }))
+            .filter((t) => t.from && t.to)
+        : [];
+      const images = Array.isArray(ae.images)
+        ? ae.images.slice(0, 8)
+            .filter((im) => im && typeof im === 'object' && typeof im.dataUrl === 'string' && im.dataUrl.length < 3500000)
+            .map((im) => ({ index: Number(im.index) || 0, dataUrl: im.dataUrl }))
+        : [];
+      if (theme || texts.length || images.length) cleanAiEdits = { theme, texts, images };
+    }
+
     const order = {
       id,
       template,
@@ -130,7 +156,8 @@ module.exports = async (req, res) => {
       texts: cleanTexts,
       assets: cleanAssets,
       replace: cleanReplace,
-      ...(cleanStructured ? { structured: cleanStructured } : {})
+      ...(cleanStructured ? { structured: cleanStructured } : {}),
+      ...(cleanAiEdits ? { aiEdits: cleanAiEdits } : {})
     };
 
     invs.unshift(order);

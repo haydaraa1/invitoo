@@ -8,9 +8,10 @@
   // Show on template pages (public & order/admin preview); hide on final guest link (?c=)
   if (qs.get('c')) return;
   var path = location.pathname.replace(/\/index\.html$/, '/');
+  var isOrderPage = /\/order\.html$/i.test(path);
   var m = path.match(/\/templates\/([^\/]+)(?:\/(?:frame\/?)?)?$/);
-  if (!m) return;
-  var tplId = decodeURIComponent(m[1]);
+  if (!isOrderPage && !m) return;
+  var tplId = isOrderPage ? (qs.get('tpl') || qs.get('t') || 'order') : decodeURIComponent(m[1]);
   if (!tplId || tplId === 'templates') return;
   window.__svAiChatMounted = true;
 
@@ -27,9 +28,44 @@
     { re: /برتقالي|خوخي|مشمش|orange|peach/i, name: 'خوخي دافئ', main: '#EA580C', deep: '#9A3412', soft: '#FFF7ED' }
   ];
 
+  var STORAGE_KEY = 'sv_ai_edits_' + tplId;
   var backup = { styles: [], texts: [], imgs: [] };
 
-  function applyColorTheme(main, deep, soft) {
+  function loadSavedEdits() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          return {
+            theme: parsed.theme || null,
+            texts: Array.isArray(parsed.texts) ? parsed.texts : [],
+            images: Array.isArray(parsed.images) ? parsed.images : []
+          };
+        }
+      }
+    } catch (e) {}
+    return { theme: null, texts: [], images: [] };
+  }
+
+  function saveEdits(ed) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(ed));
+      window.dispatchEvent(new CustomEvent('sv-ai-edits-changed', { detail: { tplId: tplId, edits: ed } }));
+    } catch (e) {}
+  }
+
+  function clearSavedEdits() {
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+      window.dispatchEvent(new CustomEvent('sv-ai-edits-changed', { detail: { tplId: tplId, edits: { theme: null, texts: [], images: [] } } }));
+    } catch (e) {}
+  }
+
+  window.__svGetAiEdits = function () { return loadSavedEdits(); };
+  window.__svClearAiEdits = function () { resetAll(); };
+
+  function applyColorTheme(main, deep, soft, name, skipSave) {
     var root = document.documentElement;
     ['--gold', '--primary', '--accent', '--w1-gold', '--w1-accent', '--brand', '--theme-color'].forEach(function (v) {
       root.style.setProperty(v, main);
@@ -55,9 +91,15 @@
       '[class*="tl-ball"],[class*="tl-progress"]{background:' + main + ' !important}' +
       '[class*="invite-card"],[class*="addon-card"]{border-color:' + main + '55 !important;box-shadow:0 10px 30px ' + main + '22 !important}' +
       'body{background-color:' + soft + ' !important}';
+
+    if (!skipSave) {
+      var ed = loadSavedEdits();
+      ed.theme = { name: name || main, main: main, deep: deep, soft: soft };
+      saveEdits(ed);
+    }
   }
 
-  function replaceAnyText(from, to) {
+  function replaceAnyText(from, to, skipSave) {
     from = String(from || '').trim();
     to = String(to || '').trim();
     if (!from || !to) return 0;
@@ -74,6 +116,13 @@
         n.nodeValue = n.nodeValue.split(from).join(to);
         count++;
       }
+    }
+    if (!skipSave && count > 0) {
+      var ed = loadSavedEdits();
+      var existing = ed.texts.filter(function (x) { return x.from !== from; });
+      existing.push({ from: from, to: to });
+      ed.texts = existing;
+      saveEdits(ed);
     }
     return count;
   }
@@ -94,6 +143,27 @@
     backup.texts = [];
     backup.imgs.forEach(function (im) { try { im.el.src = im.orig; } catch (e) {} });
     backup.imgs = [];
+    clearSavedEdits();
+  }
+
+  function applySavedEditsOnLoad() {
+    var ed = loadSavedEdits();
+    if (ed.theme && ed.theme.main) {
+      applyColorTheme(ed.theme.main, ed.theme.deep || ed.theme.main, ed.theme.soft || '#FAF8FF', ed.theme.name, true);
+    }
+    if (!isOrderPage) {
+      (ed.texts || []).forEach(function (t) { if (t && t.from && t.to) replaceAnyText(t.from, t.to, true); });
+      if (Array.isArray(ed.images) && ed.images.length) {
+        var list = listTemplateImages();
+        ed.images.forEach(function (im) {
+          var target = list[im.index];
+          if (target && im.dataUrl) {
+            backup.imgs.push({ el: target, orig: target.src });
+            target.src = im.dataUrl;
+          }
+        });
+      }
+    }
   }
 
   function parseCommand(raw) {
@@ -114,13 +184,13 @@
     // 3) تغيير اللون (كود Hex أو اسم لون)
     var hex = txt.match(/#[0-9a-fA-F]{6}/);
     if (hex) {
-      applyColorTheme(hex[0], hex[0], '#FAF8FF');
-      return { reply: 'تم تغيير لون القالب إلى ' + hex[0] + ' 🎨✨' };
+      applyColorTheme(hex[0], hex[0], '#FAF8FF', hex[0]);
+      return { reply: 'تم تغيير لون القالب إلى ' + hex[0] + ' 🎨✨ (محفوظ بطلبك)' };
     }
     for (var i = 0; i < COLORS.length; i++) {
       if (COLORS[i].re.test(txt) && (/لون|ثيم|theme|color|خل|غير|غيّر|بدل|سوي|اريد|أريد/i.test(txt) || txt.length <= 16)) {
-        applyColorTheme(COLORS[i].main, COLORS[i].deep, COLORS[i].soft);
-        return { reply: 'تم تغيير ألوان القالب إلى **' + COLORS[i].name + '** 🎨✨' };
+        applyColorTheme(COLORS[i].main, COLORS[i].deep, COLORS[i].soft, COLORS[i].name);
+        return { reply: 'تم تغيير ألوان القالب إلى ' + COLORS[i].name + ' 🎨✨ (محفوظ بطلبك)' };
       }
     }
 
@@ -217,8 +287,8 @@
         b.style.background = c.main;
         b.title = c.name;
         b.onclick = function () {
-          applyColorTheme(c.main, c.deep, c.soft);
-          addMsg('تم تطبيق اللون: ' + c.name + ' 🎨✨', 'bot');
+          applyColorTheme(c.main, c.deep, c.soft, c.name);
+          addMsg('تم تطبيق اللون: ' + c.name + ' 🎨✨ (محفوظ بطلبك)', 'bot');
         };
         wrap.appendChild(b);
       });
@@ -250,13 +320,18 @@
       if (!f) return;
       var reader = new FileReader();
       reader.onload = function () {
+        var dataUrl = reader.result;
         var list = listTemplateImages();
         var target = list[pendingImgIndex];
         if (target) {
           backup.imgs.push({ el: target, orig: target.src });
-          target.src = reader.result;
-          addMsg('تم تحديث الصورة #' + (pendingImgIndex + 1) + ' بنجاح 🖼️✨', 'bot');
+          target.src = dataUrl;
         }
+        var ed = loadSavedEdits();
+        ed.images = (ed.images || []).filter(function (x) { return x.index !== pendingImgIndex; });
+        ed.images.push({ index: pendingImgIndex, dataUrl: dataUrl });
+        saveEdits(ed);
+        addMsg('تم حفظ الصورة #' + (pendingImgIndex + 1) + ' داخل طلبك 🖼️✨', 'bot');
       };
       reader.readAsDataURL(f);
       fileIn.value = '';
@@ -290,6 +365,9 @@
       addMsg(res.reply, 'bot');
       if (res.showImagePicker) showImagePicker();
     };
+
+    // إعادة تطبيق التعديلات المحفوظة تلقائياً
+    setTimeout(applySavedEditsOnLoad, 450);
   }
 
   if (document.body) mount();

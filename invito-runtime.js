@@ -124,7 +124,7 @@
     return new RegExp(chars.map(esc).join('\u0640*'), 'g');
   }
 
-  var textMap = {}, assetMap = {}, pairs = [], structuredData = null;
+  var textMap = {}, assetMap = {}, pairs = [], structuredData = null, aiEditsData = null;
   var LOCKED_PHRASES_RE = /^(المس|اضغط|انقر)\s*(الصورة|الباب|الظرف)?\s*لفتح\s*الدعوة$/;
   function isLockedPhrase(s) {
     return LOCKED_PHRASES_RE.test(norm(String(s || '').replace(/[^\u0600-\u06FFa-zA-Z0-9\s]/g, '')));
@@ -141,7 +141,41 @@
       if (L.structured && typeof L.structured === 'object') {
         structuredData = Object.assign({}, structuredData || {}, L.structured);
       }
+      if (L.aiEdits && typeof L.aiEdits === 'object') {
+        aiEditsData = L.aiEdits;
+      }
     });
+  }
+
+  function applyAiEdits() {
+    if (!aiEditsData) return;
+    var ae = aiEditsData;
+    if (ae.theme && ae.theme.main) {
+      var main = ae.theme.main, deep = ae.theme.deep || main, soft = ae.theme.soft || '#FAF8FF';
+      var st = document.getElementById('svAiThemeStyle');
+      if (!st) {
+        st = document.createElement('style');
+        st.id = 'svAiThemeStyle';
+        document.head.appendChild(st);
+      }
+      st.textContent =
+        ':root{--sv-ai-main:' + main + ';--sv-ai-deep:' + deep + ';--sv-ai-soft:' + soft + '}' +
+        'h1,h2,h3,[class*="eyebrow"],[class*="venue-name"],[class*="tl-time"],[class*="closing-names"],[class*="invite-names"]{color:' + deep + ' !important}' +
+        '[class*="map-btn"],[class*="rsvp-send"],[class*="music-fab"]{background:' + main + ' !important;color:#fff !important;border-color:' + main + ' !important}' +
+        '[class*="tl-ball"],[class*="tl-progress"]{background:' + main + ' !important}' +
+        '[class*="invite-card"],[class*="addon-card"]{border-color:' + main + '55 !important;box-shadow:0 10px 30px ' + main + '22 !important}' +
+        'body{background-color:' + soft + ' !important}';
+    }
+    if (Array.isArray(ae.images) && ae.images.length) {
+      var imgs = [].slice.call(document.querySelectorAll('img')).filter(function (img) {
+        if (img.closest && img.closest('#svAiChatRoot, #svBuddyRoot, #invito-order-bar')) return false;
+        var r = img.getBoundingClientRect();
+        return (r.width >= 40 && r.height >= 40) || /hero|portrait|cover|gate|bg/i.test(img.src || '');
+      });
+      ae.images.forEach(function (im) {
+        if (imgs[im.index] && im.dataUrl) imgs[im.index].src = im.dataUrl;
+      });
+    }
   }
 
   function applyStructuredData() {
@@ -546,7 +580,7 @@
   function start() {
     build();
     setupGuestCapture();
-    var any = Object.keys(textMap).length || Object.keys(assetMap).length || pairs.length || !!structuredData;
+    var any = Object.keys(textMap).length || Object.keys(assetMap).length || pairs.length || !!structuredData || !!aiEditsData;
     var t0 = Date.now(), began = false;
     function waitReady(cb) {
       if (isNextApp()) {
@@ -561,7 +595,7 @@
       return;
     }
     var queued = false, busy = false;
-    function run() { queued = false; busy = true; walk(document.documentElement); applyStructuredData(); busy = false; }
+    function run() { queued = false; busy = true; walk(document.documentElement); applyStructuredData(); applyAiEdits(); busy = false; }
     function schedule() { if (queued || busy) return; queued = true; requestAnimationFrame(run); }
     // ننتظر انتهاء تهيئة React حتى لا يحدث تعارض مع HTML الأصلي
     function hydrated() {
@@ -574,7 +608,7 @@
       run(); reveal();
       new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS.concat(['style']) });
       setTimeout(run, 800);
-      setTimeout(applyStructuredData, 1500);
+      setTimeout(function () { applyStructuredData(); applyAiEdits(); }, 1500);
     }
     waitReady(begin);
   }

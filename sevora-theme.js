@@ -125,9 +125,7 @@
       var slug = chip.getAttribute('data-cat-slug') || slugFor(chip.textContent);
       if (slug === null) return;
       e.preventDefault();
-      location.href = slug === 'custom'
-        ? '/gallery.html?cat=custom'
-        : slug ? '/gallery.html?cat=' + encodeURIComponent(slug) : '/gallery.html';
+      location.href = '/';
     });
   }
 
@@ -174,7 +172,7 @@
         var slug = c ? (SLUGS[c] || c) : '';
         var active = c === category;
         return '<a class="' + (active ? 'on' : '') + '" href="' +
-          (slug ? '/gallery.html?cat=' + encodeURIComponent(slug) : '/gallery.html') + '">' +
+          '/">' +
           esc(c || 'كل القوالب') + '</a>';
       }).join('');
     }

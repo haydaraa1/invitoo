@@ -118,7 +118,7 @@ nav.sv-nav > div{padding:12px 14px}
   background:linear-gradient(135deg,var(--sv-purple),var(--sv-deep))!important;
   color:#fff!important;border-color:rgba(255,255,255,.6)!important;box-shadow:0 8px 22px rgba(128,80,197,.3)
 }
-.sv-nav .n-count{background:rgba(128,80,197,.14);color:var(--sv-purple)}
+.sv-nav .n-count,.n-root .n-count{display:none!important}
 
 /* Premium 3D carousel */
 .sv-carousel-wrap{max-width:1280px;margin:10px auto 28px;padding:0 16px}

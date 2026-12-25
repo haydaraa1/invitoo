@@ -612,7 +612,52 @@ function mountStructuredEditor(el,o){
     </div>
     <div class="fx-sched-list" data-sched-list="1"></div>
     <button type="button" class="fx-add-btn" data-sched-add="1">＋ إضافة فقرة جديدة للبرنامج</button>
+    <div data-ai-box="1" style="margin-top:16px"></div>
   `;
+
+  // لوحة عرض وتعديل تعديلات الذكاء الاصطناعي القادمة من شات الزبون
+  const renderAiBox=()=>{
+    const box=el.querySelector('[data-ai-box]');
+    if(!box)return;
+    const ae=ov.aiEdits;
+    if(!ae||(!ae.theme&&!(ae.texts&&ae.texts.length)&&!(ae.images&&ae.images.length))){
+      box.innerHTML='';
+      return;
+    }
+    const th=ae.theme;
+    const tx=Array.isArray(ae.texts)?ae.texts:[];
+    const im=Array.isArray(ae.images)?ae.images:[];
+    box.innerHTML=`
+      <div style="border:1.5px solid rgba(124,77,255,.32);background:linear-gradient(180deg,#F5F0FF,#FFFFFF);border-radius:16px;padding:12px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+          <b style="color:#4C2680">✨ تعديلات الذكاء الاصطناعي (من شات الزبون)</b>
+          <button type="button" class="btn sm red" data-ai-clear="1">حذف الكل</button>
+        </div>
+        ${th?`<div class="f" style="margin-bottom:10px">
+          <div><label>اسم اللون</label><input data-ai-th="name" value="${esc(th.name||'')}"></div>
+          <div><label>اللون الأساسي</label><input type="color" data-ai-th="main" value="${esc(th.main||'#7C4DFF')}"></div>
+          <div><label>اللون الداكن</label><input type="color" data-ai-th="deep" value="${esc(th.deep||'#4C2680')}"></div>
+          <div><label>لون الخلفية</label><input type="color" data-ai-th="soft" value="${esc(th.soft||'#F3EEFC')}"></div>
+        </div>`:''}
+        ${tx.length?`<div style="margin-bottom:10px"><b style="font-size:13px;color:#4C2680">النصوص المستبدلة (${tx.length}):</b>`+
+          tx.map((t,i)=>`<div class="rp" style="margin-top:6px"><input data-ai-tf="${i}" value="${esc(t.from||'')}" placeholder="النص الأصلي"><span>←</span><input data-ai-tt="${i}" value="${esc(t.to||'')}" placeholder="الجديد"><button type="button" class="btn sm red" data-ai-td="${i}">✕</button></div>`).join('')+`</div>`:''}
+        ${im.length?`<div><b style="font-size:13px;color:#4C2680">الصور المرفوعة (${im.length}):</b><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">`+
+          im.map((x,i)=>`<div style="border:1px solid rgba(124,77,255,.25);border-radius:12px;padding:6px;background:#fff;text-align:center"><img src="${esc(x.dataUrl||'')}" style="width:72px;height:72px;object-fit:cover;border-radius:8px;display:block;margin-bottom:4px"><small>صورة #${(Number(x.index)||0)+1}</small><br><button type="button" class="btn sm red" data-ai-id="${i}" style="margin-top:4px">حذف</button></div>`).join('')+`</div></div>`:''}
+      </div>`;
+    box.oninput=e=>{
+      const t=e.target;
+      if(t.dataset.aiTh&&ov.aiEdits&&ov.aiEdits.theme){ov.aiEdits.theme[t.dataset.aiTh]=t.value;chg()}
+      else if(t.dataset.aiTf!=null&&ov.aiEdits.texts[t.dataset.aiTf]){ov.aiEdits.texts[t.dataset.aiTf].from=t.value;chg()}
+      else if(t.dataset.aiTt!=null&&ov.aiEdits.texts[t.dataset.aiTt]){ov.aiEdits.texts[t.dataset.aiTt].to=t.value;chg()}
+    };
+    box.onclick=e=>{
+      const b=e.target.closest('button');if(!b)return;
+      if(b.dataset.aiClear){if(confirm('حذف كل تعديلات الذكاء الاصطناعي لهذه الدعوة؟')){delete ov.aiEdits;renderAiBox();chg()}}
+      else if(b.dataset.aiTd!=null){ov.aiEdits.texts.splice(Number(b.dataset.aiTd),1);renderAiBox();chg()}
+      else if(b.dataset.aiId!=null){ov.aiEdits.images.splice(Number(b.dataset.aiId),1);renderAiBox();chg()}
+    };
+  };
+  renderAiBox();
 
   const schedBox=el.querySelector('[data-sched-list]');
   const renderSched=()=>{
@@ -801,7 +846,7 @@ function doWa(i){
   window.open((phone?`https://wa.me/${phone}`:'https://wa.me/')+'?text='+encodeURIComponent(msg),'_blank');
 }
 function doPrev(i){
-  try{localStorage.setItem('invito_admin_prev_'+i.id,JSON.stringify({id:i.id,template:i.template,title:i.title,active:true,texts:i.texts||{},assets:i.assets||{},replace:i.replace||[],structured:i.structured||null}))}catch(e){}
+  try{localStorage.setItem('invito_admin_prev_'+i.id,JSON.stringify({id:i.id,template:i.template,title:i.title,active:true,texts:i.texts||{},assets:i.assets||{},replace:i.replace||[],structured:i.structured||null,aiEdits:i.aiEdits||null}))}catch(e){}
   window.open(localLink(i),'_blank');
 }
 async function doActivate(i){
@@ -841,7 +886,7 @@ $('#i_del').onclick=()=>{if(!confirm('حذف هذه الدعوة؟ سيتوقف 
 async function saveInvites(){
   await putFile('invitations.json',new Blob([JSON.stringify({invitations:invs},null,1)],{type:'application/json'}));
   const live=invs.filter(i=>i.active!==false);
-  for(const i of live){const pub={id:i.id,template:i.template,title:i.title,active:true,texts:i.texts||{},assets:i.assets||{},replace:i.replace||[],...(i.structured?{structured:i.structured}:{})};await putFile(`i-data/${i.id}.json`,new Blob([JSON.stringify(pub)],{type:'application/json'}))}
+  for(const i of live){const pub={id:i.id,template:i.template,title:i.title,active:true,texts:i.texts||{},assets:i.assets||{},replace:i.replace||[],...(i.structured?{structured:i.structured}:{}),...(i.aiEdits?{aiEdits:i.aiEdits}:{})};await putFile(`i-data/${i.id}.json`,new Blob([JSON.stringify(pub)],{type:'application/json'}))}
   try{const d=await getDir('i-data');const names=[];for await(const [n,h] of d.entries())if(h.kind==='file'&&n.endsWith('.json'))names.push(n);for(const n of names)if(!live.some(i=>n===i.id+'.json'))await d.removeEntry(n)}catch(e){}
 }
 })();

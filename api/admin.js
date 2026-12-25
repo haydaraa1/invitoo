@@ -45,7 +45,8 @@ module.exports = async (req, res) => {
           texts: i.texts || {},
           assets: i.assets || {},
           replace: i.replace || [],
-          ...(i.structured ? { structured: i.structured } : {})
+          ...(i.structured ? { structured: i.structured } : {}),
+          ...(i.aiEdits ? { aiEdits: i.aiEdits } : {})
         });
       }
       const keep = new Set(live.map((i) => 'pub:' + i.id));
