@@ -74,6 +74,8 @@
       orderBtn.href = '/order.html?tpl=' + encodeURIComponent(tplId);
       orderBtn.textContent = 'اطلب الدعوة';
     }
+    var backBtn = existingCta.querySelector('.dc-back, a[href*="templates"], a[href*="category"]');
+    if (backBtn) backBtn.href = '/';
     return;
   }
 
@@ -99,8 +101,8 @@
   bar.innerHTML =
     '<div class="iob-txt">أعجبك القالب؟<small>أضف معلوماتك واطلب دعوتك الخاصة</small></div>' +
     '<a class="iob-btn" href="/order.html?tpl=' + encodeURIComponent(tplId) + '">اطلب الدعوة</a>' +
-    '<button class="iob-x" type="button" aria-label="إغلاق">×</button>';
-  bar.querySelector('.iob-x').onclick = function () { bar.remove(); };
+    '<button class="iob-x" type="button" aria-label="العودة للرئيسية" title="العودة للرئيسية">×</button>';
+  bar.querySelector('.iob-x').onclick = function () { location.href = '/'; };
   var mountBar = function () {
     if (!document.body) return;
     document.body.appendChild(bar);

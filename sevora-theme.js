@@ -126,8 +126,8 @@
       if (slug === null) return;
       e.preventDefault();
       location.href = slug === 'custom'
-        ? '/category.html?cat=custom'
-        : slug ? '/category.html?cat=' + encodeURIComponent(slug) : '/gallery.html';
+        ? '/gallery.html?cat=custom'
+        : slug ? '/gallery.html?cat=' + encodeURIComponent(slug) : '/gallery.html';
     });
   }
 
@@ -174,7 +174,7 @@
         var slug = c ? (SLUGS[c] || c) : '';
         var active = c === category;
         return '<a class="' + (active ? 'on' : '') + '" href="' +
-          (slug ? '/category.html?cat=' + encodeURIComponent(slug) : '/gallery.html') + '">' +
+          (slug ? '/gallery.html?cat=' + encodeURIComponent(slug) : '/gallery.html') + '">' +
           esc(c || 'كل القوالب') + '</a>';
       }).join('');
     }

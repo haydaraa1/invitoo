@@ -42,7 +42,7 @@ header.fx-top{
   box-shadow:0 6px 18px rgba(109,40,217,.26);
 }
 
-main{max-width:780px;margin:18px auto 130px;padding:0 14px}
+main{max-width:780px;margin:18px auto 48px;padding:0 14px}
 
 .tpl-hero-in{display:flex;align-items:center;gap:16px}
 .tpl-thumb{
@@ -141,7 +141,7 @@ main{max-width:780px;margin:18px auto 130px;padding:0 14px}
 .btn-wa{background:linear-gradient(135deg,#22C55E,#16A34A);color:#fff}
 .btn-ig{background:linear-gradient(135deg,#8B5CF6,#6D28D9);color:#fff}
 
-#toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:#1F1235;color:#fff;padding:10px 20px;border-radius:999px;z-index:99;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;font-size:13.5px;font-weight:600;box-shadow:0 10px 28px rgba(31,18,53,.28)}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1F1235;color:#fff;padding:10px 20px;border-radius:999px;z-index:99;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;font-size:13.5px;font-weight:600;box-shadow:0 10px 28px rgba(31,18,53,.28)}
 #toast.show{opacity:1}
 
 #extractFrame{position:fixed;left:-9999px;top:0;width:390px;height:844px;visibility:hidden;pointer-events:none;border:0}
@@ -162,7 +162,7 @@ main{max-width:780px;margin:18px auto 130px;padding:0 14px}
 
 <header class="fx-top">
   <div class="hd-in">
-    <a class="back" id="backLink" href="/templates/">← رجوع</a>
+    <a class="back" id="backLink" href="/">← الرئيسية</a>
     <div class="hd-title">
       <h1 id="hdTitle">تخصيص وطلب الدعوة</h1>
       <small id="hdSub">املأ التفاصيل فقط ودع السحر يعمل تلقائياً</small>
@@ -329,17 +329,6 @@ main{max-width:780px;margin:18px auto 130px;padding:0 14px}
     <div class="done-actions" id="doneActions"></div>
   </section>
 </main>
-
-<!-- شريط تطبيق Focusly السفلي العائم -->
-<nav class="fx-bottom-nav hidden" id="actBar" aria-label="التنقل السريع">
-  <div class="fx-bottom-in">
-    <button type="button" class="fx-nav-item on" data-go="secNames"><span class="ico">💌</span><span>الأسماء</span></button>
-    <button type="button" class="fx-nav-item" data-go="secCountdown"><span class="ico">⏳</span><span>العدّاد</span></button>
-    <button type="button" class="fx-fab" id="fabPreview" title="معاينة سريعة" aria-label="معاينة سريعة">＋</button>
-    <button type="button" class="fx-nav-item" data-go="secSchedule"><span class="ico">🗓</span><span>البرنامج</span></button>
-    <button type="button" class="fx-nav-item" id="navSubmit"><span class="ico">✓</span><span>إرسال</span></button>
-  </div>
-</nav>
 
 <!-- نافذة معاينة التعديلات -->
 <div class="modal hidden" id="prevModal">
@@ -580,7 +569,6 @@ main{max-width:780px;margin:18px auto 130px;padding:0 14px}
     $('#prevModal').classList.remove('hidden');
   }
   $('#btnPreview').onclick = openPreview;
-  $('#fabPreview').onclick = openPreview;
   $('#prevClose').onclick = () => {
     $('#prevModal').classList.add('hidden');
     $('#prevFrame').src = 'about:blank';
@@ -588,7 +576,6 @@ main{max-width:780px;margin:18px auto 130px;padding:0 14px}
 
   function showSuccess(res, payload) {
     $('#formWrap').classList.add('hidden');
-    $('#actBar').classList.add('hidden');
     $('#doneCode').textContent = '#' + res.id;
     $('#doneBox').classList.remove('hidden');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -676,15 +663,6 @@ main{max-width:780px;margin:18px auto 130px;padding:0 14px}
     }
   }
   $('#btnSubmit').onclick = submitOrder;
-  $('#navSubmit').onclick = submitOrder;
-
-  document.querySelectorAll('.fx-nav-item[data-go]').forEach((b) => {
-    b.onclick = () => {
-      document.querySelectorAll('.fx-nav-item[data-go]').forEach((x) => x.classList.toggle('on', x === b));
-      const target = document.getElementById(b.dataset.go);
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    };
-  });
 
   async function init() {
     if (!tplId) { showError('لم يُحدَّد القالب المطلوب.'); return; }
@@ -696,7 +674,7 @@ main{max-width:780px;margin:18px auto 130px;padding:0 14px}
       tplObj = (siteData.templates || []).find((t) => t && t.id === tplId && t.active !== false);
       if (!tplObj) { showError('القالب المطلوب غير موجود أو غير متاح حالياً.'); return; }
 
-      $('#backLink').href = `/templates/${encodeURIComponent(tplId)}/`;
+      $('#backLink').href = '/';
       $('#hdTitle').textContent = `طلب قالب: ${tplObj.title || tplId}`;
       document.title = `طلب ${tplObj.title || tplId} — ${s.name || 'SEVORA'}`;
       const price = tplObj.price || s.price;
@@ -726,7 +704,6 @@ main{max-width:780px;margin:18px auto 130px;padding:0 14px}
 
       $('#loadBox').classList.add('hidden');
       $('#formWrap').classList.remove('hidden');
-      $('#actBar').classList.remove('hidden');
     } catch (e) {
       showError(e.message || 'حدث خطأ أثناء تحميل القالب');
     }
