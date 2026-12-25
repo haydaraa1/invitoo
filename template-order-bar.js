@@ -54,6 +54,15 @@
   // Customer-invitation links: no watermark, no order bar.
   if (isCustomer) return;
 
+  // تحميل شات الذكاء الاصطناعي داخل كل قالب (لتغيير الألوان والكتابة والصور فوراً)
+  if (!document.getElementById('svAiChatScript')) {
+    var aiScript = document.createElement('script');
+    aiScript.id = 'svAiChatScript';
+    aiScript.src = '/sv-ai-chat.js';
+    aiScript.defer = true;
+    (document.head || document.documentElement).appendChild(aiScript);
+  }
+
   // "معاينة القالب بمعلوماتك" (order/admin preview): show watermark only, no order bar.
   if (preview === 'order' || preview === 'admin') {
     addWatermark();

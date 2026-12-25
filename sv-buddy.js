@@ -1,13 +1,14 @@
 /* SEVORA — Floating Buddy / Screen Pet / Virtual Companion
    - 5 cute animated SVG pets matching the lavender/winter SEVORA theme
+   - Autonomous roaming smoothly across the entire screen
    - Tap: cute greeting bubble
-   - Drag: move anywhere on screen
+   - Drag: move anywhere on screen (pauses roaming briefly)
    - Long-press (hold ~650ms): glowing progress ring -> switches to the next pet (persisted in localStorage) */
 (function () {
   'use strict';
-  if (document.getElementById('svBuddyRoot')) return;
-  // Don't clutter inside preview iframes
+  if (window.__svBuddyMounted) return;
   if (window.self !== window.top && /preview=/.test(location.search)) return;
+  window.__svBuddyMounted = true;
 
   var PETS = [
     {
@@ -102,31 +103,81 @@
     if (!isNaN(saved) && saved >= 0 && saved < PETS.length) idx = saved;
   } catch (e) {}
 
-  function init() {
-    if (!document.body || document.getElementById('svBuddyRoot')) return;
+  var root = null;
+  var wanderTimer = null;
+  var dragging = false;
+  var holding = false;
+  var curX = 24;
+  var curY = Math.max(80, (window.innerHeight || 700) - 120);
 
+  function ensureStyle() {
+    if (document.getElementById('svBuddyStyle')) return;
     var css = document.createElement('style');
     css.id = 'svBuddyStyle';
     css.textContent = [
-      '#svBuddyRoot{position:fixed;bottom:22px;left:22px;z-index:48;user-select:none;-webkit-user-select:none;touch-action:none;display:flex;flex-direction:column;align-items:center;gap:6px}',
-      '#svBuddyBtn{position:relative;width:72px;height:72px;border-radius:50%;border:0;background:rgba(255,255,255,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 12px 28px rgba(76,38,128,.24),inset 0 0 0 2px rgba(255,255,255,.85);cursor:grab;display:grid;place-items:center;padding:0;transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s;animation:svbFloat 3.6s ease-in-out infinite}',
+      '#svBuddyRoot{position:fixed!important;left:24px;top:calc(100vh - 120px);z-index:2147483000!important;user-select:none;-webkit-user-select:none;touch-action:none;display:flex!important;flex-direction:column;align-items:center;gap:5px;opacity:1!important;visibility:visible!important;pointer-events:auto!important}',
+      '#svBuddyRoot.roam{transition:left 3.8s cubic-bezier(.37,.08,.24,.96),top 3.8s cubic-bezier(.37,.08,.24,.96)}',
+      '#svBuddyBtn{position:relative;width:72px;height:72px;border-radius:50%;border:0;background:rgba(255,255,255,.84);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 12px 28px rgba(76,38,128,.26),inset 0 0 0 2px rgba(255,255,255,.92);cursor:grab;display:grid;place-items:center;padding:0;transition:transform .2s cubic-bezier(.34,1.56,.64,1);animation:svbFloat 3.4s ease-in-out infinite}',
       '#svBuddyBtn:active{cursor:grabbing;transform:scale(.93)}',
       '#svBuddyBtn.pop{animation:svbPop .42s cubic-bezier(.34,1.56,.64,1)}',
+      '#svBuddyArt{display:grid;place-items:center;transition:transform .35s ease}',
+      '#svBuddyRoot.face-left #svBuddyArt{transform:scaleX(-1)}',
       '#svBuddyRing{position:absolute;inset:-4px;border-radius:50%;pointer-events:none;background:conic-gradient(#7C4DFF 0deg,transparent 0deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));opacity:0;transition:opacity .12s}',
       '#svBuddyBtn.holding #svBuddyRing{opacity:1}',
-      '#svBuddyBubble{position:absolute;bottom:82px;left:0;min-width:160px;max-width:220px;background:rgba(31,18,53,.92);color:#fff;font-family:Tajawal,sans-serif;font-size:12.5px;font-weight:700;line-height:1.5;padding:8px 12px;border-radius:14px;box-shadow:0 10px 24px rgba(31,18,53,.28);pointer-events:none;opacity:0;transform:translateY(8px) scale(.94);transition:opacity .22s,transform .22s;direction:rtl;text-align:right;white-space:normal}',
-      '#svBuddyBubble.show{opacity:1;transform:translateY(0) scale(1)}',
-      '#svBuddyName{font-family:Tajawal,sans-serif;font-size:10.5px;font-weight:800;color:#4C2680;background:rgba(255,255,255,.86);padding:1px 9px;border-radius:999px;box-shadow:0 4px 12px rgba(76,38,128,.12);pointer-events:none}',
+      '#svBuddyBubble{position:absolute;bottom:84px;left:50%;transform:translateX(-50%) translateY(8px) scale(.94);min-width:155px;max-width:220px;background:rgba(31,18,53,.93);color:#fff;font-family:Tajawal,sans-serif;font-size:12.5px;font-weight:700;line-height:1.5;padding:8px 12px;border-radius:14px;box-shadow:0 10px 24px rgba(31,18,53,.28);pointer-events:none;opacity:0;transition:opacity .22s,transform .22s;direction:rtl;text-align:center;white-space:normal}',
+      '#svBuddyBubble.show{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}',
+      '#svBuddyBubble.below{bottom:auto;top:92px}',
+      '#svBuddyName{font-family:Tajawal,sans-serif;font-size:10.5px;font-weight:800;color:#4C2680;background:rgba(255,255,255,.90);padding:1px 9px;border-radius:999px;box-shadow:0 4px 12px rgba(76,38,128,.14);pointer-events:none}',
       '.svb-eye{transform-origin:center;animation:svbBlink 4.8s infinite}',
       '@keyframes svbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}',
       '@keyframes svbPop{0%{transform:scale(.6) rotate(-14deg)}60%{transform:scale(1.16) rotate(8deg)}100%{transform:scale(1) rotate(0)}}',
       '@keyframes svbBlink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.12)}}',
-      '@media(max-width:600px){#svBuddyRoot{bottom:16px;left:14px}#svBuddyBtn{width:62px;height:62px}#svBuddyBtn svg{width:54px;height:54px}}',
-      '@media(prefers-reduced-motion:reduce){#svBuddyBtn,.svb-eye{animation:none}}'
+      '@media(max-width:600px){#svBuddyBtn{width:62px;height:62px}#svBuddyBtn svg{width:54px;height:54px}}',
+      '@media(prefers-reduced-motion:reduce){#svBuddyBtn,.svb-eye{animation:none}#svBuddyRoot.roam{transition:none}}'
     ].join('');
-    document.head.appendChild(css);
+    (document.head || document.documentElement).appendChild(css);
+  }
 
-    var root = document.createElement('div');
+  function place(x, y, smooth) {
+    if (!root) return;
+    var vw = window.innerWidth || 1024;
+    var vh = window.innerHeight || 768;
+    var nx = Math.max(12, Math.min(vw - 88, x));
+    var ny = Math.max(64, Math.min(vh - 108, y));
+    if (nx < curX - 15) root.classList.add('face-left');
+    else if (nx > curX + 15) root.classList.remove('face-left');
+    curX = nx;
+    curY = ny;
+    root.classList.toggle('roam', !!smooth);
+    root.style.left = nx + 'px';
+    root.style.top = ny + 'px';
+    root.style.bottom = 'auto';
+    root.style.right = 'auto';
+    var bubble = document.getElementById('svBuddyBubble');
+    if (bubble) bubble.classList.toggle('below', ny < 130);
+  }
+
+  function scheduleWander(delay) {
+    clearTimeout(wanderTimer);
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    wanderTimer = setTimeout(function () {
+      if (root && !dragging && !holding) {
+        var vw = window.innerWidth || 1024;
+        var vh = window.innerHeight || 768;
+        var tx = 18 + Math.random() * Math.max(80, vw - 110);
+        var ty = 78 + Math.random() * Math.max(100, vh - 190);
+        place(tx, ty, true);
+      }
+      scheduleWander(4200 + Math.random() * 2400);
+    }, delay);
+  }
+
+  function mount() {
+    if (!document.body) return;
+    ensureStyle();
+    if (document.getElementById('svBuddyRoot')) return;
+
+    root = document.createElement('div');
     root.id = 'svBuddyRoot';
     root.innerHTML =
       '<div id="svBuddyBubble" role="status" aria-live="polite"></div>' +
@@ -163,6 +214,7 @@
       }
     }
     render(false);
+    place(curX, curY, false);
 
     function nextPet() {
       idx = (idx + 1) % PETS.length;
@@ -170,11 +222,11 @@
       render(true);
     }
 
-    // Pointer handling: tap, drag, AND long-press to switch pet!
     var holdRaf = null, holdStart = 0, switched = false, moved = false;
-    var downX = 0, downY = 0, startLeft = 0, startTop = 0, dragging = false;
+    var downX = 0, downY = 0, startLeft = 0, startTop = 0;
 
     function stopHold() {
+      holding = false;
       if (holdRaf) { cancelAnimationFrame(holdRaf); holdRaf = null; }
       btn.classList.remove('holding');
       ring.style.background = 'conic-gradient(#7C4DFF 0deg,transparent 0deg)';
@@ -198,11 +250,14 @@
       switched = false;
       moved = false;
       dragging = true;
+      holding = true;
       downX = e.clientX;
       downY = e.clientY;
       var rect = root.getBoundingClientRect();
       startLeft = rect.left;
       startTop = rect.top;
+      // freeze at current position when grabbed during roaming
+      place(rect.left, rect.top, false);
       btn.setPointerCapture && btn.setPointerCapture(e.pointerId);
 
       holdStart = Date.now();
@@ -217,12 +272,7 @@
       if (Math.hypot(dx, dy) > 8) {
         moved = true;
         stopHold();
-        var nx = Math.max(8, Math.min(window.innerWidth - 82, startLeft + dx));
-        var ny = Math.max(8, Math.min(window.innerHeight - 96, startTop + dy));
-        root.style.left = nx + 'px';
-        root.style.top = ny + 'px';
-        root.style.bottom = 'auto';
-        root.style.right = 'auto';
+        place(startLeft + dx, startTop + dy, false);
       }
     });
 
@@ -236,16 +286,20 @@
         var m = p.msgs[Math.floor(Math.random() * p.msgs.length)];
         say(m);
       }
+      scheduleWander(4500);
     }
     btn.addEventListener('pointerup', onUp);
     btn.addEventListener('pointercancel', onUp);
 
-    // Friendly initial greeting once after load
-    setTimeout(function () {
-      if (Math.random() < 0.85) say(PETS[idx].msgs[0]);
-    }, 1800);
+    setTimeout(function () { say(PETS[idx].msgs[0]); }, 1500);
+    scheduleWander(1800);
   }
 
-  if (document.body) init();
-  else document.addEventListener('DOMContentLoaded', init, { once: true });
+  if (document.body) mount();
+  else document.addEventListener('DOMContentLoaded', mount, { once: true });
+
+  // Safety guard: keep mounted even after Next.js hydration
+  setInterval(function () {
+    if (document.body && !document.getElementById('svBuddyRoot')) mount();
+  }, 1500);
 })();

@@ -14,6 +14,15 @@
   var tplId = m ? m[1] : null;
   if (!tplId && !pageKey) return;
 
+  // تحميل شات الذكاء الاصطناعي داخل كل قالب (ما عدا روابط الضيوف النهائية ?c=)
+  if (tplId && !slug && !document.getElementById('svAiChatScript')) {
+    var aiSc = document.createElement('script');
+    aiSc.id = 'svAiChatScript';
+    aiSc.src = '/sv-ai-chat.js';
+    aiSc.defer = true;
+    (document.head || document.documentElement).appendChild(aiSc);
+  }
+
   if (slug || preview) {
     var noCta = document.createElement('style');
     noCta.id = 'invito-nocta';
