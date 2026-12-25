@@ -268,6 +268,25 @@ body.sv-site .done-ico{background:rgba(128,80,197,.14)!important;color:var(--sv-
 body.sv-site .order-code{border-color:var(--sv-purple)!important;color:var(--sv-deep)!important}
 body.sv-site .spinner{border-color:rgba(182,154,232,.3)!important;border-top-color:var(--sv-purple)!important}
 
+/* Winter & Cold Frost Atmosphere Overlay (home page) */
+.sv-winter-frost{
+  position:fixed;inset:0;z-index:16;pointer-events:none;
+  background:
+    radial-gradient(ellipse 90% 45% at 50% 0%, rgba(212,235,255,.32), transparent 68%),
+    radial-gradient(ellipse 75% 40% at 50% 100%, rgba(224,238,255,.26), transparent 65%);
+  box-shadow:
+    inset 0 0 90px rgba(186,220,255,.30),
+    inset 0 0 28px rgba(255,255,255,.35);
+  animation:svFrostPulse 8s ease-in-out infinite alternate;
+}
+@keyframes svFrostPulse{
+  0%{opacity:.65}
+  100%{opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+  .sv-winter-frost{animation:none}
+}
+
 /* Focusly-inspired Web App Design System & Animated Graphic Background */
 :root{
   --fx-bg:#F3EEFC;
