@@ -632,7 +632,7 @@
       let [r, a] = (0, n.useState)(!0);
       return r
         ? (0, t.jsx)("img", {
-            src: "/brand/logo.png",
+            src: "/brand/sevora-wordmark.png",
             alt: s.S.brandName,
             width: e,
             height: e,
