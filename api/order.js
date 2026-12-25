@@ -102,6 +102,17 @@ module.exports = async (req, res) => {
     if (customerContact) noteParts.push('التواصل: ' + customerContact);
     if (!noteParts.length) noteParts.push('طلب من الموقع');
 
+    // قبول قواعد الاستبدال التلقائي للأسماء (replace) حتى يتغيّر الاسم في كل مكان بالقالب
+    const cleanReplace = [];
+    if (Array.isArray(body.replace)) {
+      for (const p of body.replace.slice(0, 40)) {
+        if (!p || typeof p !== 'object') continue;
+        const from = cleanStr(p.from, 160);
+        const to = cleanStr(p.to, 160);
+        if (from && to && from !== to) cleanReplace.push({ from, to });
+      }
+    }
+
     const order = {
       id,
       template,
@@ -116,7 +127,7 @@ module.exports = async (req, res) => {
       created: Date.now(),
       texts: cleanTexts,
       assets: cleanAssets,
-      replace: [],
+      replace: cleanReplace,
       ...(cleanStructured ? { structured: cleanStructured } : {})
     };
 

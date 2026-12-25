@@ -139,6 +139,21 @@
     if (!structuredData) return;
     var s = structuredData;
 
+    // تحديث عنوان الصفحة <title> والأسماء المدمجة
+    if (s.firstName || s.secondName) {
+      var pairAr = [s.firstName, s.secondName].filter(Boolean).join(' & ');
+      if (pairAr) {
+        try {
+          if (document.title) {
+            document.title = pairs.reduce(function (acc, p) { return acc.replace(p.re, p.to); }, document.title);
+          }
+        } catch (e) {}
+        ['#budNames', '.couple-names', '.pair-names'].forEach(function (sel) {
+          document.querySelectorAll(sel).forEach(function (el) { el.textContent = pairAr; });
+        });
+      }
+    }
+
     // الأسماء العربية (الأول / الثاني)
     if (s.firstName) {
       ['#gateGroom', '#heroGroom', '#groomName', '[data-field="firstName"]', '.groom-name'].forEach(function (sel) {

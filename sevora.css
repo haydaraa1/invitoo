@@ -293,6 +293,23 @@ body.sv-site .spinner{border-color:rgba(182,154,232,.3)!important;border-top-col
     radial-gradient(ellipse 75% 65% at 50% 100%, rgba(221,214,254,.55), transparent 72%),
     linear-gradient(155deg,#FAF8FF 0%,#F3EEFC 48%,#ECE4FA 100%) !important;
 }
+/* Animated transparent graphic backdrop image for home & web app pages */
+.fx-bg-img{
+  position:absolute;inset:-6%;
+  background:url('/brand/ai-countdown-banner.jpg') center/cover no-repeat;
+  opacity:.30;
+  filter:saturate(1.12) contrast(1.04);
+  mix-blend-mode:multiply;
+  animation:fxBgDrift 26s ease-in-out infinite alternate;
+  will-change:transform,opacity;
+  pointer-events:none;
+}
+@keyframes fxBgDrift{
+  0%{transform:scale(1.02) translate3d(0,0,0);opacity:.26}
+  50%{transform:scale(1.08) translate3d(-1.5%,-1%,0);opacity:.34}
+  100%{transform:scale(1.05) translate3d(1.5%,1%,0);opacity:.28}
+}
+
 .fx-wave{
   position:absolute;left:-10%;right:-10%;height:320px;bottom:-90px;
   background:linear-gradient(90deg,rgba(124,77,255,.10),rgba(192,132,252,.18),rgba(124,77,255,.08));
