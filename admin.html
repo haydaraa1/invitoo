@@ -78,6 +78,14 @@ td .btn.sm{margin:1px}
 </style>
 </head>
 <body class="sv-admin">
+<div class="sv-backdrop" aria-hidden="true">
+  <div class="sv-silk"></div>
+  <div class="sv-orb o1"></div>
+  <div class="sv-orb o2"></div>
+  <div class="fx-wave"></div>
+  <div class="fx-wave w2"></div>
+</div>
+<div class="fx-sparkles" aria-hidden="true"></div>
 
 <header>
   <a class="sv-admin-brand" href="/" aria-label="SEVORA"><img src="/brand/sevora-wordmark.png" alt="SEVORA"></a>
@@ -420,9 +428,9 @@ function openModal(id){
   ['u_thumb','u_html','u_more','u_dir'].forEach(i=>$('#'+i).value='');$('#m_up').textContent='';
   $('#m_del').classList.toggle('hidden',isNew);$('#m_delwrap').classList.toggle('hidden',isNew||!root);$('#m_delfiles').checked=false;
   $('#modal').classList.remove('hidden');
-  tOv={texts:Object.assign({},t.texts),assets:Object.assign({},t.assets),replace:(t.replace||[]).map(x=>({...x}))};
-  if(isNew)$('#m_ed').innerHTML='<p class="status">احفظ القالب أولاً (تم ← 💾 حفظ) ثم افتحه للتعديل لتظهر نصوصه وملفاته هنا.</p>';
-  else pageOf(t.id).then(pp=>mountEditor($('#m_ed'),{path:pp,ov:tOv,scope:'tpl-'+t.id}));
+  tOv={texts:Object.assign({},t.texts),assets:Object.assign({},t.assets),replace:(t.replace||[]).map(x=>({...x})),structured:t.structured?JSON.parse(JSON.stringify(t.structured)):null};
+  if(isNew)$('#m_ed').innerHTML='<p class="status">احفظ القالب أولاً (تم ← 💾 حفظ) ثم افتحه للتعديل لتظهر حقول القالب هنا.</p>';
+  else mountStructuredEditor($('#m_ed'),{ov:tOv,scope:'tpl-'+t.id});
 }
 let tOv=null;
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9-]+/g,'-').replace(/^-+|-+$/g,'');
@@ -442,7 +450,7 @@ $('#m_ok').onclick=async()=>{
   if(isNew&&data.templates.some(t=>t.id===id)){toast('هذا المعرّف مستخدم');return}
   const t=editing;
   Object.assign(t,{id,title,category:$('#m_cat').value,description:$('#m_desc').value.trim(),price:Number($('#m_price').value)||data.site.price,active:$('#m_active').checked,preview:$('#m_prev').value.trim()||`templates/${id}/index.html`,thumbnail:$('#m_thumb').value.trim()||`templates/${id}/thumbnail.webp`});
-  if(!isNew&&tOv){t.texts=tOv.texts;t.assets=tOv.assets;t.replace=tOv.replace}
+  if(!isNew&&tOv){t.texts=tOv.texts;t.assets=tOv.assets;t.replace=tOv.replace;if(tOv.structured)t.structured=tOv.structured}
   if(isNew){t.order=data.templates.length+1;data.templates.push(t)}
   try{for(const [p,f] of pending){if(/(^|\/)(frame\/)?index\.html$/.test(p)&&/\.html?$/i.test(p)){let h=await f.text();if(!h.includes('invito-runtime.js')){const m=h.match(/<head[^>]*>/i);h=m?h.replace(m[0],m[0]+'<script src="/invito-runtime.js"><\/script>'):'<script src="/invito-runtime.js"><\/script>'+h}if(!h.includes('template-order-bar.js')){h=h.includes('</body>')?h.replace('</body>','<script src="/template-order-bar.js" defer><\/script></body>'):h+'<script src="/template-order-bar.js" defer><\/script>'}await putFile(p,new Blob([h],{type:'text/html'}))}else await putFile(p,f)}}catch(e){toast('تعذّر حفظ ملف: '+e.message)}
   $('#modal').classList.add('hidden');setDirty(true);renderGrid();toast(pending.size?`تم — رُفع ${pending.size} ملف`:'تم');
@@ -534,6 +542,127 @@ async function loadSource(path){
   if(txt==null)throw new Error('تعذّرت قراءة '+path+' — اختر مجلد الموقع أولاً');
   const ex=extract(txt);srcCache.set(path,ex);return ex;
 }
+function mountStructuredEditor(el,o){
+  const ov=o.ov;
+  ov.texts=ov.texts||{};
+  ov.assets=ov.assets||{};
+  ov.replace=ov.replace||[];
+  const inhSt=(o.inherit&&o.inherit.structured)||{};
+  if(!ov.structured){
+    ov.structured={
+      firstName:inhSt.firstName||'',
+      secondName:inhSt.secondName||'',
+      englishFirst:inhSt.englishFirst||'',
+      englishSecond:inhSt.englishSecond||'',
+      eventDateTime:inhSt.eventDateTime||'',
+      schedule:Array.isArray(inhSt.schedule)&&inhSt.schedule.length
+        ? inhSt.schedule.map(x=>({time:x.time||'',label:x.label||''}))
+        : [{time:'06:00 م',label:'استقبال الضيوف'},{time:'07:30 م',label:'زفة ودخول العرسان'},{time:'08:30 م',label:'تقديم العشاء'},{time:'09:30 م',label:'تقطيع الكيك والاحتفال'}]
+    };
+  }
+  const st=ov.structured;
+  if(!Array.isArray(st.schedule))st.schedule=[];
+  const chg=()=>{if(o.onChange)o.onChange();setDirty(true)};
+  if(el._cdTimer){clearInterval(el._cdTimer);el._cdTimer=null}
+
+  const pad=n=>String(Math.max(0,Math.floor(n))).padStart(2,'0');
+  const enVal=[st.englishFirst,st.englishSecond].filter(Boolean).join(' & ');
+
+  el.innerHTML=`
+    <div style="display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#F5F0FF,#FDF4FF);border:1px solid rgba(124,77,255,.18);border-radius:14px;padding:9px 12px;margin-bottom:14px;font-size:12.5px;color:#4C2680">
+      <span>🔒</span>
+      <span>عبارة <b>«المس الصورة لفتح الدعوة»</b> تبقى ثابتة تلقائياً بدون خانة تعديل.</span>
+    </div>
+    <div class="f">
+      <div><label>الاسم الأول (العريس أو الخريج أو صاحب المناسبة)</label><input data-st="firstName" value="${esc(st.firstName||'')}" placeholder="مثال: عمر"></div>
+      <div><label>الاسم الثاني (العروس أو اسم ثاني)</label><input data-st="secondName" value="${esc(st.secondName||'')}" placeholder="مثال: لين"></div>
+      <div><label>الاسم بالإنجليزي — الأول</label><input data-st="englishFirst" dir="ltr" value="${esc(st.englishFirst||'')}" placeholder="Omar"></div>
+      <div><label>الاسم بالإنجليزي — الثاني</label><input data-st="englishSecond" dir="ltr" value="${esc(st.englishSecond||'')}" placeholder="Leen"></div>
+      <div class="w ${enVal?'':'hidden'}" data-en-wrap="1">
+        <span style="display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:#EFE9FE;color:#5B21B6;font-weight:700;font-size:13px;direction:ltr" data-en-prev="1">${esc(enVal)}</span>
+      </div>
+      <div class="w">
+        <label>التاريخ والوقت (العدّاد التنازلي يبدأ تلقائياً)</label>
+        <input type="datetime-local" dir="ltr" data-st="eventDateTime" value="${esc(st.eventDateTime||'')}">
+      </div>
+    </div>
+    <div class="fx-ring-wrap" style="background-image:url('/brand/ai-countdown-banner.jpg');margin:14px 0">
+      <div class="fx-ring" data-cd-ring="1" style="width:152px;height:152px">
+        <div class="fx-ring-inner">
+          <span class="fx-ring-sub">عدّاد تلقائي</span>
+          <div class="fx-ring-main" data-cd-main="1" style="font-size:21px">00:00:00</div>
+          <span class="fx-ring-sub" data-cd-date="1">اختر التاريخ والوقت</span>
+        </div>
+      </div>
+      <div class="fx-cd-pills">
+        <div class="fx-cd-pill"><b data-cd="d">00</b><span>الأيام</span></div>
+        <div class="fx-cd-pill"><b data-cd="h">00</b><span>الساعات</span></div>
+        <div class="fx-cd-pill"><b data-cd="m">00</b><span>الدقائق</span></div>
+        <div class="fx-cd-pill"><b data-cd="s">00</b><span>الثواني</span></div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;margin:14px 0 10px;background:#FAF8FF;border:1px solid rgba(124,77,255,.14);border-radius:16px;padding:8px 10px">
+      <img src="/brand/ai-schedule-art.jpg" alt="برنامج الحفل" style="width:52px;height:52px;border-radius:12px;object-fit:cover">
+      <div><b style="color:#2B1B47">برنامج الحفل</b><br><small style="color:#73668E">كل وقت أمامه الكلام — عدّل أو أضف أو احذف بسهولة</small></div>
+    </div>
+    <div class="fx-sched-list" data-sched-list="1"></div>
+    <button type="button" class="fx-add-btn" data-sched-add="1">＋ إضافة فقرة جديدة للبرنامج</button>
+  `;
+
+  const schedBox=el.querySelector('[data-sched-list]');
+  const renderSched=()=>{
+    schedBox.innerHTML=st.schedule.map((it,idx)=>`
+      <div class="fx-sched-row" data-sidx="${idx}">
+        <input type="text" class="fx-time-in" data-sk="time" value="${esc(it.time||'')}" placeholder="الوقت (مثلاً 7:30 م)">
+        <input type="text" class="fx-label-in" data-sk="label" value="${esc(it.label||'')}" placeholder="الكلام أو الفقرة">
+        <button type="button" class="fx-sched-del" data-sdel="${idx}">✕</button>
+      </div>
+    `).join('')||'<p class="status" style="text-align:center">لا توجد فقرات بعد.</p>';
+  };
+  renderSched();
+
+  const updateCd=()=>{
+    const val=st.eventDateTime;
+    const dEl=el.querySelector('[data-cd="d"]'),hEl=el.querySelector('[data-cd="h"]'),mEl=el.querySelector('[data-cd="m"]'),sEl=el.querySelector('[data-cd="s"]');
+    const mainEl=el.querySelector('[data-cd-main]'),dtEl=el.querySelector('[data-cd-date]'),ringEl=el.querySelector('[data-cd-ring]');
+    if(!val){if(dEl)dEl.textContent=hEl.textContent=mEl.textContent=sEl.textContent='00';if(mainEl)mainEl.textContent='00:00:00';if(dtEl)dtEl.textContent='اختر التاريخ والوقت';return}
+    const target=new Date(val).getTime();if(isNaN(target))return;
+    const diff=Math.max(0,target-Date.now());
+    const d=Math.floor(diff/86400000),h=Math.floor((diff%86400000)/3600000),m=Math.floor((diff%3600000)/60000),s=Math.floor((diff%60000)/1000);
+    if(dEl)dEl.textContent=pad(d);if(hEl)hEl.textContent=pad(h);if(mEl)mEl.textContent=pad(m);if(sEl)sEl.textContent=pad(s);
+    if(mainEl)mainEl.textContent=d>0?`${d}d ${pad(h)}:${pad(m)}`:`${pad(h)}:${pad(m)}:${pad(s)}`;
+    try{if(dtEl)dtEl.textContent=new Date(target).toLocaleDateString('ar-IQ',{weekday:'short',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}catch(_){}
+    const deg=Math.min(360,((60-s)/60)*360);
+    if(ringEl)ringEl.style.background=`conic-gradient(#A78BFA 0deg, #7C4DFF ${deg*0.6}deg, #E879F9 ${deg}deg, rgba(255,255,255,.14) ${deg}deg)`;
+  };
+  updateCd();
+  el._cdTimer=setInterval(updateCd,1000);
+
+  el.oninput=e=>{
+    const t=e.target;
+    if(t.dataset.st){
+      st[t.dataset.st]=t.value;
+      if(t.dataset.st==='englishFirst'||t.dataset.st==='englishSecond'){
+        const comb=[st.englishFirst,st.englishSecond].filter(Boolean).join(' & ');
+        el.querySelector('[data-en-prev]').textContent=comb;
+        el.querySelector('[data-en-wrap]').classList.toggle('hidden',!comb);
+      }
+      if(t.dataset.st==='eventDateTime')updateCd();
+      chg();
+    }else if(t.dataset.sk){
+      const row=t.closest('.fx-sched-row');
+      if(row&&st.schedule[row.dataset.sidx]){st.schedule[row.dataset.sidx][t.dataset.sk]=t.value;chg()}
+    }
+  };
+  el.onchange=el.oninput;
+  el.onclick=e=>{
+    const add=e.target.closest('[data-sched-add]');
+    if(add){st.schedule.push({time:'',label:''});renderSched();chg();return}
+    const del=e.target.closest('[data-sdel]');
+    if(del){st.schedule.splice(Number(del.dataset.sdel),1);renderSched();chg()}
+  };
+}
+
 function mountEditor(el,o){
   const ov=o.ov;ov.texts=ov.texts||{};ov.assets=ov.assets||{};ov.replace=ov.replace||[];
   const inh=k=>(o.inherit&&o.inherit[k])||{};
@@ -667,7 +796,7 @@ function doWa(i){
   window.open((phone?`https://wa.me/${phone}`:'https://wa.me/')+'?text='+encodeURIComponent(msg),'_blank');
 }
 function doPrev(i){
-  try{localStorage.setItem('invito_admin_prev_'+i.id,JSON.stringify({id:i.id,template:i.template,title:i.title,active:true,texts:i.texts||{},assets:i.assets||{},replace:i.replace||[]}))}catch(e){}
+  try{localStorage.setItem('invito_admin_prev_'+i.id,JSON.stringify({id:i.id,template:i.template,title:i.title,active:true,texts:i.texts||{},assets:i.assets||{},replace:i.replace||[],structured:i.structured||null}))}catch(e){}
   window.open(localLink(i),'_blank');
 }
 async function doActivate(i){
@@ -690,7 +819,7 @@ function openInv(id){
   showLink();mountInvEd();$('#imodal').classList.remove('hidden');
 }
 function showLink(){$('#i_link').textContent=pubLink(cur)}
-function mountInvEd(){const c=cur;pageOf(c.template).then(pp=>{if(c===cur)mountEditor($('#i_ed'),{path:pp,ov:cur,inherit:data.templates.find(t=>t.id===cur.template),scope:cur.id})})}
+function mountInvEd(){const c=cur;if(c===cur)mountStructuredEditor($('#i_ed'),{ov:cur,inherit:data.templates.find(t=>t.id===cur.template),scope:cur.id})}
 $('#i_tpl').onchange=()=>{
   const has=Object.keys(cur.texts||{}).length||Object.keys(cur.assets||{}).length||(cur.replace||[]).length;
   if(has&&!confirm('تغيير القالب سيمسح تعديلات هذه الدعوة. متابعة؟')){$('#i_tpl').value=cur.template;return}
@@ -707,7 +836,7 @@ $('#i_del').onclick=()=>{if(!confirm('حذف هذه الدعوة؟ سيتوقف 
 async function saveInvites(){
   await putFile('invitations.json',new Blob([JSON.stringify({invitations:invs},null,1)],{type:'application/json'}));
   const live=invs.filter(i=>i.active!==false);
-  for(const i of live){const pub={id:i.id,template:i.template,title:i.title,active:true,texts:i.texts||{},assets:i.assets||{},replace:i.replace||[]};await putFile(`i-data/${i.id}.json`,new Blob([JSON.stringify(pub)],{type:'application/json'}))}
+  for(const i of live){const pub={id:i.id,template:i.template,title:i.title,active:true,texts:i.texts||{},assets:i.assets||{},replace:i.replace||[],...(i.structured?{structured:i.structured}:{})};await putFile(`i-data/${i.id}.json`,new Blob([JSON.stringify(pub)],{type:'application/json'}))}
   try{const d=await getDir('i-data');const names=[];for await(const [n,h] of d.entries())if(h.kind==='file'&&n.endsWith('.json'))names.push(n);for(const n of names)if(!live.some(i=>n===i.id+'.json'))await d.removeEntry(n)}catch(e){}
 }
 })();

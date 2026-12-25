@@ -115,13 +115,109 @@
     return new RegExp(chars.map(esc).join('\u0640*'), 'g');
   }
 
-  var textMap = {}, assetMap = {}, pairs = [];
+  var textMap = {}, assetMap = {}, pairs = [], structuredData = null;
+  var LOCKED_PHRASES_RE = /^(المس|اضغط|انقر)\s*(الصورة|الباب|الظرف)?\s*لفتح\s*الدعوة$/;
+  function isLockedPhrase(s) {
+    return LOCKED_PHRASES_RE.test(norm(String(s || '').replace(/[^\u0600-\u06FFa-zA-Z0-9\s]/g, '')));
+  }
   function build() {
     layers.forEach(function (L) {
-      Object.keys(L.texts || {}).forEach(function (k) { textMap[norm(k)] = L.texts[k]; });
+      Object.keys(L.texts || {}).forEach(function (k) {
+        var nk = norm(k);
+        if (isLockedPhrase(nk)) return; // لا تتغير أبداً: "المس الصورة لفتح الدعوة"
+        textMap[nk] = L.texts[k];
+      });
       Object.keys(L.assets || {}).forEach(function (k) { if (L.assets[k]) assetMap[k] = L.assets[k]; else delete assetMap[k]; });
       (L.replace || []).forEach(function (p) { if (p && p.from) pairs.push({ re: fuzzy(p.from), to: p.to || '' }); });
+      if (L.structured && typeof L.structured === 'object') {
+        structuredData = Object.assign({}, structuredData || {}, L.structured);
+      }
     });
+  }
+
+  function applyStructuredData() {
+    if (!structuredData) return;
+    var s = structuredData;
+
+    // الأسماء العربية (الأول / الثاني)
+    if (s.firstName) {
+      ['#gateGroom', '#heroGroom', '#groomName', '[data-field="firstName"]', '.groom-name'].forEach(function (sel) {
+        document.querySelectorAll(sel).forEach(function (el) { el.textContent = s.firstName; });
+      });
+    }
+    if (s.secondName) {
+      ['#gateBride', '#heroBride', '#brideName', '[data-field="secondName"]', '.bride-name'].forEach(function (sel) {
+        document.querySelectorAll(sel).forEach(function (el) { el.textContent = s.secondName; });
+      });
+    }
+
+    // الاسم بالإنجليزي
+    var engCombined = [s.englishFirst, s.englishSecond].filter(Boolean).join(' & ');
+    if (engCombined) {
+      ['#heroRoman', '.hero__roman', '[data-field="englishNames"]', '.couple-en'].forEach(function (sel) {
+        document.querySelectorAll(sel).forEach(function (el) {
+          el.textContent = engCombined;
+          el.hidden = false;
+          el.style.display = '';
+        });
+      });
+    }
+
+    // تحديث نص التاريخ إن وُجد
+    if (s.eventDateTime) {
+      var targetMs = new Date(s.eventDateTime).getTime();
+      if (!isNaN(targetMs)) {
+        try {
+          var dt = new Date(targetMs);
+          var arDate = dt.toLocaleDateString('ar-IQ', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+          ['#gateDate', '#heroDate', '.event-date'].forEach(function (sel) {
+            document.querySelectorAll(sel).forEach(function (el) { el.textContent = arDate; });
+          });
+        } catch (e) {}
+        startAutoCountdown(targetMs);
+      }
+    }
+
+    // تحديث برنامج الحفل (وقت + كلام)
+    if (Array.isArray(s.schedule) && s.schedule.length) {
+      var rows = document.querySelectorAll('.timeline__item, .schedule__item, .program-item, .prog-item, [data-schedule-item]');
+      if (rows.length) {
+        rows.forEach(function (row, idx) {
+          var item = s.schedule[idx];
+          if (!item) { row.style.display = 'none'; return; }
+          row.style.display = '';
+          var tEl = row.querySelector('.timeline__time, .schedule__time, .program-time, .prog-time, time, [data-time]');
+          var lEl = row.querySelector('.timeline__title, .timeline__label, .schedule__title, .program-label, .prog-title, h3, h4, p, [data-label]');
+          if (tEl && item.time) tEl.textContent = item.time;
+          if (lEl && item.label) lEl.textContent = item.label;
+        });
+      }
+    }
+  }
+
+  var autoCdTimer = null;
+  function startAutoCountdown(targetMs) {
+    if (autoCdTimer) clearInterval(autoCdTimer);
+    function pad(n) { return String(Math.max(0, Math.floor(n))).padStart(2, '0'); }
+    function tick() {
+      var diff = Math.max(0, targetMs - Date.now());
+      var d = Math.floor(diff / 86400000);
+      var h = Math.floor((diff % 86400000) / 3600000);
+      var m = Math.floor((diff % 3600000) / 60000);
+      var sec = Math.floor((diff % 60000) / 1000);
+
+      var dayEls = document.querySelectorAll('#cD, #cdD, #cdDays, #days, [data-cd="days"], [data-countdown="days"]');
+      var hrEls = document.querySelectorAll('#cH, #cdH, #cdHours, #hours, [data-cd="hours"], [data-countdown="hours"]');
+      var minEls = document.querySelectorAll('#cM, #cdM, #cdMins, #cdMinutes, #minutes, [data-cd="minutes"], [data-countdown="minutes"]');
+      var secEls = document.querySelectorAll('#cS, #cdS, #cdSecs, #cdSeconds, #seconds, [data-cd="seconds"], [data-countdown="seconds"]');
+
+      dayEls.forEach(function (el) { el.textContent = pad(d); });
+      hrEls.forEach(function (el) { el.textContent = pad(h); });
+      minEls.forEach(function (el) { el.textContent = pad(m); });
+      secEls.forEach(function (el) { el.textContent = pad(sec); });
+    }
+    tick();
+    autoCdTimer = setInterval(tick, 1000);
   }
 
   function fixText(node) {
@@ -394,7 +490,7 @@
   function start() {
     build();
     setupGuestCapture();
-    var any = Object.keys(textMap).length || Object.keys(assetMap).length || pairs.length;
+    var any = Object.keys(textMap).length || Object.keys(assetMap).length || pairs.length || !!structuredData;
     var t0 = Date.now(), began = false;
     function waitReady(cb) {
       if (isNextApp()) {
@@ -409,7 +505,7 @@
       return;
     }
     var queued = false, busy = false;
-    function run() { queued = false; busy = true; walk(document.documentElement); busy = false; }
+    function run() { queued = false; busy = true; walk(document.documentElement); applyStructuredData(); busy = false; }
     function schedule() { if (queued || busy) return; queued = true; requestAnimationFrame(run); }
     // ننتظر انتهاء تهيئة React حتى لا يحدث تعارض مع HTML الأصلي
     function hydrated() {
@@ -422,6 +518,7 @@
       run(); reveal();
       new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS.concat(['style']) });
       setTimeout(run, 800);
+      setTimeout(applyStructuredData, 1500);
     }
     waitReady(begin);
   }

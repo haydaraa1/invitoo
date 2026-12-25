@@ -268,9 +268,225 @@ body.sv-site .done-ico{background:rgba(128,80,197,.14)!important;color:var(--sv-
 body.sv-site .order-code{border-color:var(--sv-purple)!important;color:var(--sv-deep)!important}
 body.sv-site .spinner{border-color:rgba(182,154,232,.3)!important;border-top-color:var(--sv-purple)!important}
 
+/* Focusly-inspired Web App Design System & Animated Graphic Background */
+:root{
+  --fx-bg:#F3EEFC;
+  --fx-bg-2:#FBF9FF;
+  --fx-card:#FFFFFF;
+  --fx-primary:#7C4DFF;
+  --fx-primary-2:#6236D9;
+  --fx-primary-soft:#EFE9FE;
+  --fx-deep:#1F1235;
+  --fx-ink:#2B1B47;
+  --fx-muted:#73668E;
+  --fx-line:rgba(124,77,255,.16);
+  --fx-shadow:0 12px 34px rgba(69,35,111,.10);
+  --fx-shadow-lg:0 22px 58px rgba(69,35,111,.18);
+  --fx-radius:24px;
+}
+
+/* Enhanced animated graphic backdrop with drifting waves & sparkles */
+.sv-backdrop{
+  background:
+    radial-gradient(ellipse 65% 55% at 10% 8%, rgba(167,139,250,.36), transparent 62%),
+    radial-gradient(ellipse 60% 50% at 90% 15%, rgba(232,193,255,.42), transparent 60%),
+    radial-gradient(ellipse 75% 65% at 50% 100%, rgba(221,214,254,.55), transparent 72%),
+    linear-gradient(155deg,#FAF8FF 0%,#F3EEFC 48%,#ECE4FA 100%) !important;
+}
+.fx-wave{
+  position:absolute;left:-10%;right:-10%;height:320px;bottom:-90px;
+  background:linear-gradient(90deg,rgba(124,77,255,.10),rgba(192,132,252,.18),rgba(124,77,255,.08));
+  border-radius:46% 54% 0 0 / 70% 60% 0 0;
+  filter:blur(12px);
+  animation:fxWave 14s ease-in-out infinite alternate;
+  pointer-events:none;
+}
+.fx-wave.w2{
+  bottom:-130px;height:360px;opacity:.75;
+  background:linear-gradient(90deg,rgba(109,40,217,.08),rgba(232,121,249,.14),rgba(139,92,246,.12));
+  border-radius:54% 46% 0 0 / 60% 72% 0 0;
+  animation:fxWave 19s ease-in-out infinite alternate-reverse;
+}
+@keyframes fxWave{
+  0%{transform:translate3d(-3%,0,0) scaleY(1)}
+  100%{transform:translate3d(3%,-18px,0) scaleY(1.08)}
+}
+.fx-sparkles{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+  background-image:
+    radial-gradient(circle at 12% 24%, rgba(124,77,255,.55) 0 2px, transparent 3px),
+    radial-gradient(circle at 28% 72%, rgba(192,132,252,.5) 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 46% 18%, rgba(124,77,255,.45) 0 2px, transparent 3px),
+    radial-gradient(circle at 68% 36%, rgba(168,85,247,.5) 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 84% 22%, rgba(232,121,249,.5) 0 2px, transparent 3px),
+    radial-gradient(circle at 78% 78%, rgba(124,77,255,.45) 0 3px, transparent 4px),
+    radial-gradient(circle at 18% 88%, rgba(167,139,250,.5) 0 2px, transparent 3px),
+    radial-gradient(circle at 56% 84%, rgba(124,77,255,.4) 0 2px, transparent 3px);
+  animation:fxTwinkle 5.5s ease-in-out infinite alternate;
+}
+@keyframes fxTwinkle{
+  0%{opacity:.45;transform:translateY(0)}
+  100%{opacity:.95;transform:translateY(-8px)}
+}
+
+/* Focusly crisp white elevated cards */
+.fx-card{
+  background:rgba(255,255,255,.92);
+  border:1px solid rgba(124,77,255,.12);
+  border-radius:var(--fx-radius);
+  box-shadow:var(--fx-shadow);
+  -webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(16px);
+  padding:20px;
+  margin-bottom:16px;
+}
+
+/* Focusly hero twilight card (like Deep Focus & Splash screen) */
+.fx-hero-banner{
+  position:relative;overflow:hidden;border-radius:28px;
+  padding:22px 20px;color:#fff;
+  background:#23133D center/cover no-repeat;
+  box-shadow:var(--fx-shadow-lg);
+  margin-bottom:16px;
+}
+.fx-hero-banner::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(31,18,53,.86) 0%,rgba(76,38,128,.64) 55%,rgba(124,77,255,.48) 100%);
+  z-index:0;
+}
+.fx-hero-banner > *{position:relative;z-index:1}
+
+/* Focusly icon circles (Today's Focus style) */
+.fx-ico{
+  width:42px;height:42px;border-radius:14px;flex-shrink:0;
+  display:grid;place-items:center;font-size:19px;
+  background:var(--fx-primary-soft);color:var(--fx-primary);
+}
+.fx-ico.pink{background:#FCE7F3;color:#DB2777}
+.fx-ico.blue{background:#E0F2FE;color:#0284C7}
+.fx-ico.amber{background:#FEF3C7;color:#D97706}
+.fx-ico.mint{background:#DCFCE7;color:#16A34A}
+.fx-ico.violet{background:#EDE9FE;color:#7C3AED}
+
+/* Circular automatic countdown ring (Focusly Timer Screen!) */
+.fx-ring-wrap{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  padding:18px 14px;border-radius:24px;position:relative;overflow:hidden;
+  background:#1E1338 center/cover no-repeat;
+  color:#fff;box-shadow:0 16px 40px rgba(30,19,56,.32);
+}
+.fx-ring-wrap::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(30,19,56,.52),rgba(30,19,56,.82));
+  z-index:0;
+}
+.fx-ring-wrap > *{position:relative;z-index:1}
+.fx-ring{
+  position:relative;width:196px;height:196px;border-radius:50%;
+  display:grid;place-items:center;
+  background:conic-gradient(#A78BFA 0deg, #7C4DFF 120deg, #E879F9 240deg, rgba(255,255,255,.16) 240deg);
+  padding:9px;
+  box-shadow:0 0 36px rgba(139,92,246,.38);
+}
+.fx-ring-inner{
+  width:100%;height:100%;border-radius:50%;
+  background:rgba(24,14,44,.86);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  text-align:center;padding:10px;
+}
+.fx-ring-main{
+  font-size:26px;font-weight:800;letter-spacing:.5px;font-variant-numeric:tabular-nums;
+  color:#fff;direction:ltr;line-height:1.2;
+}
+.fx-ring-sub{font-size:11.5px;color:rgba(237,233,254,.82);font-weight:500}
+.fx-cd-pills{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:340px}
+.fx-cd-pill{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);
+  border-radius:14px;padding:7px 4px;text-align:center;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.fx-cd-pill b{display:block;font-size:18px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+.fx-cd-pill span{display:block;font-size:10.5px;color:rgba(237,233,254,.8)}
+
+/* Schedule button-rows (برنامج الحفل) */
+.fx-sched-list{display:flex;flex-direction:column;gap:10px}
+.fx-sched-row{
+  display:grid;grid-template-columns:130px 1fr auto;gap:8px;align-items:center;
+  background:#FAF8FF;border:1.5px solid rgba(124,77,255,.18);
+  border-radius:16px;padding:8px 10px;
+  transition:border-color .15s,box-shadow .15s,transform .15s;
+}
+.fx-sched-row:focus-within{
+  border-color:var(--fx-primary);
+  box-shadow:0 0 0 3px rgba(124,77,255,.14);
+  background:#fff;
+}
+.fx-sched-row input{
+  border:1px solid rgba(124,77,255,.16)!important;background:#fff!important;
+  border-radius:11px!important;padding:8px 10px!important;font-size:13.5px!important;
+  width:100%!important;
+}
+.fx-sched-row .fx-time-in{font-weight:700;color:var(--fx-primary-2);text-align:center}
+.fx-sched-del{
+  width:34px;height:34px;border-radius:11px;border:1px solid rgba(168,67,47,.25);
+  background:#FFF5F5;color:#B91C1C;cursor:pointer;display:grid;place-items:center;
+  font-size:15px;font-weight:700;flex-shrink:0;transition:.15s;
+}
+.fx-sched-del:hover{background:#B91C1C;color:#fff}
+.fx-add-btn{
+  width:100%;margin-top:10px;border:1.5px dashed rgba(124,77,255,.45);
+  background:rgba(239,233,254,.55);color:var(--fx-primary-2);
+  border-radius:14px;padding:10px 14px;font-weight:700;font-size:13.5px;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;
+  transition:.15s;
+}
+.fx-add-btn:hover{background:var(--fx-primary-soft);border-color:var(--fx-primary)}
+@media(max-width:520px){
+  .fx-sched-row{grid-template-columns:1fr auto;grid-template-rows:auto auto}
+  .fx-sched-row .fx-time-in{grid-column:1/2}
+  .fx-sched-row .fx-label-in{grid-column:1/3;grid-row:2}
+  .fx-sched-del{grid-column:2/3;grid-row:1}
+}
+
+/* Focusly floating bottom app bar with center + button */
+.fx-bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;z-index:40;
+  background:rgba(255,255,255,.92);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border-top:1px solid rgba(124,77,255,.12);
+  box-shadow:0 -10px 30px rgba(69,35,111,.10);
+  padding:8px 14px calc(8px + env(safe-area-inset-bottom,0px));
+}
+.fx-bottom-in{
+  max-width:680px;margin:0 auto;display:grid;
+  grid-template-columns:1fr 1fr 68px 1fr 1fr;align-items:center;gap:4px;
+}
+.fx-nav-item{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-size:11px;font-weight:700;color:var(--fx-muted);border:0;background:transparent;
+  cursor:pointer;padding:4px 2px;border-radius:12px;text-decoration:none;transition:.15s;
+}
+.fx-nav-item svg,.fx-nav-item span.ico{font-size:18px;line-height:1.1}
+.fx-nav-item.on,.fx-nav-item:hover{color:var(--fx-primary)}
+.fx-fab{
+  width:54px;height:54px;border-radius:50%;margin:-26px auto 0;
+  border:4px solid #fff;
+  background:linear-gradient(135deg,#8B5CF6,#6D28D9);
+  color:#fff;font-size:26px;font-weight:700;line-height:1;
+  display:grid;place-items:center;cursor:pointer;
+  box-shadow:0 12px 28px rgba(109,40,217,.38);
+  transition:transform .18s,box-shadow .18s;
+}
+.fx-fab:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 16px 34px rgba(109,40,217,.45)}
+
 .sv-admin-brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
 .sv-admin-brand img{height:34px;max-width:160px;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(80,40,130,.18))}
-body.sv-admin header{background:rgba(255,248,252,.5)!important}
-body.sv-admin .note{background:rgba(255,255,255,.36)!important;border-color:rgba(182,154,232,.5)!important}
-body.sv-admin .badge.cust{background:rgba(128,80,197,.16)!important}
-body.sv-admin .er.mod textarea,body.sv-admin .er.mod input[type=text]{background:rgba(253,247,255,.85)!important}
+body.sv-admin header{background:rgba(255,255,255,.86)!important;border-bottom:1px solid rgba(124,77,255,.14)!important}
+body.sv-admin .note{background:rgba(239,233,254,.55)!important;border-color:rgba(124,77,255,.28)!important;border-radius:14px!important}
+body.sv-admin .badge.cust{background:rgba(124,77,255,.14)!important}
+body.sv-admin .er.mod textarea,body.sv-admin .er.mod input[type=text]{background:rgba(245,240,255,.9)!important}
+
+@media(prefers-reduced-motion:reduce){
+  .fx-wave,.fx-sparkles{animation:none}
+}

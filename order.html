@@ -7,105 +7,165 @@
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/sevora.css">
 <style>
 :root{
-  --bg:#F8EAF5;--paper:rgba(255,248,252,.58);--gold:#8050C5;--gold-d:#45236F;--rule:rgba(182,154,232,.5);--ink:#45236F;--muted:#6f5a8f;--ok:#4d7a4a;--red:#a8432f
+  --bg:#F3EEFC;--card:#FFFFFF;--gold:#7C4DFF;--gold-d:#4C2680;--rule:rgba(124,77,255,.16);--ink:#2B1B47;--muted:#73668E;--ok:#16A34A;--red:#DC2626
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Tajawal','Segoe UI',Tahoma,sans-serif;font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+body{margin:0;color:var(--ink);font-family:'Tajawal','Segoe UI',Tahoma,sans-serif;font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;min-height:100vh}
 button,input,textarea{font:inherit;color:inherit}
 a{color:inherit;text-decoration:none}
 
-header{position:sticky;top:0;z-index:30;background:rgba(245,242,234,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);padding:10px 16px}
-.hd-in{max-width:860px;margin:auto;display:flex;align-items:center;gap:12px}
-.back{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);background:#fff;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;color:var(--gold-d)}
-.back:hover{border-color:var(--gold)}
+header.fx-top{
+  position:sticky;top:0;z-index:30;
+  background:rgba(255,255,255,.84)!important;
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(124,77,255,.12)!important;
+  padding:12px 16px;
+}
+.hd-in{max-width:780px;margin:auto;display:flex;align-items:center;gap:12px}
+.back{
+  display:inline-flex;align-items:center;gap:6px;
+  border:1px solid rgba(124,77,255,.22);background:#F8F5FF;
+  padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700;color:var(--gold-d);
+  transition:.15s;white-space:nowrap;
+}
+.back:hover{background:#EDE9FE;border-color:var(--gold)}
 .hd-title{flex:1;min-width:0}
-.hd-title h1{margin:0;font-family:'Amiri',serif;font-size:20px;color:var(--gold-d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd-title h1{margin:0;font-size:18px;font-weight:800;color:var(--ink)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hd-title small{display:block;font-size:12px;color:var(--muted)}
-.price-pill{background:var(--gold);color:#fff;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+.price-pill{
+  background:linear-gradient(135deg,#8B5CF6,#6D28D9);color:#fff;
+  padding:5px 13px;border-radius:999px;font-size:12.5px;font-weight:800;white-space:nowrap;
+  box-shadow:0 6px 18px rgba(109,40,217,.26);
+}
 
-main{max-width:860px;margin:18px auto 110px;padding:0 14px}
-.card{background:var(--paper);border:1px solid var(--rule);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 8px 24px rgba(58,50,42,.06)}
-.card h2{margin:0 0 10px;font-family:'Amiri',serif;font-size:20px;color:var(--gold-d);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+main{max-width:780px;margin:18px auto 130px;padding:0 14px}
 
-.tpl-head{display:flex;gap:14px;align-items:center}
-.tpl-thumb{width:70px;height:94px;border-radius:12px;background:var(--rule) center/cover;border:1px solid var(--rule);flex-shrink:0}
+.tpl-hero-in{display:flex;align-items:center;gap:16px}
+.tpl-thumb{
+  width:78px;height:104px;border-radius:18px;background:#3B1E66 center/cover;
+  border:2px solid rgba(255,255,255,.45);flex-shrink:0;
+  box-shadow:0 12px 26px rgba(0,0,0,.28);
+}
 .tpl-info{flex:1;min-width:0}
-.tpl-cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--gold);background:rgba(128,80,197,.14);padding:2px 10px;border-radius:999px}
-.tpl-info h3{margin:4px 0 2px;font-size:18px}
-.tpl-info p{margin:0;font-size:13px;color:var(--muted)}
+.tpl-cat{
+  display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;
+  color:#EDE9FE;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.26);
+  padding:3px 11px;border-radius:999px;backdrop-filter:blur(6px);
+}
+.tpl-info h3{margin:6px 0 3px;font-size:21px;font-weight:800;color:#fff}
+.tpl-info p{margin:0;font-size:13px;color:rgba(243,238,252,.86)}
+.hero-art-svg{width:64px;height:64px;flex-shrink:0;display:none}
+@media(min-width:520px){.hero-art-svg{display:block}}
 
-.fields-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.fg label{display:block;font-size:13px;font-weight:700;color:var(--gold-d);margin-bottom:4px}
+.fx-sec-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.fx-sec-head h2{margin:0;font-size:17.5px;font-weight:800;color:var(--ink)!important}
+.fx-sec-head small{display:block;font-size:12px;color:var(--muted)}
+
+.fields-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fields-grid .full{grid-column:1/-1}
+@media(max-width:560px){.fields-grid{grid-template-columns:1fr}}
+
+.fg label{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:5px}
 .fg label b{color:var(--red)}
-.fg input,.fg textarea{width:100%;border:1.5px solid var(--rule);background:#fff;border-radius:11px;padding:9px 12px;transition:border-color .15s,box-shadow .15s}
-.fg input:focus,.fg textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(128,80,197,.18)}
-.fg small{display:block;font-size:11.5px;color:var(--muted);margin-top:3px}
+.fg input,.fg textarea{
+  width:100%;border:1.5px solid rgba(124,77,255,.20)!important;
+  background:#FAF8FF!important;border-radius:14px!important;
+  padding:11px 14px!important;font-size:14px!important;color:var(--ink)!important;
+  transition:border-color .15s,box-shadow .15s,background .15s;
+}
+.fg input:focus,.fg textarea:focus{
+  outline:none!important;border-color:var(--gold)!important;background:#fff!important;
+  box-shadow:0 0 0 4px rgba(124,77,255,.14)!important;
+}
+.fg small{display:block;font-size:11.5px;color:var(--muted);margin-top:4px}
 
-.note{background:rgba(185,149,94,.1);border:1px dashed var(--gold);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--ink);margin-bottom:14px}
-.toolbar{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
-.toolbar input{flex:1;min-width:180px;border:1.5px solid var(--rule);background:#fff;border-radius:999px;padding:8px 14px}
-.toolbar input:focus{outline:none;border-color:var(--gold)}
-.cnt{font-size:12.5px;font-weight:700;color:var(--gold-d);background:#fff;border:1px solid var(--rule);padding:5px 12px;border-radius:999px}
+.en-preview{
+  margin-top:8px;display:inline-flex;align-items:center;gap:8px;
+  padding:5px 14px;border-radius:999px;background:#EFE9FE;color:#5B21B6;
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13px;direction:ltr;
+}
 
-.er{border:1px solid var(--rule);background:#fff;border-radius:14px;padding:12px;margin-bottom:10px;transition:border-color .15s,background .15s}
-.er.mod{border-color:var(--gold);background:#fdf7ff}
-.er-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:6px}
-.er-orig{font-size:13px;color:var(--muted);word-break:break-word;line-height:1.5}
-.er-orig span{display:inline-block;font-size:11px;color:var(--gold);font-weight:700;margin-inline-end:6px}
-.er textarea,.er input[type=url]{width:100%;border:1px solid var(--rule);background:var(--paper);border-radius:10px;padding:8px 11px;resize:vertical;min-height:40px}
-.er textarea:focus,.er input[type=url]:focus{outline:none;border-color:var(--gold);background:#fff}
-.er .clr{border:1px solid var(--rule);background:var(--paper);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:11.5px;cursor:pointer;white-space:nowrap}
-.er .clr:hover{border-color:var(--gold);color:var(--ink)}
+.fixed-notice{
+  display:flex;align-items:center;gap:10px;
+  background:linear-gradient(90deg,#F5F0FF,#FDF4FF);
+  border:1px solid rgba(124,77,255,.18);border-radius:16px;
+  padding:10px 14px;margin-bottom:14px;font-size:12.5px;color:var(--gold-d);
+}
 
-.actions-bar{position:fixed;bottom:0;left:0;right:0;z-index:35;background:rgba(245,242,234,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--rule);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px))}
-.actions-in{max-width:860px;margin:auto;display:flex;gap:10px;align-items:center}
-.btn{border:1.5px solid var(--gold);background:#fff;color:var(--gold-d);padding:10px 18px;border-radius:999px;cursor:pointer;font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .15s,background .15s}
-.btn:active{transform:scale(.98)}
-.btn.fill{flex:1;background:var(--gold-d);border-color:var(--gold);color:#fff;box-shadow:0 8px 24px rgba(69,35,111,.28)}
-.btn.fill:hover{background:var(--gold)}
-.btn[disabled]{opacity:.55;pointer-events:none}
+.sched-header-art{
+  display:flex;align-items:center;gap:14px;margin-bottom:14px;
+  background:#FAF8FF;border:1px solid rgba(124,77,255,.12);border-radius:18px;padding:10px 12px;
+}
+.sched-header-art img{
+  width:72px;height:72px;border-radius:16px;object-fit:cover;flex-shrink:0;
+  background:#fff;box-shadow:0 8px 18px rgba(124,77,255,.12);
+}
 
-.state{text-align:center;padding:36px 16px;color:var(--muted)}
-.spinner{width:32px;height:32px;border:3px solid var(--rule);border-top-color:var(--gold);border-radius:50%;animation:sp .8s linear infinite;margin:0 auto 12px}
+.actions-inline{display:flex;gap:10px;margin-top:18px}
+.btn-fx{
+  flex:1;border:0;border-radius:16px;padding:13px 18px;font-size:14.5px;font-weight:800;
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  transition:transform .15s,box-shadow .15s,opacity .15s;
+}
+.btn-fx:active{transform:scale(.98)}
+.btn-fx.ghost{
+  background:#EFE9FE;color:#5B21B6;border:1px solid rgba(124,77,255,.22);
+}
+.btn-fx.ghost:hover{background:#E4DAFD}
+.btn-fx.primary{
+  flex:1.4;background:linear-gradient(135deg,#8B5CF6,#6D28D9);color:#fff;
+  box-shadow:0 12px 26px rgba(109,40,217,.30);
+}
+.btn-fx.primary:hover{opacity:.95;transform:translateY(-1px)}
+.btn-fx[disabled]{opacity:.55;pointer-events:none}
+
+.state{text-align:center;padding:38px 16px;color:var(--muted)}
+.spinner{width:34px;height:34px;border:3px solid rgba(124,77,255,.2);border-top-color:var(--gold);border-radius:50%;animation:sp .8s linear infinite;margin:0 auto 12px}
 @keyframes sp{to{transform:rotate(360deg)}}
 
-/* نافذة المعاينة */
-.modal{position:fixed;inset:0;z-index:80;background:rgba(27,23,18,.84);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;gap:10px}
+.modal{position:fixed;inset:0;z-index:80;background:rgba(31,18,53,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;gap:10px}
 .modal.hidden,.hidden{display:none!important}
-.modal-top{width:100%;max-width:460px;display:flex;align-items:center;justify-content:space-between;color:#f5f2ea;font-size:13.5px}
-.modal-close{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.15);color:#fff;border-radius:999px;padding:6px 16px;cursor:pointer;font-weight:700}
-.phone{width:100%;max-width:440px;height:min(82vh,760px);border-radius:24px;overflow:hidden;border:2px solid var(--gold);background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.modal-top{width:100%;max-width:440px;display:flex;align-items:center;justify-content:space-between;color:#fff;font-size:13.5px;font-weight:700}
+.modal-close{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:6px 16px;cursor:pointer;font-weight:700}
+.phone{width:100%;max-width:420px;height:min(82vh,760px);border-radius:28px;overflow:hidden;border:3px solid rgba(167,139,250,.75);background:#fff;box-shadow:0 24px 64px rgba(0,0,0,.48)}
 .phone iframe{width:100%;height:100%;border:0;display:block;background:#fff}
 
-/* شاشة النجاح */
-.done-box{text-align:center;padding:28px 18px}
-.done-ico{width:64px;height:64px;border-radius:50%;background:rgba(77,122,74,.14);color:var(--ok);font-size:32px;display:grid;place-items:center;margin:0 auto 12px}
-.done-box h2{justify-content:center;font-size:24px;margin-bottom:6px}
-.order-code{display:inline-block;background:#fff;border:1.5px dashed var(--gold);border-radius:12px;padding:8px 18px;font-family:monospace;font-size:18px;font-weight:800;letter-spacing:1.5px;color:var(--gold-d);margin:10px 0;direction:ltr}
+.done-box{text-align:center;padding:30px 20px}
+.done-ico{width:68px;height:68px;border-radius:22px;background:#DCFCE7;color:var(--ok);font-size:34px;display:grid;place-items:center;margin:0 auto 14px;box-shadow:0 10px 24px rgba(22,163,74,.18)}
+.order-code{display:inline-block;background:#F5F0FF;border:1.5px dashed #7C4DFF;border-radius:14px;padding:8px 20px;font-family:'Plus Jakarta Sans',monospace;font-size:19px;font-weight:800;letter-spacing:1.5px;color:#5B21B6;margin:10px 0;direction:ltr}
 .done-actions{display:flex;flex-direction:column;gap:10px;max-width:340px;margin:18px auto 0}
-.btn-wa{background:#25d366;border-color:#25d366;color:#fff}
-.btn-ig{background:linear-gradient(135deg,#8050C5,#45236F);border-color:#8050C5;color:#fff}
+.btn-wa{background:linear-gradient(135deg,#22C55E,#16A34A);color:#fff}
+.btn-ig{background:linear-gradient(135deg,#8B5CF6,#6D28D9);color:#fff}
 
-#toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 20px;border-radius:999px;z-index:99;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;font-size:13.5px}
+#toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:#1F1235;color:#fff;padding:10px 20px;border-radius:999px;z-index:99;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;font-size:13.5px;font-weight:600;box-shadow:0 10px 28px rgba(31,18,53,.28)}
 #toast.show{opacity:1}
 
 #extractFrame{position:fixed;left:-9999px;top:0;width:390px;height:844px;visibility:hidden;pointer-events:none;border:0}
 </style>
-<link rel="stylesheet" href="/sevora.css">
 </head>
 <body class="sv-site">
-<div class="sv-backdrop" aria-hidden="true"><div class="sv-silk"></div><div class="sv-orb o1"></div><div class="sv-orb o2"></div><div class="sv-orb o3"></div></div>
+<!-- خلفية رسومية متحركة -->
+<div class="sv-backdrop" aria-hidden="true">
+  <div class="sv-silk"></div>
+  <div class="sv-orb o1"></div>
+  <div class="sv-orb o2"></div>
+  <div class="sv-orb o3"></div>
+  <div class="sv-orb o4"></div>
+  <div class="fx-wave"></div>
+  <div class="fx-wave w2"></div>
+</div>
+<div class="fx-sparkles" aria-hidden="true"></div>
 
-
-<header>
+<header class="fx-top">
   <div class="hd-in">
-    <a class="back" id="backLink" href="/templates/">← رجوع للقالب</a>
+    <a class="back" id="backLink" href="/templates/">← رجوع</a>
     <div class="hd-title">
       <h1 id="hdTitle">تخصيص وطلب الدعوة</h1>
-      <small id="hdSub">عدّل المعلومات التي تريدها واترك الباقي كما هو</small>
+      <small id="hdSub">املأ التفاصيل فقط ودع السحر يعمل تلقائياً</small>
     </div>
     <span class="price-pill hidden" id="hdPrice"></span>
   </div>
@@ -113,87 +173,179 @@ main{max-width:860px;margin:18px auto 110px;padding:0 14px}
 
 <main id="mainWrap">
   <!-- تحميل -->
-  <div class="card state" id="loadBox">
+  <div class="fx-card state" id="loadBox">
     <div class="spinner"></div>
-    <div>جارٍ قراءة معلومات ونصوص القالب…</div>
+    <div>جارٍ تجهيز القالب…</div>
   </div>
 
   <!-- خطأ -->
-  <div class="card state hidden" id="errBox">
+  <div class="fx-card state hidden" id="errBox">
     <p id="errMsg" style="color:var(--red);font-weight:700"></p>
-    <p><a class="btn" href="/templates/">العودة إلى معرض القوالب</a></p>
+    <p><a class="btn-fx ghost" href="/templates/" style="display:inline-flex">العودة إلى المعرض</a></p>
   </div>
 
-  <!-- نموذج التخصيص -->
+  <!-- نموذج التخصيص المنظّم -->
   <div id="formWrap" class="hidden">
-    <section class="card">
-      <div class="tpl-head">
+    <!-- بانر القالب بنمط Focusly -->
+    <section class="fx-hero-banner" style="background-image:url('/brand/ai-countdown-banner.jpg')">
+      <div class="tpl-hero-in">
         <div class="tpl-thumb" id="tplThumb"></div>
         <div class="tpl-info">
-          <span class="tpl-cat" id="tplCat"></span>
+          <span class="tpl-cat" id="tplCat">✨ قالب مميز</span>
           <h3 id="tplTitle"></h3>
           <p id="tplDesc"></p>
         </div>
+        <svg class="hero-art-svg" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <rect x="8" y="20" width="64" height="44" rx="12" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.65)" stroke-width="2.5"/>
+          <path d="M12 24L40 46L68 24" stroke="#F5D0FE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="40" cy="43" r="8" fill="#A78BFA"/>
+          <path d="M40 39.5L42.8 43L40 46.5L37.2 43L40 39.5Z" fill="#fff"/>
+          <circle cx="66" cy="14" r="3" fill="#FDE68A"/>
+          <circle cx="14" cy="13" r="2.5" fill="#F5D0FE"/>
+        </svg>
       </div>
     </section>
 
-    <section class="card">
-      <h2>معلومات الطلب والتواصل</h2>
+    <!-- 1. معلومات الطلب والتواصل -->
+    <section class="fx-card" id="secContact">
+      <div class="fx-sec-head">
+        <div class="fx-ico violet">👤</div>
+        <div>
+          <h2>معلومات الطلب والتواصل</h2>
+          <small>للتواصل معك وإرسال رابط دعوتك بعد التأكيد</small>
+        </div>
+      </div>
       <div class="fields-grid">
         <div class="fg">
-          <label for="cName">اسم الزبون أو عنوان الدعوة</label>
-          <input id="cName" maxlength="120" placeholder="مثال: زفاف علي وزهراء">
-          <small>يُستخدم لتمييز طلبك وعنوان الدعوة</small>
+          <label for="cName">عنوان الدعوة أو اسم الزبون</label>
+          <input id="cName" maxlength="120" placeholder="مثال: زفاف عمر ولين">
         </div>
         <div class="fg">
-          <label for="cContact">رقم الواتساب أو حساب الإنستغرام <b>*</b></label>
+          <label for="cContact">واتساب أو إنستغرام <b>*</b></label>
           <input id="cContact" maxlength="120" placeholder="مثال: 07701234567 أو @username" required>
-          <small>ضروري للتواصل وإتمام الدفع اليدوي وإرسال رابط دعوتك</small>
         </div>
       </div>
     </section>
 
-    <section class="card">
-      <h2>
-        <span>نصوص ومعلومات القالب</span>
-        <span class="cnt" id="chgCnt">لم تتغيّر نصوص بعد</span>
-      </h2>
-      <div class="note">
-        عدّل أي نص أو اسم أو تاريخ أو مكان تريده أدناه. <b>أي حقل تتركه فارغاً سيبقى كما هو في القالب الأصلي.</b>
+    <!-- 2. نصوص ومعلومات القالب (الخانات الجديدة فقط) -->
+    <section class="fx-card" id="secNames">
+      <div class="fx-sec-head">
+        <div class="fx-ico pink">💌</div>
+        <div>
+          <h2>نصوص ومعلومات القالب</h2>
+          <small>اكتب الأسماء العربية والإنجليزية للمناسبة</small>
+        </div>
       </div>
-      <div class="toolbar">
-        <input id="searchBox" type="search" placeholder="ابحث داخل نصوص القالب (مثل: الاسم، القاعة، التاريخ…)">
+
+      <div class="fixed-notice">
+        <span style="font-size:18px">🔒</span>
+        <span>عبارة <b>«المس الصورة لفتح الدعوة»</b> تبقى ثابتة تلقائياً داخل القالب بدون الحاجة لتغييرها.</span>
       </div>
-      <div id="textList"></div>
-      <div id="mapWrap" class="hidden" style="margin-top:14px;padding-top:14px;border-top:1px dashed var(--rule)"></div>
+
+      <div class="fields-grid">
+        <div class="fg">
+          <label for="fFirstName">الاسم الأول (العريس أو الخريج أو صاحب المناسبة) <b>*</b></label>
+          <input id="fFirstName" maxlength="100" placeholder="مثال: عمر">
+        </div>
+        <div class="fg">
+          <label for="fSecondName">الاسم الثاني (العروس أو اسم ثاني)</label>
+          <input id="fSecondName" maxlength="100" placeholder="مثال: لين (اتركه فارغاً إن كان اسماً واحداً)">
+        </div>
+        <div class="fg">
+          <label for="fEngFirst">الاسم بالإنجليزي — الأول</label>
+          <input id="fEngFirst" maxlength="100" dir="ltr" placeholder="Example: Omar">
+        </div>
+        <div class="fg">
+          <label for="fEngSecond">الاسم بالإنجليزي — الثاني</label>
+          <input id="fEngSecond" maxlength="100" dir="ltr" placeholder="Example: Leen">
+        </div>
+        <div class="fg full hidden" id="enPreviewWrap">
+          <div class="en-preview" id="enPreview"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. التاريخ والوقت + العدّاد التلقائي (Focusly Timer Ring) -->
+    <section class="fx-card" id="secCountdown">
+      <div class="fx-sec-head">
+        <div class="fx-ico blue">⏳</div>
+        <div>
+          <h2>التاريخ والوقت والعدّاد التلقائي</h2>
+          <small>اختر موعد الحفل فقط وسيبدأ العدّاد التنازلي تلقائياً</small>
+        </div>
+      </div>
+
+      <div class="fg" style="margin-bottom:14px">
+        <label for="fDateTime">تاريخ ووقت المناسبة <b>*</b></label>
+        <input id="fDateTime" type="datetime-local" dir="ltr">
+      </div>
+
+      <div class="fx-ring-wrap" style="background-image:url('/brand/ai-countdown-banner.jpg')">
+        <div class="fx-ring" id="cdRing">
+          <div class="fx-ring-inner">
+            <span class="fx-ring-sub">العدّاد التلقائي</span>
+            <div class="fx-ring-main" id="cdRingMain">00:00:00</div>
+            <span class="fx-ring-sub" id="cdRingDate">اختر التاريخ والوقت بالأعلى</span>
+          </div>
+        </div>
+        <div class="fx-cd-pills">
+          <div class="fx-cd-pill"><b id="cdD">00</b><span>الأيام</span></div>
+          <div class="fx-cd-pill"><b id="cdH">00</b><span>الساعات</span></div>
+          <div class="fx-cd-pill"><b id="cdM">00</b><span>الدقائق</span></div>
+          <div class="fx-cd-pill"><b id="cdS">00</b><span>الثواني</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. برنامج الحفل (أزرار وقت + كلام مع رسمة AI كارتونية) -->
+    <section class="fx-card" id="secSchedule">
+      <div class="sched-header-art">
+        <img src="/brand/ai-schedule-art.jpg" alt="رسوم كارتونية لبرنامج الحفل" loading="lazy">
+        <div>
+          <h2 style="margin:0;font-size:17px;font-weight:800;color:var(--ink)">برنامج الحفل</h2>
+          <small style="color:var(--muted);font-size:12.5px">عدّل الوقت والكلام الذي يظهر بجانبه، أو أضف فقرات جديدة بسهولة</small>
+        </div>
+      </div>
+
+      <div class="fx-sched-list" id="schedList"></div>
+      <button type="button" class="fx-add-btn" id="btnAddSched">＋ إضافة فقرة جديدة للبرنامج</button>
+
+      <div class="actions-inline">
+        <button type="button" class="btn-fx ghost" id="btnPreview">👁 معاينة</button>
+        <button type="button" class="btn-fx primary" id="btnSubmit">✓ طلب الدعوة</button>
+      </div>
     </section>
   </div>
 
   <!-- شاشة النجاح -->
-  <section class="card done-box hidden" id="doneBox">
+  <section class="fx-card done-box hidden" id="doneBox">
     <div class="done-ico">✓</div>
-    <h2>تم استلام طلب دعوتك بنجاح</h2>
-    <p style="margin:4px 0;color:var(--muted)">تم حفظ معلوماتك الخاصة على القالب وإرسالها إلى لوحة التحكم.</p>
+    <h2 style="margin:0 0 6px;font-size:22px;font-weight:800">تم استلام طلب دعوتك بنجاح</h2>
+    <p style="margin:4px 0;color:var(--muted)">تم حفظ معلوماتك الخاصة وإرسالها إلى لوحة التحكم.</p>
     <div class="order-code" id="doneCode"></div>
-    <p style="font-size:14px;max-width:460px;margin:8px auto;color:var(--ink)">
+    <p style="font-size:14px;max-width:440px;margin:8px auto;color:var(--ink)">
       بعد إتمام <b>الدفع اليدوي</b> وتأكيده، سيتم تفعيل رابط دعوتك الخاص وإرساله إليك مباشرة.
     </p>
     <div class="done-actions" id="doneActions"></div>
   </section>
 </main>
 
-<div class="actions-bar hidden" id="actBar">
-  <div class="actions-in">
-    <button type="button" class="btn" id="btnPreview">👁 معاينة تعديلاتي</button>
-    <button type="button" class="btn fill" id="btnSubmit">✓ طلب الدعوة</button>
+<!-- شريط تطبيق Focusly السفلي العائم -->
+<nav class="fx-bottom-nav hidden" id="actBar" aria-label="التنقل السريع">
+  <div class="fx-bottom-in">
+    <button type="button" class="fx-nav-item on" data-go="secNames"><span class="ico">💌</span><span>الأسماء</span></button>
+    <button type="button" class="fx-nav-item" data-go="secCountdown"><span class="ico">⏳</span><span>العدّاد</span></button>
+    <button type="button" class="fx-fab" id="fabPreview" title="معاينة سريعة" aria-label="معاينة سريعة">＋</button>
+    <button type="button" class="fx-nav-item" data-go="secSchedule"><span class="ico">🗓</span><span>البرنامج</span></button>
+    <button type="button" class="fx-nav-item" id="navSubmit"><span class="ico">✓</span><span>إرسال</span></button>
   </div>
-</div>
+</nav>
 
 <!-- نافذة معاينة التعديلات -->
 <div class="modal hidden" id="prevModal">
   <div class="modal-top">
     <span>معاينة القالب بمعلوماتك</span>
-    <button type="button" class="modal-close" id="prevClose">✕ إغلاق المعاينة</button>
+    <button type="button" class="modal-close" id="prevClose">✕ إغلاق</button>
   </div>
   <div class="phone">
     <iframe id="prevFrame" allow="autoplay; fullscreen"></iframe>
@@ -208,7 +360,6 @@ main{max-width:860px;margin:18px auto 110px;padding:0 14px}
   'use strict';
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
 
   function toast(msg) {
     const t = $('#toast');
@@ -224,10 +375,14 @@ main{max-width:860px;margin:18px auto 110px;padding:0 14px}
   let siteData = null;
   let tplObj = null;
   let baseUrl = '';
-  let extractedTexts = []; // [{ orig, display }]
-  let mapLinkOrig = '';
-  const values = new Map(); // orig -> new string
-  let mapLinkNew = '';
+  let detected = { firstName: '', secondName: '', engFirst: '', engSecond: '', schedule: [] };
+  let scheduleItems = [
+    { time: '06:00 م', label: 'استقبال الضيوف' },
+    { time: '07:30 م', label: 'زفة ودخول العرسان' },
+    { time: '08:30 م', label: 'تقديم العشاء' },
+    { time: '09:30 م', label: 'تقطيع الكيك والاحتفال' }
+  ];
+  let cdTimer = null;
 
   function showError(msg) {
     $('#loadBox').classList.add('hidden');
@@ -254,243 +409,178 @@ main{max-width:860px;margin:18px auto 110px;padding:0 14px}
     return `/templates/${encodeURIComponent(id)}/`;
   }
 
-  function isWordSplitEl(el) {
-    if (!el || !el.children || el.children.length < 2) return false;
-    for (let i = 0; i < el.children.length; i++) {
-      const c = el.children[i];
-      if (c.tagName !== 'SPAN' || !c.classList || !c.classList.contains('w')) return false;
-    }
-    return true;
-  }
-
-  const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'SVG', 'TEXTAREA', 'SELECT', 'OPTION', 'TEMPLATE']);
-  const COUNTDOWN_ID_RE = /^(c|cd)(D|Days|H|Hours|M|Mins|Minutes|S|Secs|Seconds)$/i;
-  const PUNCT_ONLY_RE = /^[\s"'“”«»&·|—–\-•.,:;()\/\\✦💌🤍✨🌸💍🎓🎂👶\u200c-\u200f*]+$/;
-
-  function extractFromDocument(doc) {
-    const body = doc.body || doc.documentElement;
-    const seen = new Set();
-    const out = [];
-
-    function pushText(raw) {
-      const t = norm(raw);
-      if (!t || PUNCT_ONLY_RE.test(t) || seen.has(t)) return;
-      seen.add(t);
-      out.push(t);
-    }
-
-    function walk(node) {
-      if (!node) return;
-      if (node.nodeType === Node.TEXT_NODE) {
-        pushText(node.nodeValue);
-        return;
-      }
-      if (node.nodeType !== Node.ELEMENT_NODE) return;
-      if (SKIP_TAGS.has(node.tagName)) return;
-      if (node.id === 'da3wa-democta' || node.id === 'invito-order-bar' || (node.classList && node.classList.contains('invito-order-bar'))) return;
-      if (node.id && (COUNTDOWN_ID_RE.test(node.id) || node.id === 'da3wa-err' || node.id === 'da3wa-capmax')) return;
-      if (node.classList && (node.classList.contains('cap-max') || node.classList.contains('cd__num') || node.classList.contains('gcta'))) return;
-      if (isWordSplitEl(node)) {
-        pushText(node.textContent);
-        return;
-      }
-      for (let c = node.firstChild; c; c = c.nextSibling) walk(c);
-    }
-
-    walk(body);
-
-    // البحث عن رابط الخريطة إن وُجد
-    let mapHref = '';
-    const links = body.querySelectorAll('a[href]');
-    for (const a of links) {
-      const h = (a.getAttribute('href') || '').trim();
-      if (/^https?:\/\/(maps\.google|www\.google\.com\/maps|goo\.gl\/maps|maps\.app\.goo\.gl)/i.test(h) || (a.id === 'mapBtn' && /^https?:\/\//i.test(h))) {
-        mapHref = h;
-        break;
-      }
-    }
-
-    return { texts: out, mapHref };
-  }
-
-  function loadAndExtract(entryUrl) {
-    return new Promise((resolve, reject) => {
+  function detectTemplateDefaults(entryUrl) {
+    return new Promise((resolve) => {
       const fr = $('#extractFrame');
       const sep = entryUrl.includes('?') ? '&' : '?';
       let done = false;
-      const timer = setTimeout(() => finish(), 6500);
-
-      function finish() {
+      const finish = () => {
         if (done) return;
         done = true;
-        clearTimeout(timer);
+        clearTimeout(tm);
         try {
           const doc = fr.contentDocument;
-          if (!doc || !doc.body) return reject(new Error('تعذّرت قراءة القالب'));
-          resolve(extractFromDocument(doc));
-        } catch (e) {
-          reject(e);
-        }
-      }
-
-      function poll() {
-        if (done) return;
-        try {
-          const w = fr.contentWindow;
-          const d = fr.contentDocument;
-          if (d && d.readyState !== 'loading' && w && w.__invitoReady) {
-            setTimeout(finish, 120);
-            return;
+          if (!doc || !doc.body) return resolve();
+          const g = doc.querySelector('#gateGroom, #heroGroom, #groomName, .groom-name');
+          const b = doc.querySelector('#gateBride, #heroBride, #brideName, .bride-name');
+          const en = doc.querySelector('#heroRoman, .hero__roman, .couple-en');
+          if (g && g.textContent.trim()) detected.firstName = g.textContent.trim();
+          if (b && b.textContent.trim()) detected.secondName = b.textContent.trim();
+          if (en && en.textContent.trim()) {
+            const parts = en.textContent.trim().split(/\s*(?:&|and|\/)\s*/i);
+            detected.engFirst = parts[0] || '';
+            detected.engSecond = parts[1] || '';
+          }
+          const rows = doc.querySelectorAll('.timeline__item, .schedule__item, .program-item, .prog-item');
+          if (rows.length) {
+            const found = [];
+            rows.forEach((r) => {
+              const tEl = r.querySelector('.timeline__time, .schedule__time, .program-time, .prog-time, time');
+              const lEl = r.querySelector('.timeline__title, .timeline__label, .schedule__title, .program-label, .prog-title, h3, h4, p');
+              const time = tEl ? tEl.textContent.trim() : '';
+              const label = lEl ? lEl.textContent.trim() : '';
+              if (time || label) found.push({ time, label });
+            });
+            if (found.length) {
+              detected.schedule = found.map((x) => ({ ...x }));
+              scheduleItems = found;
+            }
           }
         } catch (_) {}
-        setTimeout(poll, 60);
-      }
-
-      fr.onload = () => {
-        setTimeout(() => {
-          if (!done) {
-            try {
-              const w = fr.contentWindow;
-              if (w && w.__invitoReady) finish();
-            } catch (_) {}
-          }
-        }, 180);
+        resolve();
       };
+      const tm = setTimeout(finish, 4500);
+      fr.onload = () => setTimeout(finish, 260);
       fr.src = entryUrl + sep + 'preview=extract_raw';
-      setTimeout(poll, 120);
     });
   }
 
-  function updateCount() {
-    let n = 0;
-    for (const v of values.values()) if (v.trim()) n++;
-    if (mapLinkNew.trim()) n++;
-    $('#chgCnt').textContent = n ? `تم تعديل ${n} حقل` : 'لم تتغيّر نصوص بعد';
+  function updateEnglishPreview() {
+    const e1 = $('#fEngFirst').value.trim();
+    const e2 = $('#fEngSecond').value.trim();
+    const combined = [e1, e2].filter(Boolean).join(' & ');
+    $('#enPreview').textContent = combined;
+    $('#enPreviewWrap').classList.toggle('hidden', !combined);
   }
+  $('#fEngFirst').oninput = updateEnglishPreview;
+  $('#fEngSecond').oninput = updateEnglishPreview;
 
-  function renderFields() {
-    const adminTexts = (tplObj && tplObj.texts) || {};
-    const eff = (orig) => {
-      if (Object.prototype.hasOwnProperty.call(adminTexts, orig)) return adminTexts[orig];
-      const nk = norm(orig);
-      for (const k of Object.keys(adminTexts)) if (norm(k) === nk) return adminTexts[k];
-      return orig;
-    };
-
-    const listEl = $('#textList');
-    if (!extractedTexts.length) {
-      listEl.innerHTML = '<p class="state">لم تُعثر على نصوص قابلة للتعديل في هذا القالب.</p>';
-    } else {
-      listEl.innerHTML = extractedTexts.map((orig, idx) => {
-        const display = eff(orig);
-        const rows = Math.min(4, Math.max(1, Math.ceil(display.length / 42)));
-        return `<div class="er" data-idx="${idx}" data-q="${esc((display + ' ' + orig).toLowerCase())}">
-          <div class="er-top">
-            <div class="er-orig" dir="auto"><span>النص الحالي:</span>${esc(display)}</div>
-            <button type="button" class="clr hidden" data-clr="${idx}">↺ مسح</button>
-          </div>
-          <textarea rows="${rows}" data-i="${idx}" placeholder="اكتب النص الجديد هنا (أو اتركه فارغاً ليبقى كما هو)"></textarea>
-        </div>`;
-      }).join('');
+  function renderSchedule() {
+    const box = $('#schedList');
+    if (!scheduleItems.length) {
+      box.innerHTML = '<div style="text-align:center;color:var(--muted);padding:12px;font-size:13px">لا توجد فقرات بعد — اضغط الزر أدناه لإضافة فقرة.</div>';
+      return;
     }
-
-    if (mapLinkOrig) {
-      const mw = $('#mapWrap');
-      mw.classList.remove('hidden');
-      mw.innerHTML = `<div class="er" id="mapRow">
-        <div class="er-top">
-          <div class="er-orig" dir="auto"><span>رابط الموقع على الخريطة (اختياري):</span><small dir="ltr">${esc(mapLinkOrig)}</small></div>
-          <button type="button" class="clr hidden" id="mapClr">↺ مسح</button>
-        </div>
-        <input type="url" dir="ltr" id="mapInput" placeholder="https://maps.google.com/... (اتركه فارغاً ليبقى كما هو)">
-      </div>`;
-      $('#mapInput').oninput = (e) => {
-        mapLinkNew = e.target.value;
-        const on = !!mapLinkNew.trim();
-        $('#mapRow').classList.toggle('mod', on);
-        $('#mapClr').classList.toggle('hidden', !on);
-        updateCount();
-      };
-      $('#mapClr').onclick = () => {
-        $('#mapInput').value = '';
-        mapLinkNew = '';
-        $('#mapRow').classList.remove('mod');
-        $('#mapClr').classList.add('hidden');
-        updateCount();
-      };
-    }
-
-    listEl.oninput = (e) => {
-      const ta = e.target;
-      if (ta.dataset.i == null) return;
-      const idx = Number(ta.dataset.i);
-      const orig = extractedTexts[idx];
-      const val = ta.value;
-      if (val.trim()) values.set(orig, val);
-      else values.delete(orig);
-      const row = ta.closest('.er');
-      const on = !!val.trim();
-      row.classList.toggle('mod', on);
-      row.querySelector('.clr').classList.toggle('hidden', !on);
-      updateCount();
-    };
-
-    listEl.onclick = (e) => {
-      const btn = e.target.closest('[data-clr]');
-      if (!btn) return;
-      const idx = Number(btn.dataset.clr);
-      const row = btn.closest('.er');
-      const ta = row.querySelector('textarea');
-      ta.value = '';
-      values.delete(extractedTexts[idx]);
-      row.classList.remove('mod');
-      btn.classList.add('hidden');
-      updateCount();
-    };
-
-    $('#searchBox').oninput = (e) => {
-      const q = e.target.value.trim().toLowerCase();
-      listEl.querySelectorAll('.er').forEach((r) => {
-        r.style.display = !q || r.dataset.q.includes(q) ? '' : 'none';
-      });
-    };
+    box.innerHTML = scheduleItems.map((it, idx) => `
+      <div class="fx-sched-row" data-idx="${idx}">
+        <input type="text" class="fx-time-in" data-k="time" value="${esc(it.time)}" placeholder="الوقت (مثلاً 7:30 م)">
+        <input type="text" class="fx-label-in" data-k="label" value="${esc(it.label)}" placeholder="الكلام أو الفقرة">
+        <button type="button" class="fx-sched-del" data-del="${idx}" title="حذف">✕</button>
+      </div>
+    `).join('');
   }
+  $('#schedList').oninput = (e) => {
+    const row = e.target.closest('.fx-sched-row');
+    if (!row) return;
+    const idx = Number(row.dataset.idx);
+    const k = e.target.dataset.k;
+    if (scheduleItems[idx] && k) scheduleItems[idx][k] = e.target.value;
+  };
+  $('#schedList').onclick = (e) => {
+    const btn = e.target.closest('[data-del]');
+    if (!btn) return;
+    scheduleItems.splice(Number(btn.dataset.del), 1);
+    renderSchedule();
+  };
+  $('#btnAddSched').onclick = () => {
+    scheduleItems.push({ time: '', label: '' });
+    renderSchedule();
+    const last = $('#schedList').lastElementChild;
+    if (last) last.querySelector('input').focus();
+  };
+
+  function pad(n) { return String(Math.max(0, Math.floor(n))).padStart(2, '0'); }
+  function startCountdownPreview() {
+    if (cdTimer) clearInterval(cdTimer);
+    const tick = () => {
+      const val = $('#fDateTime').value;
+      if (!val) {
+        $('#cdD').textContent = '00'; $('#cdH').textContent = '00'; $('#cdM').textContent = '00'; $('#cdS').textContent = '00';
+        $('#cdRingMain').textContent = '00:00:00';
+        $('#cdRingDate').textContent = 'اختر التاريخ والوقت بالأعلى';
+        $('#cdRing').style.background = 'conic-gradient(#A78BFA 0deg, #7C4DFF 120deg, rgba(255,255,255,.16) 120deg)';
+        return;
+      }
+      const target = new Date(val).getTime();
+      if (isNaN(target)) return;
+      const diff = Math.max(0, target - Date.now());
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      $('#cdD').textContent = pad(d);
+      $('#cdH').textContent = pad(h);
+      $('#cdM').textContent = pad(m);
+      $('#cdS').textContent = pad(s);
+      $('#cdRingMain').textContent = d > 0 ? `${d}d ${pad(h)}:${pad(m)}` : `${pad(h)}:${pad(m)}:${pad(s)}`;
+      try {
+        $('#cdRingDate').textContent = new Date(target).toLocaleDateString('ar-IQ', { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+      } catch (_) {}
+      const deg = Math.min(360, ((60 - s) / 60) * 360);
+      $('#cdRing').style.background = `conic-gradient(#A78BFA 0deg, #7C4DFF ${deg * 0.6}deg, #E879F9 ${deg}deg, rgba(255,255,255,.14) ${deg}deg)`;
+    };
+    tick();
+    cdTimer = setInterval(tick, 1000);
+  }
+  $('#fDateTime').oninput = startCountdownPreview;
+  $('#fDateTime').onchange = startCountdownPreview;
 
   function collectPayload() {
+    const firstName = $('#fFirstName').value.trim();
+    const secondName = $('#fSecondName').value.trim();
+    const englishFirst = $('#fEngFirst').value.trim();
+    const englishSecond = $('#fEngSecond').value.trim();
+    const eventDateTime = $('#fDateTime').value.trim();
+    const schedule = scheduleItems
+      .map((it) => ({ time: String(it.time || '').trim(), label: String(it.label || '').trim() }))
+      .filter((it) => it.time || it.label);
+
     const texts = {};
-    for (const [k, v] of values.entries()) {
-      const trimmed = v.trim();
-      if (trimmed) texts[k] = trimmed;
-    }
-    const assets = {};
-    if (mapLinkOrig && mapLinkNew.trim()) {
-      const u = mapLinkNew.trim();
-      if (/^https?:\/\//i.test(u)) assets[mapLinkOrig] = u;
-    }
+    if (firstName && detected.firstName) texts[detected.firstName] = firstName;
+    if (secondName && detected.secondName) texts[detected.secondName] = secondName;
+    const origEn = [detected.engFirst, detected.engSecond].filter(Boolean).join(' & ');
+    const newEn = [englishFirst, englishSecond].filter(Boolean).join(' & ');
+    if (newEn && origEn) texts[origEn] = newEn;
+
+    const autoTitle = $('#cName').value.trim() || ([firstName, secondName].filter(Boolean).join(' و ') ? `${tplObj.title || tplId} — ${[firstName, secondName].filter(Boolean).join(' و ')}` : '');
+
     return {
       template: tplId,
-      customerName: $('#cName').value.trim(),
+      customerName: $('#cName').value.trim() || [firstName, secondName].filter(Boolean).join(' و '),
       customerContact: $('#cContact').value.trim(),
-      title: $('#cName').value.trim(),
+      title: autoTitle,
       texts,
-      assets
+      assets: {},
+      structured: { firstName, secondName, englishFirst, englishSecond, eventDateTime, schedule }
     };
   }
 
-  // معاينة التعديلات
-  $('#btnPreview').onclick = () => {
+  function openPreview() {
     const payload = collectPayload();
     try {
       sessionStorage.setItem('invito_order_preview_' + tplId, JSON.stringify({
         texts: payload.texts,
-        assets: payload.assets,
-        replace: []
+        assets: {},
+        replace: [],
+        structured: payload.structured
       }));
     } catch (_) {}
     const sep = baseUrl.includes('?') ? '&' : '?';
     $('#prevFrame').src = baseUrl + sep + 'preview=order&t=' + Date.now();
     $('#prevModal').classList.remove('hidden');
-  };
+  }
+  $('#btnPreview').onclick = openPreview;
+  $('#fabPreview').onclick = openPreview;
   $('#prevClose').onclick = () => {
     $('#prevModal').classList.add('hidden');
     $('#prevFrame').src = 'about:blank';
@@ -504,25 +594,23 @@ main{max-width:860px;margin:18px auto 110px;padding:0 14px}
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
     const s = (siteData && siteData.site) || {};
-    const changed = Object.keys(payload.texts).length + Object.keys(payload.assets).length;
+    const st = payload.structured || {};
     const msg = [
       'مرحباً، طلبت دعوة إلكترونية جديدة وأرغب بإتمام الدفع اليدوي:',
       `• رقم الطلب: #${res.id}`,
       `• القالب: ${tplObj.title || tplId} (${tplId})`,
-      payload.customerName ? `• الاسم: ${payload.customerName}` : '',
-      payload.customerContact ? `• التواصل: ${payload.customerContact}` : '',
-      `• الحقول المعدّلة: ${changed}`
+      st.firstName ? `• الاسم الأول: ${st.firstName}` : '',
+      st.secondName ? `• الاسم الثاني: ${st.secondName}` : '',
+      (st.englishFirst || st.englishSecond) ? `• الإنجليزي: ${[st.englishFirst, st.englishSecond].filter(Boolean).join(' & ')}` : '',
+      st.eventDateTime ? `• الموعد: ${st.eventDateTime.replace('T', ' ')}` : '',
+      payload.customerContact ? `• التواصل: ${payload.customerContact}` : ''
     ].filter(Boolean).join('\n');
 
     const actions = [];
     const wa = String(s.whatsapp || '').replace(/\D/g, '');
-    if (wa) {
-      actions.push(`<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(msg)}">تأكيد الدفع عبر واتساب</a>`);
-    }
-    if (s.instagram) {
-      actions.push(`<a class="btn btn-ig" target="_blank" rel="noopener" href="${esc(s.instagram)}">تواصل عبر إنستغرام</a>`);
-    }
-    actions.push('<a class="btn" href="/templates/">العودة إلى القوالب</a>');
+    if (wa) actions.push(`<a class="btn-fx btn-wa" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(msg)}">تأكيد الدفع عبر واتساب</a>`);
+    if (s.instagram) actions.push(`<a class="btn-fx btn-ig" target="_blank" rel="noopener" href="${esc(s.instagram)}">تواصل عبر إنستغرام</a>`);
+    actions.push('<a class="btn-fx ghost" href="/templates/">العودة إلى القوالب</a>');
     $('#doneActions').innerHTML = actions.join('');
   }
 
@@ -538,14 +626,8 @@ main{max-width:860px;margin:18px auto 110px;padding:0 14px}
       customerName: payload.customerName,
       customerContact: payload.customerContact,
       note: [payload.customerName ? 'الزبون: ' + payload.customerName : '', payload.customerContact ? 'التواصل: ' + payload.customerContact : ''].filter(Boolean).join(' | ') || 'طلب محلي',
-      active: false,
-      paid: false,
-      status: 'pending',
-      source: 'customer',
-      created: Date.now(),
-      texts: payload.texts,
-      assets: payload.assets,
-      replace: []
+      active: false, paid: false, status: 'pending', source: 'customer', created: Date.now(),
+      texts: payload.texts, assets: {}, replace: [], structured: payload.structured
     };
     try {
       const list = JSON.parse(localStorage.getItem('invito_local_orders') || '[]');
@@ -555,25 +637,24 @@ main{max-width:860px;margin:18px auto 110px;padding:0 14px}
     return { ok: true, id, template: payload.template, title: order.title, status: 'pending' };
   }
 
-  $('#btnSubmit').onclick = async () => {
+  async function submitOrder() {
     const contact = $('#cContact').value.trim();
     if (!contact) {
       toast('يرجى كتابة رقم الواتساب أو حساب الإنستغرام للتواصل');
       $('#cContact').focus();
+      $('#secContact').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    if (!$('#fFirstName').value.trim()) {
+      toast('يرجى كتابة الاسم الأول (العريس أو الخريج أو صاحب المناسبة)');
+      $('#fFirstName').focus();
+      $('#secNames').scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
     const payload = collectPayload();
-    if (mapLinkNew.trim() && !/^https?:\/\//i.test(mapLinkNew.trim())) {
-      toast('رابط الخريطة يجب أن يبدأ بـ https:// أو http://');
-      $('#mapInput').focus();
-      return;
-    }
-    const changedCount = Object.keys(payload.texts).length + Object.keys(payload.assets).length;
-    if (changedCount === 0 && !confirm('لم تغيّر أياً من نصوص القالب — هل تريد إرسال الطلب كما هو؟')) return;
-
     const btn = $('#btnSubmit');
     btn.disabled = true;
-    btn.textContent = 'جارٍ إرسال الطلب…';
+    btn.textContent = 'جارٍ الإرسال…';
     try {
       const r = await fetch('/api/order', {
         method: 'POST',
@@ -582,8 +663,7 @@ main{max-width:860px;margin:18px auto 110px;padding:0 14px}
       });
       const isLocalHost = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
       if (!r.ok && isLocalHost && (r.status === 404 || r.status === 405 || r.status === 501)) {
-        const localRes = saveLocalOrderFallback(payload);
-        showSuccess(localRes, payload);
+        showSuccess(saveLocalOrderFallback(payload), payload);
         return;
       }
       const j = await r.json().catch(() => ({}));
@@ -594,27 +674,27 @@ main{max-width:860px;margin:18px auto 110px;padding:0 14px}
       btn.disabled = false;
       btn.textContent = '✓ طلب الدعوة';
     }
-  };
+  }
+  $('#btnSubmit').onclick = submitOrder;
+  $('#navSubmit').onclick = submitOrder;
+
+  document.querySelectorAll('.fx-nav-item[data-go]').forEach((b) => {
+    b.onclick = () => {
+      document.querySelectorAll('.fx-nav-item[data-go]').forEach((x) => x.classList.toggle('on', x === b));
+      const target = document.getElementById(b.dataset.go);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+  });
 
   async function init() {
-    if (!tplId) {
-      showError('لم يُحدَّد القالب المطلوب.');
-      return;
-    }
+    if (!tplId) { showError('لم يُحدَّد القالب المطلوب.'); return; }
     try {
       siteData = await loadSiteData();
       const s = siteData.site || {};
-      const rs = document.documentElement.style;
-      if (s.primaryColor) rs.setProperty('--gold', s.primaryColor);
-      if (s.bgColor) rs.setProperty('--bg', s.bgColor);
-      if (s.inkColor) rs.setProperty('--ink', s.inkColor);
       if (s.favicon) document.querySelector('link[rel=icon]').href = s.favicon;
 
       tplObj = (siteData.templates || []).find((t) => t && t.id === tplId && t.active !== false);
-      if (!tplObj) {
-        showError('القالب المطلوب غير موجود أو غير متاح حالياً.');
-        return;
-      }
+      if (!tplObj) { showError('القالب المطلوب غير موجود أو غير متاح حالياً.'); return; }
 
       $('#backLink').href = `/templates/${encodeURIComponent(tplId)}/`;
       $('#hdTitle').textContent = `طلب قالب: ${tplObj.title || tplId}`;
@@ -624,21 +704,26 @@ main{max-width:860px;margin:18px auto 110px;padding:0 14px}
         $('#hdPrice').textContent = Number(price).toLocaleString('ar-IQ-u-nu-latn') + ' ' + (s.currency || 'د.ع');
         $('#hdPrice').classList.remove('hidden');
       }
-
       if (tplObj.thumbnail) {
         const th = tplObj.thumbnail.startsWith('http') || tplObj.thumbnail.startsWith('/') ? tplObj.thumbnail : '/' + tplObj.thumbnail;
         $('#tplThumb').style.backgroundImage = `url("${th}")`;
       }
-      $('#tplCat').textContent = tplObj.category || '';
+      $('#tplCat').textContent = tplObj.category || '✨ قالب';
       $('#tplTitle').textContent = tplObj.title || tplId;
-      $('#tplDesc').textContent = tplObj.description || '';
+      $('#tplDesc').textContent = tplObj.description || 'خصص معلومات دعوتك بسهولة وشاهد المعاينة مباشرة';
+
+      // تعيين تاريخ افتراضي بعد 14 يوماً حتى يظهر العدّاد يعمل فوراً!
+      const def = new Date(Date.now() + 14 * 86400000);
+      def.setMinutes(0, 0, 0);
+      const localIso = new Date(def.getTime() - def.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+      $('#fDateTime').value = localIso;
 
       baseUrl = await resolveTemplateEntry(tplId);
-      const ex = await loadAndExtract(baseUrl);
-      extractedTexts = ex.texts;
-      mapLinkOrig = ex.mapHref || '';
+      await detectTemplateDefaults(baseUrl);
 
-      renderFields();
+      renderSchedule();
+      startCountdownPreview();
+
       $('#loadBox').classList.add('hidden');
       $('#formWrap').classList.remove('hidden');
       $('#actBar').classList.remove('hidden');
@@ -646,7 +731,6 @@ main{max-width:860px;margin:18px auto 110px;padding:0 14px}
       showError(e.message || 'حدث خطأ أثناء تحميل القالب');
     }
   }
-
   init();
 })();
 </script>
