@@ -37,7 +37,16 @@ module.exports = async (req, res) => {
       await sb.kvSet('invitations', invs);
       const live = invs.filter((i) => i.active !== false);
       for (const i of live) {
-        await sb.kvSet('pub:' + i.id, { id: i.id, template: i.template, title: i.title, active: true, texts: i.texts || {}, assets: i.assets || {}, replace: i.replace || [] });
+        await sb.kvSet('pub:' + i.id, {
+          id: i.id,
+          template: i.template,
+          title: i.title,
+          active: true,
+          texts: i.texts || {},
+          assets: i.assets || {},
+          replace: i.replace || [],
+          ...(i.structured ? { structured: i.structured } : {})
+        });
       }
       const keep = new Set(live.map((i) => 'pub:' + i.id));
       for (const k of await sb.kvKeys('pub:')) if (!keep.has(k)) await sb.kvDel(k);

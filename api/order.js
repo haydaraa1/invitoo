@@ -69,6 +69,28 @@ module.exports = async (req, res) => {
       }
     }
 
+    // الحقول المنظمة الجديدة (الأسماء، الاسم الإنجليزي، التاريخ والوقت للعدّاد التلقائي، برنامج الحفل)
+    let cleanStructured = null;
+    if (body.structured && typeof body.structured === 'object' && !Array.isArray(body.structured)) {
+      const s = body.structured;
+      const rawSched = Array.isArray(s.schedule) ? s.schedule.slice(0, 30) : [];
+      const schedule = rawSched
+        .filter((it) => it && typeof it === 'object')
+        .map((it) => ({
+          time: cleanStr(it.time, 40),
+          label: cleanStr(it.label, 140)
+        }))
+        .filter((it) => it.time || it.label);
+      cleanStructured = {
+        firstName: cleanStr(s.firstName, 100),
+        secondName: cleanStr(s.secondName, 100),
+        englishFirst: cleanStr(s.englishFirst, 100),
+        englishSecond: cleanStr(s.englishSecond, 100),
+        eventDateTime: cleanStr(s.eventDateTime, 40),
+        schedule
+      };
+    }
+
     const existing = await sb.kvGet('invitations');
     const invs = Array.isArray(existing) ? existing : [];
     const used = new Set(invs.map((i) => i && i.id).filter(Boolean));
@@ -94,7 +116,8 @@ module.exports = async (req, res) => {
       created: Date.now(),
       texts: cleanTexts,
       assets: cleanAssets,
-      replace: []
+      replace: [],
+      ...(cleanStructured ? { structured: cleanStructured } : {})
     };
 
     invs.unshift(order);
