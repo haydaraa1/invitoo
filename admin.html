@@ -555,6 +555,8 @@ function mountStructuredEditor(el,o){
       secondName:inhSt.secondName||'',
       englishFirst:inhSt.englishFirst||'',
       englishSecond:inhSt.englishSecond||'',
+      venueName:inhSt.venueName||'',
+      venueAddress:inhSt.venueAddress||'',
       eventDateTime:inhSt.eventDateTime||'',
       schedule:Array.isArray(inhSt.schedule)&&inhSt.schedule.length
         ? inhSt.schedule.map(x=>({time:x.time||'',label:x.label||''}))
@@ -579,6 +581,8 @@ function mountStructuredEditor(el,o){
       <div><label>الاسم الثاني (العروس أو اسم ثاني)</label><input data-st="secondName" value="${esc(st.secondName||'')}" placeholder="مثال: لين"></div>
       <div><label>الاسم بالإنجليزي — الأول</label><input data-st="englishFirst" dir="ltr" value="${esc(st.englishFirst||'')}" placeholder="Omar"></div>
       <div><label>الاسم بالإنجليزي — الثاني</label><input data-st="englishSecond" dir="ltr" value="${esc(st.englishSecond||'')}" placeholder="Leen"></div>
+      <div><label>اسم القاعة أو المكان</label><input data-st="venueName" value="${esc(st.venueName||'')}" placeholder="مثال: قاعة الياسمين الملكية"></div>
+      <div><label>العنوان</label><input data-st="venueAddress" value="${esc(st.venueAddress||'')}" placeholder="مثال: بغداد، المنصور"></div>
       <div class="w ${enVal?'':'hidden'}" data-en-wrap="1">
         <span style="display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:#EFE9FE;color:#5B21B6;font-weight:700;font-size:13px;direction:ltr" data-en-prev="1">${esc(enVal)}</span>
       </div>

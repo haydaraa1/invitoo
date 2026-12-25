@@ -86,6 +86,8 @@ module.exports = async (req, res) => {
         secondName: cleanStr(s.secondName, 100),
         englishFirst: cleanStr(s.englishFirst, 100),
         englishSecond: cleanStr(s.englishSecond, 100),
+        venueName: cleanStr(s.venueName, 120),
+        venueAddress: cleanStr(s.venueAddress, 160),
         eventDateTime: cleanStr(s.eventDateTime, 40),
         schedule
       };

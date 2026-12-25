@@ -138,6 +138,8 @@
   function applyStructuredData() {
     if (!structuredData) return;
     var s = structuredData;
+    var hasAr = function (v) { return /[\u0600-\u06FF]/.test(String(v || '')); };
+    var hasEn = function (v) { return /[A-Za-z]/.test(String(v || '')) && !hasAr(v); };
 
     // تحديث عنوان الصفحة <title> والأسماء المدمجة
     if (s.firstName || s.secondName) {
@@ -148,11 +150,26 @@
             document.title = pairs.reduce(function (acc, p) { return acc.replace(p.re, p.to); }, document.title);
           }
         } catch (e) {}
-        ['#budNames', '.couple-names', '.pair-names'].forEach(function (sel) {
+        ['#budNames', '.couple-names', '.pair-names', '.nv-bi-ar', '[class*="invite-names"]'].forEach(function (sel) {
           document.querySelectorAll(sel).forEach(function (el) { el.textContent = pairAr; });
         });
       }
     }
+
+    // تحديث حاويات الأسماء العالمية (مثل w1-splash-names, w1-portrait-names, w1-hero-couple-names)
+    document.querySelectorAll('[class*="names"]').forEach(function (box) {
+      var spans = box.querySelectorAll(':scope > .name, :scope > span.name');
+      if (spans.length >= 2) {
+        var cur0 = (spans[0].textContent || '').trim();
+        if (hasAr(cur0)) {
+          if (s.firstName && spans[0].textContent !== s.firstName) spans[0].textContent = s.firstName;
+          if (s.secondName && spans[1].textContent !== s.secondName) spans[1].textContent = s.secondName;
+        } else if (hasEn(cur0)) {
+          if (s.englishFirst && spans[0].textContent !== s.englishFirst) spans[0].textContent = s.englishFirst;
+          if (s.englishSecond && spans[1].textContent !== s.englishSecond) spans[1].textContent = s.englishSecond;
+        }
+      }
+    });
 
     // الأسماء العربية (الأول / الثاني)
     if (s.firstName) {
@@ -178,6 +195,18 @@
       });
     }
 
+    // المكان والعنوان
+    if (s.venueName) {
+      ['[class*="venue-name"]', '[id*="venueName"]', '[id*="hallName"]', '.venue__name', '.hall-name'].forEach(function (sel) {
+        document.querySelectorAll(sel).forEach(function (el) { el.textContent = s.venueName; });
+      });
+    }
+    if (s.venueAddress) {
+      ['[class*="venue-address"]', '[id*="venueAddress"]', '.venue__address'].forEach(function (sel) {
+        document.querySelectorAll(sel).forEach(function (el) { el.textContent = s.venueAddress; });
+      });
+    }
+
     // تحديث نص التاريخ إن وُجد
     if (s.eventDateTime) {
       var targetMs = new Date(s.eventDateTime).getTime();
@@ -185,9 +214,12 @@
         try {
           var dt = new Date(targetMs);
           var arDate = dt.toLocaleDateString('ar-IQ', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+          var arTime = dt.toLocaleTimeString('ar-IQ', { hour: 'numeric', minute: '2-digit' });
           ['#gateDate', '#heroDate', '.event-date'].forEach(function (sel) {
             document.querySelectorAll(sel).forEach(function (el) { el.textContent = arDate; });
           });
+          document.querySelectorAll('[class*="venue-time"]').forEach(function (el) { el.textContent = arDate + ' — الساعة ' + arTime; });
+          document.querySelectorAll('[class*="closing-foot"]').forEach(function (el) { el.textContent = dt.toLocaleDateString('ar-IQ', { year: 'numeric', month: 'long', day: 'numeric' }); });
         } catch (e) {}
         startAutoCountdown(targetMs);
       }
@@ -195,14 +227,14 @@
 
     // تحديث برنامج الحفل (وقت + كلام)
     if (Array.isArray(s.schedule) && s.schedule.length) {
-      var rows = document.querySelectorAll('.timeline__item, .schedule__item, .program-item, .prog-item, [data-schedule-item]');
+      var rows = document.querySelectorAll('[class*="tl-item"], .timeline__item, .schedule__item, .program-item, .prog-item, #programList > li, .timeline > li');
       if (rows.length) {
         rows.forEach(function (row, idx) {
           var item = s.schedule[idx];
           if (!item) { row.style.display = 'none'; return; }
           row.style.display = '';
-          var tEl = row.querySelector('.timeline__time, .schedule__time, .program-time, .prog-time, time, [data-time]');
-          var lEl = row.querySelector('.timeline__title, .timeline__label, .schedule__title, .program-label, .prog-title, h3, h4, p, [data-label]');
+          var tEl = row.querySelector('[class*="tl-time"], .timeline__time, .schedule__time, .program-time, .prog-time, time, .time, [data-time]');
+          var lEl = row.querySelector('[class*="tl-event"], .timeline__title, .timeline__label, .schedule__title, .program-label, .prog-title, .title, h3, h4, p, [data-label]');
           if (tEl && item.time) tEl.textContent = item.time;
           if (lEl && item.label) lEl.textContent = item.label;
         });

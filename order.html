@@ -266,19 +266,29 @@ main{max-width:780px;margin:18px auto 48px;padding:0 14px}
       </div>
     </section>
 
-    <!-- 3. التاريخ والوقت + العدّاد التلقائي (Focusly Timer Ring) -->
+    <!-- 3. التاريخ والوقت والمكان + العدّاد التلقائي (Focusly Timer Ring) -->
     <section class="fx-card" id="secCountdown">
       <div class="fx-sec-head">
         <div class="fx-ico blue">⏳</div>
         <div>
-          <h2>التاريخ والوقت والعدّاد التلقائي</h2>
-          <small>اختر موعد الحفل فقط وسيبدأ العدّاد التنازلي تلقائياً</small>
+          <h2>التاريخ والوقت والمكان</h2>
+          <small>اختر موعد الحفل ومكان القاعة وسيبدأ العدّاد التنازلي تلقائياً</small>
         </div>
       </div>
 
-      <div class="fg" style="margin-bottom:14px">
-        <label for="fDateTime">تاريخ ووقت المناسبة <b>*</b></label>
-        <input id="fDateTime" type="datetime-local" dir="ltr">
+      <div class="fields-grid" style="margin-bottom:14px">
+        <div class="fg">
+          <label for="fVenue">اسم القاعة أو المكان</label>
+          <input id="fVenue" maxlength="120" placeholder="مثال: قاعة الياسمين الملكية">
+        </div>
+        <div class="fg">
+          <label for="fAddress">العنوان (اختياري)</label>
+          <input id="fAddress" maxlength="160" placeholder="مثال: بغداد، المنصور">
+        </div>
+        <div class="fg full">
+          <label for="fDateTime">تاريخ ووقت المناسبة <b>*</b></label>
+          <input id="fDateTime" type="datetime-local" dir="ltr">
+        </div>
       </div>
 
       <div class="fx-ring-wrap" style="background-image:url('/brand/ai-countdown-banner.jpg')">
@@ -365,7 +375,7 @@ main{max-width:780px;margin:18px auto 48px;padding:0 14px}
   let siteData = null;
   let tplObj = null;
   let baseUrl = '';
-  let detected = { firstName: '', secondName: '', engFirst: '', engSecond: '', dateText: '', schedule: [] };
+  let detected = { firstName: '', secondName: '', engFirst: '', engSecond: '', venueName: '', venueAddress: '', dateText: '', footDateText: '', schedule: [] };
   let scheduleItems = [
     { time: '06:00 م', label: 'استقبال الضيوف' },
     { time: '07:30 م', label: 'زفة ودخول العرسان' },
@@ -399,6 +409,9 @@ main{max-width:780px;margin:18px auto 48px;padding:0 14px}
     return `/templates/${encodeURIComponent(id)}/`;
   }
 
+  function isAr(s) { return /[\u0600-\u06FF]/.test(String(s || '')); }
+  function isEn(s) { return /[A-Za-z]/.test(String(s || '')) && !isAr(s); }
+
   function detectTemplateDefaults(entryUrl) {
     return new Promise((resolve) => {
       const fr = $('#extractFrame');
@@ -411,30 +424,67 @@ main{max-width:780px;margin:18px auto 48px;padding:0 14px}
         try {
           const doc = fr.contentDocument;
           if (!doc || !doc.body) return resolve();
-          const g = doc.querySelector('#gateGroom, #heroGroom, #groomName, [data-field="firstName"], .groom-name, .gate__name:first-of-type, .hero__name:first-of-type');
-          const b = doc.querySelector('#gateBride, #heroBride, #brideName, [data-field="secondName"], .bride-name, .gate__name:last-of-type, .hero__name:last-of-type');
-          const en = doc.querySelector('#heroRoman, .hero__roman, .couple-en, [data-field="englishNames"]');
-          const dtEl = doc.querySelector('#gateDate, #heroDate, .event-date, [id*="Date"]');
+
+          // 1) البحث عن الأسماء عبر المعرفات الكلاسيكية
+          const g = doc.querySelector('#gateGroom, #heroGroom, #groomName, [data-field="firstName"], .groom-name');
+          const b = doc.querySelector('#gateBride, #heroBride, #brideName, [data-field="secondName"], .bride-name');
           if (g && g.textContent.trim()) detected.firstName = g.textContent.trim();
           if (b && b.textContent.trim() && b !== g) detected.secondName = b.textContent.trim();
-          // Fallback: parse Arabic names from <title> like "دعوة زفاف عمر & لين"
-          if (!detected.firstName && doc.title) {
-            const tm = doc.title.replace(/دعوة\s*(زفاف|خطوبة|حنة|تخرج|ميلاد)?/g, '').trim().split(/\s*(?:&|و|and)\s*/i).filter(Boolean);
-            if (tm[0]) detected.firstName = tm[0].trim();
-            if (tm[1] && !detected.secondName) detected.secondName = tm[1].trim();
+
+          // 2) البحث العالمي عن حاويات الأسماء (مثل w1-splash-names, w1-portrait-names, w1-hero-couple-names, إلخ)
+          const pairContainers = doc.querySelectorAll('[class*="names"]');
+          pairContainers.forEach((box) => {
+            const spans = [...box.querySelectorAll(':scope > .name, :scope > span.name')];
+            if (spans.length >= 2) {
+              const a = spans[0].textContent.trim();
+              const c = spans[1].textContent.trim();
+              if (!a || !c) return;
+              if (isAr(a) && !detected.firstName) {
+                detected.firstName = a;
+                detected.secondName = c;
+              } else if (isEn(a) && !detected.engFirst) {
+                detected.engFirst = a;
+                detected.engSecond = c;
+              }
+            }
+          });
+
+          // 3) البحث عن الاسم الإنجليزي المفرد إن لم يُكتشف بعد
+          if (!detected.engFirst) {
+            const en = doc.querySelector('#heroRoman, .hero__roman, .couple-en, [data-field="englishNames"]');
+            if (en && en.textContent.trim()) {
+              const parts = en.textContent.trim().split(/\s*(?:&|and|\/)\s*/i);
+              detected.engFirst = (parts[0] || '').trim();
+              detected.engSecond = (parts[1] || '').trim();
+            }
           }
-          if (en && en.textContent.trim()) {
-            const parts = en.textContent.trim().split(/\s*(?:&|and|\/)\s*/i);
-            detected.engFirst = (parts[0] || '').trim();
-            detected.engSecond = (parts[1] || '').trim();
+
+          // 4) بديل أخير: استخراج الأسماء من <title> أو .nv-bi-ar
+          if (!detected.firstName) {
+            const bi = doc.querySelector('.nv-bi-ar, [class*="invite-names"]');
+            const raw = (bi && bi.textContent) || doc.title || '';
+            const tm = raw.replace(/دعوة\s*(زفاف|خطوبة|حنة|تخرج|ميلاد)?/g, '').trim().split(/\s*(?:&|و|and)\s*/i).filter(Boolean);
+            if (tm[0] && isAr(tm[0])) detected.firstName = tm[0].trim();
+            if (tm[1] && isAr(tm[1]) && !detected.secondName) detected.secondName = tm[1].trim();
           }
+
+          // 5) المكان والعنوان والتاريخ
+          const vEl = doc.querySelector('[class*="venue-name"], [id*="venueName"], [id*="hallName"], .venue__name, .hall-name');
+          const aEl = doc.querySelector('[class*="venue-address"], [id*="venueAddress"], .venue__address');
+          const dtEl = doc.querySelector('[class*="venue-time"], #gateDate, #heroDate, .event-date, [id*="Date"]');
+          const fdEl = doc.querySelector('[class*="closing-foot"]');
+          if (vEl && vEl.textContent.trim()) detected.venueName = vEl.textContent.trim();
+          if (aEl && aEl.textContent.trim()) detected.venueAddress = aEl.textContent.trim();
           if (dtEl && dtEl.textContent.trim()) detected.dateText = dtEl.textContent.trim();
-          const rows = doc.querySelectorAll('.timeline__item, .schedule__item, .program-item, .prog-item, #programList > li, .timeline > li');
+          if (fdEl && fdEl.textContent.trim()) detected.footDateText = fdEl.textContent.trim();
+
+          // 6) برنامج الحفل (يشمل قوالب Next مثل w1-tl-item والقوالب الكلاسيكية)
+          const rows = doc.querySelectorAll('[class*="tl-item"], .timeline__item, .schedule__item, .program-item, .prog-item, #programList > li, .timeline > li');
           if (rows.length) {
             const found = [];
             rows.forEach((r) => {
-              const tEl = r.querySelector('.timeline__time, .schedule__time, .program-time, .prog-time, time, .time, [data-time]');
-              const lEl = r.querySelector('.timeline__title, .timeline__label, .schedule__title, .program-label, .prog-title, .title, h3, h4, p, [data-label]');
+              const tEl = r.querySelector('[class*="tl-time"], .timeline__time, .schedule__time, .program-time, .prog-time, time, .time, [data-time]');
+              const lEl = r.querySelector('[class*="tl-event"], .timeline__title, .timeline__label, .schedule__title, .program-label, .prog-title, .title, h3, h4, p, [data-label]');
               const time = tEl ? tEl.textContent.trim() : '';
               const label = lEl ? lEl.textContent.trim() : '';
               if (time || label) found.push({ time, label });
@@ -447,9 +497,21 @@ main{max-width:780px;margin:18px auto 48px;padding:0 14px}
         } catch (_) {}
         resolve();
       };
-      const tm = setTimeout(finish, 4500);
-      fr.onload = () => setTimeout(finish, 260);
+      const poll = () => {
+        if (done) return;
+        try {
+          const w = fr.contentWindow, d = fr.contentDocument;
+          if (d && d.readyState !== 'loading' && w && w.__invitoReady && d.querySelector('[class*="names"], #gateGroom, #heroGroom')) {
+            setTimeout(finish, 180);
+            return;
+          }
+        } catch (_) {}
+        setTimeout(poll, 90);
+      };
+      const tm = setTimeout(finish, 5500);
+      fr.onload = () => setTimeout(poll, 120);
       fr.src = entryUrl + sep + 'preview=extract_raw';
+      setTimeout(poll, 200);
     });
   }
 
@@ -538,6 +600,8 @@ main{max-width:780px;margin:18px auto 48px;padding:0 14px}
     const secondName = $('#fSecondName').value.trim();
     const englishFirst = $('#fEngFirst').value.trim();
     const englishSecond = $('#fEngSecond').value.trim();
+    const venueName = $('#fVenue') ? $('#fVenue').value.trim() : '';
+    const venueAddress = $('#fAddress') ? $('#fAddress').value.trim() : '';
     const eventDateTime = $('#fDateTime').value.trim();
     const schedule = scheduleItems
       .map((it) => ({ time: String(it.time || '').trim(), label: String(it.label || '').trim() }))
@@ -553,22 +617,43 @@ main{max-width:780px;margin:18px auto 48px;padding:0 14px}
       texts[detected.secondName] = secondName;
       replace.push({ from: detected.secondName, to: secondName });
     }
-    const origEn = [detected.engFirst, detected.engSecond].filter(Boolean).join(' & ');
-    const newEn = [englishFirst, englishSecond].filter(Boolean).join(' & ');
+    const origAr = [detected.firstName, detected.secondName].filter(Boolean).join(' & ');
+    const newAr = [firstName, secondName].filter(Boolean).join(' & ');
+    if (newAr && origAr && newAr !== origAr) {
+      texts[origAr] = newAr;
+      replace.push({ from: origAr, to: newAr });
+    }
     if (englishFirst && detected.engFirst && englishFirst !== detected.engFirst) {
+      texts[detected.engFirst] = englishFirst;
       replace.push({ from: detected.engFirst, to: englishFirst });
     }
     if (englishSecond && detected.engSecond && englishSecond !== detected.engSecond) {
+      texts[detected.engSecond] = englishSecond;
       replace.push({ from: detected.engSecond, to: englishSecond });
     }
-    if (newEn && origEn && newEn !== origEn) texts[origEn] = newEn;
+    const origEn = [detected.engFirst, detected.engSecond].filter(Boolean).join(' & ');
+    const newEn = [englishFirst, englishSecond].filter(Boolean).join(' & ');
+    if (newEn && origEn && newEn !== origEn) {
+      texts[origEn] = newEn;
+      replace.push({ from: origEn, to: newEn });
+    }
+    if (venueName && detected.venueName && venueName !== detected.venueName) {
+      texts[detected.venueName] = venueName;
+      replace.push({ from: detected.venueName, to: venueName });
+    }
+    if (venueAddress && detected.venueAddress && venueAddress !== detected.venueAddress) {
+      texts[detected.venueAddress] = venueAddress;
+      replace.push({ from: detected.venueAddress, to: venueAddress });
+    }
 
-    if (eventDateTime && detected.dateText) {
+    if (eventDateTime) {
       try {
         const dt = new Date(eventDateTime);
         if (!isNaN(dt.getTime())) {
           const arDate = dt.toLocaleDateString('ar-IQ', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-          texts[detected.dateText] = arDate;
+          const arTime = dt.toLocaleTimeString('ar-IQ', { hour: 'numeric', minute: '2-digit' });
+          if (detected.dateText) texts[detected.dateText] = `${arDate} — الساعة ${arTime}`;
+          if (detected.footDateText) texts[detected.footDateText] = dt.toLocaleDateString('ar-IQ', { year: 'numeric', month: 'long', day: 'numeric' });
         }
       } catch (_) {}
     }
@@ -591,7 +676,7 @@ main{max-width:780px;margin:18px auto 48px;padding:0 14px}
       texts,
       assets: {},
       replace,
-      structured: { firstName, secondName, englishFirst, englishSecond, eventDateTime, schedule }
+      structured: { firstName, secondName, englishFirst, englishSecond, venueName, venueAddress, eventDateTime, schedule }
     };
   }
 
