@@ -7,127 +7,166 @@
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/sevora.css">
 <style>
 :root{
-  --bg:#F8EAF5;--paper:rgba(255,248,252,.58);--gold:#8050C5;--gold-d:#45236F;--rule:rgba(182,154,232,.5);--ink:#45236F;--muted:#6f5a8f;--ok:#4d7a4a;--red:#a8432f
+  --bg:#F3EEFC;--card:#FFFFFF;--gold:#7C4DFF;--gold-d:#4C2680;--rule:rgba(124,77,255,.16);--ink:#2B1B47;--muted:#73668E;--ok:#16A34A;--red:#DC2626
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Tajawal','Segoe UI',Tahoma,sans-serif;font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+body{margin:0;color:var(--ink);font-family:'Tajawal','Segoe UI',Tahoma,sans-serif;font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;min-height:100vh}
 button,input,textarea{font:inherit;color:inherit}
 a{color:inherit;text-decoration:none}
 
-header{position:sticky;top:0;z-index:30;background:rgba(245,242,234,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);padding:10px 16px}
-.hd-in{max-width:860px;margin:auto;display:flex;align-items:center;gap:12px}
-.back{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);background:#fff;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;color:var(--gold-d)}
-.back:hover{border-color:var(--gold)}
+header.fx-top{
+  position:sticky;top:0;z-index:30;
+  background:rgba(255,255,255,.84)!important;
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(124,77,255,.12)!important;
+  padding:12px 16px;
+}
+.hd-in{max-width:780px;margin:auto;display:flex;align-items:center;gap:12px}
+.back{
+  display:inline-flex;align-items:center;gap:6px;
+  border:1px solid rgba(124,77,255,.22);background:#F8F5FF;
+  padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700;color:var(--gold-d);
+  transition:.15s;white-space:nowrap;
+}
+.back:hover{background:#EDE9FE;border-color:var(--gold)}
 .hd-title{flex:1;min-width:0}
-.hd-title h1{margin:0;font-family:'Amiri',serif;font-size:20px;color:var(--gold-d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd-title h1{margin:0;font-size:18px;font-weight:800;color:var(--ink)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hd-title small{display:block;font-size:12px;color:var(--muted)}
-.price-pill{background:var(--gold);color:#fff;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+.price-pill{
+  background:linear-gradient(135deg,#8B5CF6,#6D28D9);color:#fff;
+  padding:5px 13px;border-radius:999px;font-size:12.5px;font-weight:800;white-space:nowrap;
+  box-shadow:0 6px 18px rgba(109,40,217,.26);
+}
 
-main{max-width:860px;margin:18px auto 110px;padding:0 14px}
-.card{background:var(--paper);border:1px solid var(--rule);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 8px 24px rgba(58,50,42,.06)}
-.card h2{margin:0 0 10px;font-family:'Amiri',serif;font-size:20px;color:var(--gold-d);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+main{max-width:780px;margin:18px auto 48px;padding:0 14px}
 
-.tpl-head{display:flex;gap:14px;align-items:center}
-.tpl-thumb{width:70px;height:94px;border-radius:12px;background:var(--rule) center/cover;border:1px solid var(--rule);flex-shrink:0}
+.tpl-hero-in{display:flex;align-items:center;gap:16px}
+.tpl-thumb{
+  width:78px;height:104px;border-radius:18px;background:#3B1E66 center/cover;
+  border:2px solid rgba(255,255,255,.45);flex-shrink:0;
+  box-shadow:0 12px 26px rgba(0,0,0,.28);
+}
 .tpl-info{flex:1;min-width:0}
-.tpl-cat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--gold);background:rgba(128,80,197,.14);padding:2px 10px;border-radius:999px}
-.tpl-info h3{margin:4px 0 2px;font-size:18px}
-.tpl-info p{margin:0;font-size:13px;color:var(--muted)}
+.tpl-cat{
+  display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;
+  color:#EDE9FE;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.26);
+  padding:3px 11px;border-radius:999px;backdrop-filter:blur(6px);
+}
+.tpl-info h3{margin:6px 0 3px;font-size:21px;font-weight:800;color:#fff}
+.tpl-info p{margin:0;font-size:13px;color:rgba(243,238,252,.86)}
+.hero-art-svg{width:64px;height:64px;flex-shrink:0;display:none}
+@media(min-width:520px){.hero-art-svg{display:block}}
 
-.fields-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.fg label{display:block;font-size:13px;font-weight:700;color:var(--gold-d);margin-bottom:4px}
+.fx-sec-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.fx-sec-head h2{margin:0;font-size:17.5px;font-weight:800;color:var(--ink)!important}
+.fx-sec-head small{display:block;font-size:12px;color:var(--muted)}
+
+.fields-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fields-grid .full{grid-column:1/-1}
+@media(max-width:560px){.fields-grid{grid-template-columns:1fr}}
+
+.fg label{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:5px}
 .fg label b{color:var(--red)}
-.fg input,.fg textarea{width:100%;border:1.5px solid var(--rule);background:#fff;border-radius:11px;padding:9px 12px;transition:border-color .15s,box-shadow .15s}
-.fg input:focus,.fg textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(128,80,197,.18)}
-.fg small{display:block;font-size:11.5px;color:var(--muted);margin-top:3px}
+.fg input,.fg textarea{
+  width:100%;border:1.5px solid rgba(124,77,255,.20)!important;
+  background:#FAF8FF!important;border-radius:14px!important;
+  padding:11px 14px!important;font-size:14px!important;color:var(--ink)!important;
+  transition:border-color .15s,box-shadow .15s,background .15s;
+}
+.fg input:focus,.fg textarea:focus{
+  outline:none!important;border-color:var(--gold)!important;background:#fff!important;
+  box-shadow:0 0 0 4px rgba(124,77,255,.14)!important;
+}
+.fg small{display:block;font-size:11.5px;color:var(--muted);margin-top:4px}
 
-.note{background:rgba(185,149,94,.1);border:1px dashed var(--gold);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--ink);margin-bottom:14px}
-.toolbar{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
-.toolbar input{flex:1;min-width:180px;border:1.5px solid var(--rule);background:#fff;border-radius:999px;padding:8px 14px}
-.toolbar input:focus{outline:none;border-color:var(--gold)}
-.cnt{font-size:12.5px;font-weight:700;color:var(--gold-d);background:#fff;border:1px solid var(--rule);padding:5px 12px;border-radius:999px}
+.en-preview{
+  margin-top:8px;display:inline-flex;align-items:center;gap:8px;
+  padding:5px 14px;border-radius:999px;background:#EFE9FE;color:#5B21B6;
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13px;direction:ltr;
+}
 
-.er{border:1px solid var(--rule);background:#fff;border-radius:14px;padding:12px;margin-bottom:10px;transition:border-color .15s,background .15s}
-.er.mod{border-color:var(--gold);background:#fdf7ff}
-.er-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:6px}
-.er-orig{font-size:13px;color:var(--muted);word-break:break-word;line-height:1.5}
-.er-orig span{display:inline-block;font-size:11px;color:var(--gold);font-weight:700;margin-inline-end:6px}
-.er textarea,.er input[type=url]{width:100%;border:1px solid var(--rule);background:var(--paper);border-radius:10px;padding:8px 11px;resize:vertical;min-height:40px}
-.er textarea:focus,.er input[type=url]:focus{outline:none;border-color:var(--gold);background:#fff}
-.er .clr{border:1px solid var(--rule);background:var(--paper);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:11.5px;cursor:pointer;white-space:nowrap}
-.er .clr:hover{border-color:var(--gold);color:var(--ink)}
+.fixed-notice{
+  display:flex;align-items:center;gap:10px;
+  background:linear-gradient(90deg,#F5F0FF,#FDF4FF);
+  border:1px solid rgba(124,77,255,.18);border-radius:16px;
+  padding:10px 14px;margin-bottom:14px;font-size:12.5px;color:var(--gold-d);
+}
 
-.actions-bar{position:fixed;bottom:0;left:0;right:0;z-index:35;background:rgba(245,242,234,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--rule);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px))}
-.actions-in{max-width:860px;margin:auto;display:flex;gap:10px;align-items:center}
-.btn{border:1.5px solid var(--gold);background:#fff;color:var(--gold-d);padding:10px 18px;border-radius:999px;cursor:pointer;font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .15s,background .15s}
-.btn:active{transform:scale(.98)}
-.btn.fill{flex:1;background:var(--gold-d);border-color:var(--gold);color:#fff;box-shadow:0 8px 24px rgba(69,35,111,.28)}
-.btn.fill:hover{background:var(--gold)}
-.btn[disabled]{opacity:.55;pointer-events:none}
+.sched-header-art{
+  display:flex;align-items:center;gap:14px;margin-bottom:14px;
+  background:#FAF8FF;border:1px solid rgba(124,77,255,.12);border-radius:18px;padding:10px 12px;
+}
+.sched-header-art img{
+  width:72px;height:72px;border-radius:16px;object-fit:cover;flex-shrink:0;
+  background:#fff;box-shadow:0 8px 18px rgba(124,77,255,.12);
+}
 
-.state{text-align:center;padding:36px 16px;color:var(--muted)}
-.spinner{width:32px;height:32px;border:3px solid var(--rule);border-top-color:var(--gold);border-radius:50%;animation:sp .8s linear infinite;margin:0 auto 12px}
+.actions-inline{display:flex;gap:10px;margin-top:18px}
+.btn-fx{
+  flex:1;border:0;border-radius:16px;padding:13px 18px;font-size:14.5px;font-weight:800;
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  transition:transform .15s,box-shadow .15s,opacity .15s;
+}
+.btn-fx:active{transform:scale(.98)}
+.btn-fx.ghost{
+  background:#EFE9FE;color:#5B21B6;border:1px solid rgba(124,77,255,.22);
+}
+.btn-fx.ghost:hover{background:#E4DAFD}
+.btn-fx.primary{
+  flex:1.4;background:linear-gradient(135deg,#8B5CF6,#6D28D9);color:#fff;
+  box-shadow:0 12px 26px rgba(109,40,217,.30);
+}
+.btn-fx.primary:hover{opacity:.95;transform:translateY(-1px)}
+.btn-fx[disabled]{opacity:.55;pointer-events:none}
+
+.state{text-align:center;padding:38px 16px;color:var(--muted)}
+.spinner{width:34px;height:34px;border:3px solid rgba(124,77,255,.2);border-top-color:var(--gold);border-radius:50%;animation:sp .8s linear infinite;margin:0 auto 12px}
 @keyframes sp{to{transform:rotate(360deg)}}
 
-/* نافذة المعاينة */
-.modal{position:fixed;inset:0;z-index:80;background:rgba(27,23,18,.84);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;gap:10px}
+.modal{position:fixed;inset:0;z-index:80;background:rgba(31,18,53,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;gap:10px}
 .modal.hidden,.hidden{display:none!important}
-.modal-top{width:100%;max-width:460px;display:flex;align-items:center;justify-content:space-between;color:#f5f2ea;font-size:13.5px}
-.modal-close{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.15);color:#fff;border-radius:999px;padding:6px 16px;cursor:pointer;font-weight:700}
-.phone{width:100%;max-width:440px;height:min(82vh,760px);border-radius:24px;overflow:hidden;border:2px solid var(--gold);background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.modal-top{width:100%;max-width:440px;display:flex;align-items:center;justify-content:space-between;color:#fff;font-size:13.5px;font-weight:700}
+.modal-close{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:6px 16px;cursor:pointer;font-weight:700}
+.phone{width:100%;max-width:420px;height:min(82vh,760px);border-radius:28px;overflow:hidden;border:3px solid rgba(167,139,250,.75);background:#fff;box-shadow:0 24px 64px rgba(0,0,0,.48)}
 .phone iframe{width:100%;height:100%;border:0;display:block;background:#fff}
 
-/* شاشة النجاح */
-.done-box{text-align:center;padding:28px 18px}
-.done-ico{width:64px;height:64px;border-radius:50%;background:rgba(77,122,74,.14);color:var(--ok);font-size:32px;display:grid;place-items:center;margin:0 auto 12px}
-.done-box h2{justify-content:center;font-size:24px;margin-bottom:6px}
-.order-code{display:inline-block;background:#fff;border:1.5px dashed var(--gold);border-radius:12px;padding:8px 18px;font-family:monospace;font-size:18px;font-weight:800;letter-spacing:1.5px;color:var(--gold-d);margin:10px 0;direction:ltr}
+.done-box{text-align:center;padding:30px 20px}
+.done-ico{width:68px;height:68px;border-radius:22px;background:#DCFCE7;color:var(--ok);font-size:34px;display:grid;place-items:center;margin:0 auto 14px;box-shadow:0 10px 24px rgba(22,163,74,.18)}
+.order-code{display:inline-block;background:#F5F0FF;border:1.5px dashed #7C4DFF;border-radius:14px;padding:8px 20px;font-family:'Plus Jakarta Sans',monospace;font-size:19px;font-weight:800;letter-spacing:1.5px;color:#5B21B6;margin:10px 0;direction:ltr}
 .done-actions{display:flex;flex-direction:column;gap:10px;max-width:340px;margin:18px auto 0}
-.btn-wa{background:#25d366;border-color:#25d366;color:#fff}
-.btn-ig{background:linear-gradient(135deg,#8050C5,#45236F);border-color:#8050C5;color:#fff}
+.btn-wa{background:linear-gradient(135deg,#22C55E,#16A34A);color:#fff}
+.btn-ig{background:linear-gradient(135deg,#8B5CF6,#6D28D9);color:#fff}
 
-#toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 20px;border-radius:999px;z-index:99;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;font-size:13.5px}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1F1235;color:#fff;padding:10px 20px;border-radius:999px;z-index:99;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;font-size:13.5px;font-weight:600;box-shadow:0 10px 28px rgba(31,18,53,.28)}
 #toast.show{opacity:1}
 
 #extractFrame{position:fixed;left:-9999px;top:0;width:390px;height:844px;visibility:hidden;pointer-events:none;border:0}
-
-/* الحقول المختصرة */
-.sv-fixed{display:flex;align-items:center;gap:8px;background:rgba(128,80,197,.10);border:1px solid var(--rule);border-radius:12px;padding:9px 13px;font-size:13px;color:var(--muted);margin-bottom:14px}
-.sv-fixed b{color:var(--gold-d)}
-.sv-cur{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
-.sv-cur .fg{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:12px}
-.sv-cur .fg.mod{border-color:var(--gold);background:#fdf7ff}
-.sv-cur .fg input{width:100%;border:1.5px solid var(--rule);background:var(--paper);border-radius:10px;padding:9px 12px}
-.sv-cur .fg input:focus{outline:none;border-color:var(--gold);background:#fff}
-.sv-cur .fg small{color:var(--muted)}
-.sv-wide{grid-column:1/-1}
-.sv-dt{display:flex;gap:10px;flex-wrap:wrap}
-.sv-dt label{flex:1;min-width:150px;display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:4px}
-.sv-dt input{width:100%;border:1.5px solid var(--rule);background:var(--paper);border-radius:10px;padding:9px 10px}
-.sv-dt input:focus{outline:none;border-color:var(--gold);background:#fff}
-.sv-progs{display:flex;flex-direction:column;gap:8px}
-.sv-prog{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:8px 12px}
-.sv-prog .tm{flex:0 0 78px;font-size:13px;font-weight:800;color:var(--gold-d);white-space:nowrap}
-.sv-prog input{flex:1;min-width:0;border:1px solid var(--rule);background:var(--paper);border-radius:9px;padding:7px 10px}
-.sv-prog input:focus{outline:none;border-color:var(--gold);background:#fff}
-.sv-empty{font-size:13px;color:var(--muted);padding:6px 2px}
 </style>
-<link rel="stylesheet" href="/sevora.css">
-<script src="/sevora-fields.js"></script>
 </head>
 <body class="sv-site">
-<div class="sv-backdrop" aria-hidden="true"><div class="sv-silk"></div><div class="sv-orb o1"></div><div class="sv-orb o2"></div><div class="sv-orb o3"></div></div>
+<!-- خلفية رسومية متحركة -->
+<div class="sv-backdrop" aria-hidden="true">
+  <div class="fx-bg-img"></div>
+  <div class="sv-silk"></div>
+  <div class="sv-orb o1"></div>
+  <div class="sv-orb o2"></div>
+  <div class="sv-orb o3"></div>
+  <div class="sv-orb o4"></div>
+  <div class="fx-wave"></div>
+  <div class="fx-wave w2"></div>
+</div>
+<div class="fx-sparkles" aria-hidden="true"></div>
 
-
-<header>
+<header class="fx-top">
   <div class="hd-in">
-    <a class="back" id="backLink" href="/templates/">← رجوع للقالب</a>
+    <a class="back" id="backLink" href="/">← الرئيسية</a>
     <div class="hd-title">
       <h1 id="hdTitle">تخصيص وطلب الدعوة</h1>
-      <small id="hdSub">عدّل المعلومات التي تريدها واترك الباقي كما هو</small>
+      <small id="hdSub">املأ التفاصيل فقط ودع السحر يعمل تلقائياً</small>
     </div>
     <span class="price-pill hidden" id="hdPrice"></span>
   </div>
@@ -135,84 +174,186 @@ main{max-width:860px;margin:18px auto 110px;padding:0 14px}
 
 <main id="mainWrap">
   <!-- تحميل -->
-  <div class="card state" id="loadBox">
+  <div class="fx-card state" id="loadBox">
     <div class="spinner"></div>
-    <div>جارٍ قراءة معلومات ونصوص القالب…</div>
+    <div>جارٍ تجهيز القالب…</div>
   </div>
 
   <!-- خطأ -->
-  <div class="card state hidden" id="errBox">
+  <div class="fx-card state hidden" id="errBox">
     <p id="errMsg" style="color:var(--red);font-weight:700"></p>
-    <p><a class="btn" href="/templates/">العودة إلى معرض القوالب</a></p>
+    <p><a class="btn-fx ghost" href="/templates/" style="display:inline-flex">العودة إلى المعرض</a></p>
   </div>
 
-  <!-- نموذج التخصيص -->
+  <!-- نموذج التخصيص المنظّم -->
   <div id="formWrap" class="hidden">
-    <section class="card">
-      <div class="tpl-head">
+    <!-- بانر القالب بنمط Focusly -->
+    <section class="fx-hero-banner" style="background-image:url('/brand/ai-countdown-banner.jpg')">
+      <div class="tpl-hero-in">
         <div class="tpl-thumb" id="tplThumb"></div>
         <div class="tpl-info">
-          <span class="tpl-cat" id="tplCat"></span>
+          <span class="tpl-cat" id="tplCat">✨ قالب مميز</span>
           <h3 id="tplTitle"></h3>
           <p id="tplDesc"></p>
         </div>
+        <svg class="hero-art-svg" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <rect x="8" y="20" width="64" height="44" rx="12" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.65)" stroke-width="2.5"/>
+          <path d="M12 24L40 46L68 24" stroke="#F5D0FE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="40" cy="43" r="8" fill="#A78BFA"/>
+          <path d="M40 39.5L42.8 43L40 46.5L37.2 43L40 39.5Z" fill="#fff"/>
+          <circle cx="66" cy="14" r="3" fill="#FDE68A"/>
+          <circle cx="14" cy="13" r="2.5" fill="#F5D0FE"/>
+        </svg>
       </div>
     </section>
 
-    <section class="card">
-      <h2>معلومات الطلب والتواصل</h2>
+    <!-- 1. معلومات الطلب والتواصل -->
+    <section class="fx-card" id="secContact">
+      <div class="fx-sec-head">
+        <div class="fx-ico violet">👤</div>
+        <div>
+          <h2>معلومات الطلب والتواصل</h2>
+          <small>للتواصل معك وإرسال رابط دعوتك بعد التأكيد</small>
+        </div>
+      </div>
       <div class="fields-grid">
         <div class="fg">
-          <label for="cName">اسم الزبون أو عنوان الدعوة</label>
-          <input id="cName" maxlength="120" placeholder="مثال: زفاف علي وزهراء">
-          <small>يُستخدم لتمييز طلبك وعنوان الدعوة</small>
+          <label for="cName">عنوان الدعوة أو اسم الزبون</label>
+          <input id="cName" maxlength="120" placeholder="مثال: زفاف عمر ولين">
         </div>
         <div class="fg">
-          <label for="cContact">رقم الواتساب أو حساب الإنستغرام <b>*</b></label>
+          <label for="cContact">واتساب أو إنستغرام <b>*</b></label>
           <input id="cContact" maxlength="120" placeholder="مثال: 07701234567 أو @username" required>
-          <small>ضروري للتواصل وإتمام الدفع اليدوي وإرسال رابط دعوتك</small>
         </div>
       </div>
     </section>
 
-    <section class="card">
-      <h2>
-        <span>نصوص ومعلومات القالب</span>
-        <span class="cnt" id="chgCnt">لم تتغيّر نصوص بعد</span>
-      </h2>
-      <div class="note">
-        عدّل الأسماء والتاريخ والوقت وبرنامج الحفل أدناه فقط. <b>أي حقل تتركه فارغاً سيبقى كما هو في القالب الأصلي، والعداد يبدأ تلقائياً من التاريخ والوقت.</b>
+    <!-- 2. نصوص ومعلومات القالب (الخانات الجديدة فقط) -->
+    <section class="fx-card" id="secNames">
+      <div class="fx-sec-head">
+        <div class="fx-ico pink">💌</div>
+        <div>
+          <h2>نصوص ومعلومات القالب</h2>
+          <small>اكتب الأسماء العربية والإنجليزية للمناسبة</small>
+        </div>
       </div>
-      <div id="fixedNote" class="sv-fixed hidden"></div>
-      <div id="textList"></div>
+
+      <div class="fixed-notice">
+        <span style="font-size:18px">🔒</span>
+        <span>عبارة <b>«المس الصورة لفتح الدعوة»</b> تبقى ثابتة تلقائياً داخل القالب بدون الحاجة لتغييرها.</span>
+      </div>
+
+      <div class="fields-grid">
+        <div class="fg">
+          <label for="fFirstName">الاسم الأول (العريس أو الخريج أو صاحب المناسبة) <b>*</b></label>
+          <input id="fFirstName" maxlength="100" placeholder="مثال: عمر">
+        </div>
+        <div class="fg">
+          <label for="fSecondName">الاسم الثاني (العروس أو اسم ثاني)</label>
+          <input id="fSecondName" maxlength="100" placeholder="مثال: لين (اتركه فارغاً إن كان اسماً واحداً)">
+        </div>
+        <div class="fg">
+          <label for="fEngFirst">الاسم بالإنجليزي — الأول</label>
+          <input id="fEngFirst" maxlength="100" dir="ltr" placeholder="Example: Omar">
+        </div>
+        <div class="fg">
+          <label for="fEngSecond">الاسم بالإنجليزي — الثاني</label>
+          <input id="fEngSecond" maxlength="100" dir="ltr" placeholder="Example: Leen">
+        </div>
+        <div class="fg full hidden" id="enPreviewWrap">
+          <div class="en-preview" id="enPreview"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. التاريخ والوقت والمكان + العدّاد التلقائي (Focusly Timer Ring) -->
+    <section class="fx-card" id="secCountdown">
+      <div class="fx-sec-head">
+        <div class="fx-ico blue">⏳</div>
+        <div>
+          <h2>التاريخ والوقت والمكان</h2>
+          <small>اختر موعد الحفل ومكان القاعة وسيبدأ العدّاد التنازلي تلقائياً</small>
+        </div>
+      </div>
+
+      <div class="fields-grid" style="margin-bottom:14px">
+        <div class="fg">
+          <label for="fVenue">اسم القاعة أو المكان</label>
+          <input id="fVenue" maxlength="120" placeholder="مثال: قاعة الياسمين الملكية">
+        </div>
+        <div class="fg">
+          <label for="fAddress">العنوان (اختياري)</label>
+          <input id="fAddress" maxlength="160" placeholder="مثال: بغداد، المنصور">
+        </div>
+        <div class="fg full">
+          <label for="fDateTime">تاريخ ووقت المناسبة <b>*</b></label>
+          <input id="fDateTime" type="datetime-local" dir="ltr">
+        </div>
+      </div>
+
+      <div class="fx-ring-wrap" style="background-image:url('/brand/ai-countdown-banner.jpg')">
+        <div class="fx-ring" id="cdRing">
+          <div class="fx-ring-inner">
+            <span class="fx-ring-sub">العدّاد التلقائي</span>
+            <div class="fx-ring-main" id="cdRingMain">00:00:00</div>
+            <span class="fx-ring-sub" id="cdRingDate">اختر التاريخ والوقت بالأعلى</span>
+          </div>
+        </div>
+        <div class="fx-cd-pills">
+          <div class="fx-cd-pill"><b id="cdD">00</b><span>الأيام</span></div>
+          <div class="fx-cd-pill"><b id="cdH">00</b><span>الساعات</span></div>
+          <div class="fx-cd-pill"><b id="cdM">00</b><span>الدقائق</span></div>
+          <div class="fx-cd-pill"><b id="cdS">00</b><span>الثواني</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. برنامج الحفل (أزرار وقت + كلام مع رسمة AI كارتونية) -->
+    <section class="fx-card" id="secSchedule">
+      <div class="sched-header-art">
+        <img src="/brand/ai-schedule-art.jpg" alt="رسوم كارتونية لبرنامج الحفل" loading="lazy">
+        <div>
+          <h2 style="margin:0;font-size:17px;font-weight:800;color:var(--ink)">برنامج الحفل</h2>
+          <small style="color:var(--muted);font-size:12.5px">عدّل الوقت والكلام الذي يظهر بجانبه، أو أضف فقرات جديدة بسهولة</small>
+        </div>
+      </div>
+
+      <div class="fx-sched-list" id="schedList"></div>
+      <button type="button" class="fx-add-btn" id="btnAddSched">＋ إضافة فقرة جديدة للبرنامج</button>
+
+      <div id="aiEditsBox" class="hidden" style="margin-top:16px;padding:12px 14px;border-radius:16px;background:linear-gradient(90deg,#F5F0FF,#FDF4FF);border:1.5px solid rgba(124,77,255,.28)">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <b style="color:#4C2680;font-size:13.5px">✨ تعديلات الذكاء الاصطناعي المحفوظة بطلبك</b>
+          <button type="button" id="btnClearAiEdits" style="border:1px solid rgba(220,38,38,.3);background:#FFF5F5;color:#B91C1C;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700;cursor:pointer">✕ حذف التعديلات</button>
+        </div>
+        <div id="aiEditsSummary" style="margin-top:6px;font-size:12.5px;color:#5B21B6"></div>
+      </div>
+
+      <div class="actions-inline">
+        <button type="button" class="btn-fx ghost" id="btnPreview">👁 معاينة</button>
+        <button type="button" class="btn-fx primary" id="btnSubmit">✓ طلب الدعوة</button>
+      </div>
     </section>
   </div>
 
   <!-- شاشة النجاح -->
-  <section class="card done-box hidden" id="doneBox">
+  <section class="fx-card done-box hidden" id="doneBox">
     <div class="done-ico">✓</div>
-    <h2>تم استلام طلب دعوتك بنجاح</h2>
-    <p style="margin:4px 0;color:var(--muted)">تم حفظ معلوماتك الخاصة على القالب وإرسالها إلى لوحة التحكم.</p>
+    <h2 style="margin:0 0 6px;font-size:22px;font-weight:800">تم استلام طلب دعوتك بنجاح</h2>
+    <p style="margin:4px 0;color:var(--muted)">تم حفظ معلوماتك الخاصة وإرسالها إلى لوحة التحكم.</p>
     <div class="order-code" id="doneCode"></div>
-    <p style="font-size:14px;max-width:460px;margin:8px auto;color:var(--ink)">
+    <p style="font-size:14px;max-width:440px;margin:8px auto;color:var(--ink)">
       بعد إتمام <b>الدفع اليدوي</b> وتأكيده، سيتم تفعيل رابط دعوتك الخاص وإرساله إليك مباشرة.
     </p>
     <div class="done-actions" id="doneActions"></div>
   </section>
 </main>
 
-<div class="actions-bar hidden" id="actBar">
-  <div class="actions-in">
-    <button type="button" class="btn" id="btnPreview">👁 معاينة تعديلاتي</button>
-    <button type="button" class="btn fill" id="btnSubmit">✓ طلب الدعوة</button>
-  </div>
-</div>
-
 <!-- نافذة معاينة التعديلات -->
 <div class="modal hidden" id="prevModal">
   <div class="modal-top">
     <span>معاينة القالب بمعلوماتك</span>
-    <button type="button" class="modal-close" id="prevClose">✕ إغلاق المعاينة</button>
+    <button type="button" class="modal-close" id="prevClose">✕ إغلاق</button>
   </div>
   <div class="phone">
     <iframe id="prevFrame" allow="autoplay; fullscreen"></iframe>
@@ -227,7 +368,6 @@ main{max-width:860px;margin:18px auto 110px;padding:0 14px}
   'use strict';
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
 
   function toast(msg) {
     const t = $('#toast');
@@ -243,10 +383,14 @@ main{max-width:860px;margin:18px auto 110px;padding:0 14px}
   let siteData = null;
   let tplObj = null;
   let baseUrl = '';
-  let extractedTexts = [];
-  let curated = null;
-  let mapLinkOrig = '';
-  const formState = { name1: '', name2: '', nameEn: '', date: '', time: '', program: [] };
+  let detected = { firstName: '', secondName: '', engFirst: '', engSecond: '', venueName: '', venueAddress: '', dateText: '', footDateText: '', schedule: [] };
+  let scheduleItems = [
+    { time: '06:00 م', label: 'استقبال الضيوف' },
+    { time: '07:30 م', label: 'زفة ودخول العرسان' },
+    { time: '08:30 م', label: 'تقديم العشاء' },
+    { time: '09:30 م', label: 'تقطيع الكيك والاحتفال' }
+  ];
+  let cdTimer = null;
 
   function showError(msg) {
     $('#loadBox').classList.add('hidden');
@@ -273,216 +417,336 @@ main{max-width:860px;margin:18px auto 110px;padding:0 14px}
     return `/templates/${encodeURIComponent(id)}/`;
   }
 
-  function isWordSplitEl(el) {
-    if (!el || !el.children || el.children.length < 2) return false;
-    for (let i = 0; i < el.children.length; i++) {
-      const c = el.children[i];
-      if (c.tagName !== 'SPAN' || !c.classList || !c.classList.contains('w')) return false;
-    }
-    return true;
-  }
+  function isAr(s) { return /[\u0600-\u06FF]/.test(String(s || '')); }
+  function isEn(s) { return /[A-Za-z]/.test(String(s || '')) && !isAr(s); }
 
-  const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'SVG', 'TEXTAREA', 'SELECT', 'OPTION', 'TEMPLATE']);
-  const COUNTDOWN_ID_RE = /^(c|cd)(D|Days|H|Hours|M|Mins|Minutes|S|Secs|Seconds)$/i;
-  const PUNCT_ONLY_RE = /^[\s"'“”«»&·|—–\-•.,:;()\/\\✦💌🤍✨🌸💍🎓🎂👶\u200c-\u200f*]+$/;
-
-  function extractFromDocument(doc) {
-    const body = doc.body || doc.documentElement;
-    const seen = new Set();
-    const out = [];
-
-    function pushText(raw) {
-      const t = norm(raw);
-      if (!t || PUNCT_ONLY_RE.test(t) || seen.has(t)) return;
-      seen.add(t);
-      out.push(t);
-    }
-
-    function walk(node) {
-      if (!node) return;
-      if (node.nodeType === Node.TEXT_NODE) {
-        pushText(node.nodeValue);
-        return;
-      }
-      if (node.nodeType !== Node.ELEMENT_NODE) return;
-      if (SKIP_TAGS.has(node.tagName)) return;
-      if (node.id === 'da3wa-democta' || node.id === 'invito-order-bar' || (node.classList && node.classList.contains('invito-order-bar'))) return;
-      if (node.id && (COUNTDOWN_ID_RE.test(node.id) || node.id === 'da3wa-err' || node.id === 'da3wa-capmax')) return;
-      if (node.classList && (node.classList.contains('cap-max') || node.classList.contains('cd__num') || node.classList.contains('gcta'))) return;
-      if (isWordSplitEl(node)) {
-        pushText(node.textContent);
-        return;
-      }
-      for (let c = node.firstChild; c; c = c.nextSibling) walk(c);
-    }
-
-    walk(body);
-
-    // البحث عن رابط الخريطة إن وُجد
-    let mapHref = '';
-    const links = body.querySelectorAll('a[href]');
-    for (const a of links) {
-      const h = (a.getAttribute('href') || '').trim();
-      if (/^https?:\/\/(maps\.google|www\.google\.com\/maps|goo\.gl\/maps|maps\.app\.goo\.gl)/i.test(h) || (a.id === 'mapBtn' && /^https?:\/\//i.test(h))) {
-        mapHref = h;
-        break;
-      }
-    }
-
-    return { texts: out, mapHref };
-  }
-
-  function loadAndExtract(entryUrl) {
-    return new Promise((resolve, reject) => {
+  function detectTemplateDefaults(entryUrl) {
+    return new Promise((resolve) => {
       const fr = $('#extractFrame');
       const sep = entryUrl.includes('?') ? '&' : '?';
       let done = false;
-      const timer = setTimeout(() => finish(), 6500);
-
-      function finish() {
+      const finish = () => {
         if (done) return;
         done = true;
-        clearTimeout(timer);
+        clearTimeout(tm);
         try {
           const doc = fr.contentDocument;
-          if (!doc || !doc.body) return reject(new Error('تعذّرت قراءة القالب'));
-          resolve(extractFromDocument(doc));
-        } catch (e) {
-          reject(e);
-        }
-      }
+          if (!doc || !doc.body) return resolve();
 
-      function poll() {
+          // 1) البحث عن الأسماء عبر المعرفات الكلاسيكية
+          const g = doc.querySelector('#gateGroom, #heroGroom, #groomName, [data-field="firstName"], .groom-name');
+          const b = doc.querySelector('#gateBride, #heroBride, #brideName, [data-field="secondName"], .bride-name');
+          if (g && g.textContent.trim()) detected.firstName = g.textContent.trim();
+          if (b && b.textContent.trim() && b !== g) detected.secondName = b.textContent.trim();
+
+          // 2) البحث العالمي عن حاويات الأسماء (مثل w1-splash-names, w1-portrait-names, w1-hero-couple-names, إلخ)
+          const pairContainers = doc.querySelectorAll('[class*="names"]');
+          pairContainers.forEach((box) => {
+            const spans = [...box.querySelectorAll(':scope > .name, :scope > span.name')];
+            if (spans.length >= 2) {
+              const a = spans[0].textContent.trim();
+              const c = spans[1].textContent.trim();
+              if (!a || !c) return;
+              if (isAr(a) && !detected.firstName) {
+                detected.firstName = a;
+                detected.secondName = c;
+              } else if (isEn(a) && !detected.engFirst) {
+                detected.engFirst = a;
+                detected.engSecond = c;
+              }
+            }
+          });
+
+          // 3) البحث عن الاسم الإنجليزي المفرد إن لم يُكتشف بعد
+          if (!detected.engFirst) {
+            const en = doc.querySelector('#heroRoman, .hero__roman, .couple-en, [data-field="englishNames"]');
+            if (en && en.textContent.trim()) {
+              const parts = en.textContent.trim().split(/\s*(?:&|and|\/)\s*/i);
+              detected.engFirst = (parts[0] || '').trim();
+              detected.engSecond = (parts[1] || '').trim();
+            }
+          }
+
+          // 4) بديل أخير: استخراج الأسماء من <title> أو .nv-bi-ar
+          if (!detected.firstName) {
+            const bi = doc.querySelector('.nv-bi-ar, [class*="invite-names"]');
+            const raw = (bi && bi.textContent) || doc.title || '';
+            const tm = raw.replace(/دعوة\s*(زفاف|خطوبة|حنة|تخرج|ميلاد)?/g, '').trim().split(/\s*(?:&|و|and)\s*/i).filter(Boolean);
+            if (tm[0] && isAr(tm[0])) detected.firstName = tm[0].trim();
+            if (tm[1] && isAr(tm[1]) && !detected.secondName) detected.secondName = tm[1].trim();
+          }
+
+          // 5) المكان والعنوان والتاريخ
+          const vEl = doc.querySelector('[class*="venue-name"], [id*="venueName"], [id*="hallName"], .venue__name, .hall-name');
+          const aEl = doc.querySelector('[class*="venue-address"], [id*="venueAddress"], .venue__address');
+          const dtEl = doc.querySelector('[class*="venue-time"], #gateDate, #heroDate, .event-date, [id*="Date"]');
+          const fdEl = doc.querySelector('[class*="closing-foot"]');
+          if (vEl && vEl.textContent.trim()) detected.venueName = vEl.textContent.trim();
+          if (aEl && aEl.textContent.trim()) detected.venueAddress = aEl.textContent.trim();
+          if (dtEl && dtEl.textContent.trim()) detected.dateText = dtEl.textContent.trim();
+          if (fdEl && fdEl.textContent.trim()) detected.footDateText = fdEl.textContent.trim();
+
+          // 6) برنامج الحفل (يشمل قوالب Next مثل w1-tl-item والقوالب الكلاسيكية)
+          const rows = doc.querySelectorAll('[class*="tl-item"], .timeline__item, .schedule__item, .program-item, .prog-item, #programList > li, .timeline > li');
+          if (rows.length) {
+            const found = [];
+            rows.forEach((r) => {
+              const tEl = r.querySelector('[class*="tl-time"], .timeline__time, .schedule__time, .program-time, .prog-time, time, .time, [data-time]');
+              const lEl = r.querySelector('[class*="tl-event"], .timeline__title, .timeline__label, .schedule__title, .program-label, .prog-title, .title, h3, h4, p, [data-label]');
+              const time = tEl ? tEl.textContent.trim() : '';
+              const label = lEl ? lEl.textContent.trim() : '';
+              if (time || label) found.push({ time, label });
+            });
+            if (found.length) {
+              detected.schedule = found.map((x) => ({ ...x }));
+              scheduleItems = found;
+            }
+          }
+        } catch (_) {}
+        resolve();
+      };
+      const poll = () => {
         if (done) return;
         try {
-          const w = fr.contentWindow;
-          const d = fr.contentDocument;
-          if (d && d.readyState !== 'loading' && w && w.__invitoReady) {
-            setTimeout(finish, 120);
+          const w = fr.contentWindow, d = fr.contentDocument;
+          if (d && d.readyState !== 'loading' && w && w.__invitoReady && d.querySelector('[class*="names"], #gateGroom, #heroGroom')) {
+            setTimeout(finish, 180);
             return;
           }
         } catch (_) {}
-        setTimeout(poll, 60);
-      }
-
-      fr.onload = () => {
-        setTimeout(() => {
-          if (!done) {
-            try {
-              const w = fr.contentWindow;
-              if (w && w.__invitoReady) finish();
-            } catch (_) {}
-          }
-        }, 180);
+        setTimeout(poll, 90);
       };
+      const tm = setTimeout(finish, 5500);
+      fr.onload = () => setTimeout(poll, 120);
       fr.src = entryUrl + sep + 'preview=extract_raw';
-      setTimeout(poll, 120);
+      setTimeout(poll, 200);
     });
   }
 
-  function updateCount() {
-    if (!curated) return;
-    const ov = SevoraFields.toOverrides(curated, formState);
-    const n = Object.keys(ov.texts).length;
-    $('#chgCnt').textContent = n ? `تم تعديل ${n} حقل` : 'لم تتغيّر نصوص بعد';
+  function updateEnglishPreview() {
+    const e1 = $('#fEngFirst').value.trim();
+    const e2 = $('#fEngSecond').value.trim();
+    const combined = [e1, e2].filter(Boolean).join(' & ');
+    $('#enPreview').textContent = combined;
+    $('#enPreviewWrap').classList.toggle('hidden', !combined);
   }
+  $('#fEngFirst').oninput = updateEnglishPreview;
+  $('#fEngSecond').oninput = updateEnglishPreview;
 
-  function fieldHTML(id, label, value, hint, disabled) {
-    return `<div class="fg" data-field="${id}">
-      <label for="sv_${id}">${esc(label)}</label>
-      <input id="sv_${id}" data-sv="${id}" value="${esc(value || '')}" ${disabled ? 'disabled' : ''} autocomplete="off">
-      <small>${esc(hint || '')}</small>
-    </div>`;
+  function renderSchedule() {
+    const box = $('#schedList');
+    if (!scheduleItems.length) {
+      box.innerHTML = '<div style="text-align:center;color:var(--muted);padding:12px;font-size:13px">لا توجد فقرات بعد — اضغط الزر أدناه لإضافة فقرة.</div>';
+      return;
+    }
+    box.innerHTML = scheduleItems.map((it, idx) => `
+      <div class="fx-sched-row" data-idx="${idx}">
+        <input type="text" class="fx-time-in" data-k="time" value="${esc(it.time)}" placeholder="الوقت (مثلاً 7:30 م)">
+        <input type="text" class="fx-label-in" data-k="label" value="${esc(it.label)}" placeholder="الكلام أو الفقرة">
+        <button type="button" class="fx-sched-del" data-del="${idx}" title="حذف">✕</button>
+      </div>
+    `).join('');
   }
+  $('#schedList').oninput = (e) => {
+    const row = e.target.closest('.fx-sched-row');
+    if (!row) return;
+    const idx = Number(row.dataset.idx);
+    const k = e.target.dataset.k;
+    if (scheduleItems[idx] && k) scheduleItems[idx][k] = e.target.value;
+  };
+  $('#schedList').onclick = (e) => {
+    const btn = e.target.closest('[data-del]');
+    if (!btn) return;
+    scheduleItems.splice(Number(btn.dataset.del), 1);
+    renderSchedule();
+  };
+  $('#btnAddSched').onclick = () => {
+    scheduleItems.push({ time: '', label: '' });
+    renderSchedule();
+    const last = $('#schedList').lastElementChild;
+    if (last) last.querySelector('input').focus();
+  };
 
-  function renderFields() {
-    const adminTexts = (tplObj && tplObj.texts) || {};
-    curated = SevoraFields.build(extractedTexts, {
-      texts: adminTexts,
-      eventDate: tplObj && tplObj.eventDate,
-      eventTime: tplObj && tplObj.eventTime
-    });
-    formState.name1 = curated.name1.current;
-    formState.name2 = curated.name2.current;
-    formState.nameEn = curated.nameEn.current;
-    formState.date = curated.dateTime.date || '';
-    formState.time = curated.dateTime.time || '';
-    formState.program = curated.program.map((p) => ({ time: p.time, orig: p.orig, text: p.current }));
-
-    const fn = $('#fixedNote');
-    fn.innerHTML = `<b>${esc(SevoraFields.FIXED_TAP)}</b> — يبقى ثابتاً كما هو في القالب، بلا خانة تعديل.`;
-    fn.classList.remove('hidden');
-
-    const listEl = $('#textList');
-    const progRows = formState.program.map((p, i) =>
-      `<div class="sv-prog"><span class="tm" dir="ltr">${esc(p.time)}</span><input data-prog="${i}" value="${esc(p.text)}" placeholder="اكتب ما يحدث في هذا الوقت"></div>`
-    ).join('');
-
-    listEl.innerHTML = `
-      <div class="sv-cur">
-        ${fieldHTML('name1', 'الاسم الاول ( العريس او الخريج او صاحب المناسبة)', formState.name1, curated.name1.orig ? '' : 'لا يوجد هذا الاسم في القالب', !curated.name1.orig)}
-        ${fieldHTML('name2', 'الاسم الثاني ( العروس او اسم ثاني )', formState.name2, curated.name2.orig ? '' : 'لا يوجد هذا الاسم في القالب', !curated.name2.orig)}
-        ${fieldHTML('nameEn', 'الاسم بالانجليزي للعريس والعروس', formState.nameEn, 'مثال: Ahmed & Sara', !(curated.nameEn.origs[0] || curated.nameEn.composites.length))}
-        <div class="fg sv-wide" data-field="dateTime">
-          <label>التاريخ والوقت</label>
-          <div class="sv-dt">
-            <div><label for="sv_date">التاريخ</label><input type="date" id="sv_date" data-sv="date" value="${esc(formState.date)}"></div>
-            <div><label for="sv_time">الوقت</label><input type="time" id="sv_time" data-sv="time" value="${esc(formState.time)}"></div>
-          </div>
-          <small>يُكتب التاريخ والوقت في الدعوة، ويبدأ العدّ التنازلي تلقائياً من الموعد الذي تختاره.</small>
-        </div>
-        <div class="fg sv-wide" data-field="program">
-          <label>برنامج الحفل</label>
-          <div class="sv-progs">${progRows || '<div class="sv-empty">لا يوجد برنامج زمني في هذا القالب.</div>'}</div>
-        </div>
-      </div>`;
-
-    listEl.oninput = (e) => {
-      const t = e.target;
-      if (t.dataset.sv) {
-        formState[t.dataset.sv] = t.value;
-        const box = t.closest('.fg');
-        if (box) box.classList.toggle('mod', !!t.value.trim());
-      } else if (t.dataset.prog != null) {
-        const i = Number(t.dataset.prog);
-        if (formState.program[i]) formState.program[i].text = t.value;
+  function pad(n) { return String(Math.max(0, Math.floor(n))).padStart(2, '0'); }
+  function startCountdownPreview() {
+    if (cdTimer) clearInterval(cdTimer);
+    const tick = () => {
+      const val = $('#fDateTime').value;
+      if (!val) {
+        $('#cdD').textContent = '00'; $('#cdH').textContent = '00'; $('#cdM').textContent = '00'; $('#cdS').textContent = '00';
+        $('#cdRingMain').textContent = '00:00:00';
+        $('#cdRingDate').textContent = 'اختر التاريخ والوقت بالأعلى';
+        $('#cdRing').style.background = 'conic-gradient(#A78BFA 0deg, #7C4DFF 120deg, rgba(255,255,255,.16) 120deg)';
+        return;
       }
-      updateCount();
+      const target = new Date(val).getTime();
+      if (isNaN(target)) return;
+      const diff = Math.max(0, target - Date.now());
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      $('#cdD').textContent = pad(d);
+      $('#cdH').textContent = pad(h);
+      $('#cdM').textContent = pad(m);
+      $('#cdS').textContent = pad(s);
+      $('#cdRingMain').textContent = d > 0 ? `${d}d ${pad(h)}:${pad(m)}` : `${pad(h)}:${pad(m)}:${pad(s)}`;
+      try {
+        $('#cdRingDate').textContent = new Date(target).toLocaleDateString('ar-IQ', { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+      } catch (_) {}
+      const deg = Math.min(360, ((60 - s) / 60) * 360);
+      $('#cdRing').style.background = `conic-gradient(#A78BFA 0deg, #7C4DFF ${deg * 0.6}deg, #E879F9 ${deg}deg, rgba(255,255,255,.14) ${deg}deg)`;
     };
-    updateCount();
+    tick();
+    cdTimer = setInterval(tick, 1000);
   }
+  $('#fDateTime').oninput = startCountdownPreview;
+  $('#fDateTime').onchange = startCountdownPreview;
 
   function collectPayload() {
-    const ov = curated ? SevoraFields.toOverrides(curated, formState) : { texts: {}, eventDate: '', eventTime: '' };
-    const assets = {};
+    const firstName = $('#fFirstName').value.trim();
+    const secondName = $('#fSecondName').value.trim();
+    const englishFirst = $('#fEngFirst').value.trim();
+    const englishSecond = $('#fEngSecond').value.trim();
+    const venueName = $('#fVenue') ? $('#fVenue').value.trim() : '';
+    const venueAddress = $('#fAddress') ? $('#fAddress').value.trim() : '';
+    const eventDateTime = $('#fDateTime').value.trim();
+    const schedule = scheduleItems
+      .map((it) => ({ time: String(it.time || '').trim(), label: String(it.label || '').trim() }))
+      .filter((it) => it.time || it.label);
+
+    const texts = {};
+    const replace = [];
+    if (firstName && detected.firstName && firstName !== detected.firstName) {
+      texts[detected.firstName] = firstName;
+      replace.push({ from: detected.firstName, to: firstName });
+    }
+    if (secondName && detected.secondName && secondName !== detected.secondName) {
+      texts[detected.secondName] = secondName;
+      replace.push({ from: detected.secondName, to: secondName });
+    }
+    const origAr = [detected.firstName, detected.secondName].filter(Boolean).join(' & ');
+    const newAr = [firstName, secondName].filter(Boolean).join(' & ');
+    if (newAr && origAr && newAr !== origAr) {
+      texts[origAr] = newAr;
+      replace.push({ from: origAr, to: newAr });
+    }
+    if (englishFirst && detected.engFirst && englishFirst !== detected.engFirst) {
+      texts[detected.engFirst] = englishFirst;
+      replace.push({ from: detected.engFirst, to: englishFirst });
+    }
+    if (englishSecond && detected.engSecond && englishSecond !== detected.engSecond) {
+      texts[detected.engSecond] = englishSecond;
+      replace.push({ from: detected.engSecond, to: englishSecond });
+    }
+    const origEn = [detected.engFirst, detected.engSecond].filter(Boolean).join(' & ');
+    const newEn = [englishFirst, englishSecond].filter(Boolean).join(' & ');
+    if (newEn && origEn && newEn !== origEn) {
+      texts[origEn] = newEn;
+      replace.push({ from: origEn, to: newEn });
+    }
+    if (venueName && detected.venueName && venueName !== detected.venueName) {
+      texts[detected.venueName] = venueName;
+      replace.push({ from: detected.venueName, to: venueName });
+    }
+    if (venueAddress && detected.venueAddress && venueAddress !== detected.venueAddress) {
+      texts[detected.venueAddress] = venueAddress;
+      replace.push({ from: detected.venueAddress, to: venueAddress });
+    }
+
+    if (eventDateTime) {
+      try {
+        const dt = new Date(eventDateTime);
+        if (!isNaN(dt.getTime())) {
+          const arDate = dt.toLocaleDateString('ar-IQ', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+          const arTime = dt.toLocaleTimeString('ar-IQ', { hour: 'numeric', minute: '2-digit' });
+          if (detected.dateText) texts[detected.dateText] = `${arDate} — الساعة ${arTime}`;
+          if (detected.footDateText) texts[detected.footDateText] = dt.toLocaleDateString('ar-IQ', { year: 'numeric', month: 'long', day: 'numeric' });
+        }
+      } catch (_) {}
+    }
+
+    // ربط فقرات برنامج الحفل المعدّلة بالنصوص الأصلية داخل القالب
+    detected.schedule.forEach((orig, idx) => {
+      const cur = schedule[idx];
+      if (!cur) return;
+      if (orig.time && cur.time && orig.time !== cur.time) texts[orig.time] = cur.time;
+      if (orig.label && cur.label && orig.label !== cur.label) texts[orig.label] = cur.label;
+    });
+
+    // دمج تعديلات شات الذكاء الاصطناعي المحفوظة (لا تُحذف إلا إذا حذفها الزبون)
+    let aiEdits = null;
+    try {
+      const rawAi = localStorage.getItem('sv_ai_edits_' + tplId);
+      if (rawAi) {
+        const parsed = JSON.parse(rawAi);
+        if (parsed && (parsed.theme || (parsed.texts && parsed.texts.length) || (parsed.images && parsed.images.length))) {
+          aiEdits = parsed;
+          (parsed.texts || []).forEach((t) => {
+            if (t && t.from && t.to) {
+              texts[t.from] = t.to;
+              replace.push({ from: t.from, to: t.to });
+            }
+          });
+        }
+      }
+    } catch (_) {}
+
+    const autoTitle = $('#cName').value.trim() || ([firstName, secondName].filter(Boolean).join(' و ') ? `${tplObj.title || tplId} — ${[firstName, secondName].filter(Boolean).join(' و ')}` : '');
+
     return {
       template: tplId,
-      customerName: $('#cName').value.trim(),
+      customerName: $('#cName').value.trim() || [firstName, secondName].filter(Boolean).join(' و '),
       customerContact: $('#cContact').value.trim(),
-      title: $('#cName').value.trim(),
-      texts: ov.texts,
-      assets,
-      eventDate: ov.eventDate,
-      eventTime: ov.eventTime
+      title: autoTitle,
+      texts,
+      assets: {},
+      replace,
+      structured: { firstName, secondName, englishFirst, englishSecond, venueName, venueAddress, eventDateTime, schedule },
+      ...(aiEdits ? { aiEdits } : {})
     };
   }
 
-  // معاينة التعديلات
-  $('#btnPreview').onclick = () => {
+  function renderAiEditsBox() {
+    const box = $('#aiEditsBox'), sum = $('#aiEditsSummary');
+    if (!box || !sum) return;
+    let ed = null;
+    try { ed = JSON.parse(localStorage.getItem('sv_ai_edits_' + tplId) || 'null'); } catch (_) {}
+    const parts = [];
+    if (ed && ed.theme && ed.theme.main) parts.push(`🎨 اللون: ${ed.theme.name || ed.theme.main}`);
+    if (ed && Array.isArray(ed.texts) && ed.texts.length) parts.push(`✍️ نصوص معدّلة: ${ed.texts.length}`);
+    if (ed && Array.isArray(ed.images) && ed.images.length) parts.push(`🖼️ صور مبدّلة: ${ed.images.length}`);
+    box.classList.toggle('hidden', !parts.length);
+    sum.textContent = parts.join(' · ');
+  }
+  window.addEventListener('sv-ai-edits-changed', renderAiEditsBox);
+  const clrAiBtn = $('#btnClearAiEdits');
+  if (clrAiBtn) {
+    clrAiBtn.onclick = () => {
+      if (!confirm('حذف جميع تعديلات الذكاء الاصطناعي المحفوظة لهذا القالب؟')) return;
+      try { localStorage.removeItem('sv_ai_edits_' + tplId); } catch (_) {}
+      if (window.__svClearAiEdits) window.__svClearAiEdits();
+      renderAiEditsBox();
+      toast('تم حذف تعديلات الذكاء الاصطناعي');
+    };
+  }
+
+  function openPreview() {
     const payload = collectPayload();
     try {
       sessionStorage.setItem('invito_order_preview_' + tplId, JSON.stringify({
         texts: payload.texts,
-        assets: payload.assets,
-        replace: [],
-        eventDate: payload.eventDate,
-        eventTime: payload.eventTime
+        assets: {},
+        replace: payload.replace || [],
+        structured: payload.structured,
+        aiEdits: payload.aiEdits || null
       }));
     } catch (_) {}
     const sep = baseUrl.includes('?') ? '&' : '?';
     $('#prevFrame').src = baseUrl + sep + 'preview=order&t=' + Date.now();
     $('#prevModal').classList.remove('hidden');
-  };
+  }
+  $('#btnPreview').onclick = openPreview;
   $('#prevClose').onclick = () => {
     $('#prevModal').classList.add('hidden');
     $('#prevFrame').src = 'about:blank';
@@ -490,31 +754,28 @@ main{max-width:860px;margin:18px auto 110px;padding:0 14px}
 
   function showSuccess(res, payload) {
     $('#formWrap').classList.add('hidden');
-    $('#actBar').classList.add('hidden');
     $('#doneCode').textContent = '#' + res.id;
     $('#doneBox').classList.remove('hidden');
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
     const s = (siteData && siteData.site) || {};
-    const changed = Object.keys(payload.texts).length + Object.keys(payload.assets).length;
+    const st = payload.structured || {};
     const msg = [
       'مرحباً، طلبت دعوة إلكترونية جديدة وأرغب بإتمام الدفع اليدوي:',
       `• رقم الطلب: #${res.id}`,
       `• القالب: ${tplObj.title || tplId} (${tplId})`,
-      payload.customerName ? `• الاسم: ${payload.customerName}` : '',
-      payload.customerContact ? `• التواصل: ${payload.customerContact}` : '',
-      `• الحقول المعدّلة: ${changed}`
+      st.firstName ? `• الاسم الأول: ${st.firstName}` : '',
+      st.secondName ? `• الاسم الثاني: ${st.secondName}` : '',
+      (st.englishFirst || st.englishSecond) ? `• الإنجليزي: ${[st.englishFirst, st.englishSecond].filter(Boolean).join(' & ')}` : '',
+      st.eventDateTime ? `• الموعد: ${st.eventDateTime.replace('T', ' ')}` : '',
+      payload.customerContact ? `• التواصل: ${payload.customerContact}` : ''
     ].filter(Boolean).join('\n');
 
     const actions = [];
     const wa = String(s.whatsapp || '').replace(/\D/g, '');
-    if (wa) {
-      actions.push(`<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(msg)}">تأكيد الدفع عبر واتساب</a>`);
-    }
-    if (s.instagram) {
-      actions.push(`<a class="btn btn-ig" target="_blank" rel="noopener" href="${esc(s.instagram)}">تواصل عبر إنستغرام</a>`);
-    }
-    actions.push('<a class="btn" href="/templates/">العودة إلى القوالب</a>');
+    if (wa) actions.push(`<a class="btn-fx btn-wa" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(msg)}">تأكيد الدفع عبر واتساب</a>`);
+    if (s.instagram) actions.push(`<a class="btn-fx btn-ig" target="_blank" rel="noopener" href="${esc(s.instagram)}">تواصل عبر إنستغرام</a>`);
+    actions.push('<a class="btn-fx ghost" href="/templates/">العودة إلى القوالب</a>');
     $('#doneActions').innerHTML = actions.join('');
   }
 
@@ -530,16 +791,8 @@ main{max-width:860px;margin:18px auto 110px;padding:0 14px}
       customerName: payload.customerName,
       customerContact: payload.customerContact,
       note: [payload.customerName ? 'الزبون: ' + payload.customerName : '', payload.customerContact ? 'التواصل: ' + payload.customerContact : ''].filter(Boolean).join(' | ') || 'طلب محلي',
-      active: false,
-      paid: false,
-      status: 'pending',
-      source: 'customer',
-      created: Date.now(),
-      texts: payload.texts,
-      assets: payload.assets,
-      replace: [],
-      eventDate: payload.eventDate,
-      eventTime: payload.eventTime
+      active: false, paid: false, status: 'pending', source: 'customer', created: Date.now(),
+      texts: payload.texts, assets: {}, replace: payload.replace || [], structured: payload.structured, aiEdits: payload.aiEdits || null
     };
     try {
       const list = JSON.parse(localStorage.getItem('invito_local_orders') || '[]');
@@ -549,20 +802,24 @@ main{max-width:860px;margin:18px auto 110px;padding:0 14px}
     return { ok: true, id, template: payload.template, title: order.title, status: 'pending' };
   }
 
-  $('#btnSubmit').onclick = async () => {
+  async function submitOrder() {
     const contact = $('#cContact').value.trim();
     if (!contact) {
       toast('يرجى كتابة رقم الواتساب أو حساب الإنستغرام للتواصل');
       $('#cContact').focus();
+      $('#secContact').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    if (!$('#fFirstName').value.trim()) {
+      toast('يرجى كتابة الاسم الأول (العريس أو الخريج أو صاحب المناسبة)');
+      $('#fFirstName').focus();
+      $('#secNames').scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
     const payload = collectPayload();
-    const changedCount = Object.keys(payload.texts).length + Object.keys(payload.assets).length;
-    if (changedCount === 0 && !confirm('لم تغيّر أياً من نصوص القالب — هل تريد إرسال الطلب كما هو؟')) return;
-
     const btn = $('#btnSubmit');
     btn.disabled = true;
-    btn.textContent = 'جارٍ إرسال الطلب…';
+    btn.textContent = 'جارٍ الإرسال…';
     try {
       const r = await fetch('/api/order', {
         method: 'POST',
@@ -571,8 +828,7 @@ main{max-width:860px;margin:18px auto 110px;padding:0 14px}
       });
       const isLocalHost = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
       if (!r.ok && isLocalHost && (r.status === 404 || r.status === 405 || r.status === 501)) {
-        const localRes = saveLocalOrderFallback(payload);
-        showSuccess(localRes, payload);
+        showSuccess(saveLocalOrderFallback(payload), payload);
         return;
       }
       const j = await r.json().catch(() => ({}));
@@ -583,29 +839,20 @@ main{max-width:860px;margin:18px auto 110px;padding:0 14px}
       btn.disabled = false;
       btn.textContent = '✓ طلب الدعوة';
     }
-  };
+  }
+  $('#btnSubmit').onclick = submitOrder;
 
   async function init() {
-    if (!tplId) {
-      showError('لم يُحدَّد القالب المطلوب.');
-      return;
-    }
+    if (!tplId) { showError('لم يُحدَّد القالب المطلوب.'); return; }
     try {
       siteData = await loadSiteData();
       const s = siteData.site || {};
-      const rs = document.documentElement.style;
-      if (s.primaryColor) rs.setProperty('--gold', s.primaryColor);
-      if (s.bgColor) rs.setProperty('--bg', s.bgColor);
-      if (s.inkColor) rs.setProperty('--ink', s.inkColor);
       if (s.favicon) document.querySelector('link[rel=icon]').href = s.favicon;
 
       tplObj = (siteData.templates || []).find((t) => t && t.id === tplId && t.active !== false);
-      if (!tplObj) {
-        showError('القالب المطلوب غير موجود أو غير متاح حالياً.');
-        return;
-      }
+      if (!tplObj) { showError('القالب المطلوب غير موجود أو غير متاح حالياً.'); return; }
 
-      $('#backLink').href = `/templates/${encodeURIComponent(tplId)}/`;
+      $('#backLink').href = '/';
       $('#hdTitle').textContent = `طلب قالب: ${tplObj.title || tplId}`;
       document.title = `طلب ${tplObj.title || tplId} — ${s.name || 'SEVORA'}`;
       const price = tplObj.price || s.price;
@@ -613,31 +860,37 @@ main{max-width:860px;margin:18px auto 110px;padding:0 14px}
         $('#hdPrice').textContent = Number(price).toLocaleString('ar-IQ-u-nu-latn') + ' ' + (s.currency || 'د.ع');
         $('#hdPrice').classList.remove('hidden');
       }
-
       if (tplObj.thumbnail) {
         const th = tplObj.thumbnail.startsWith('http') || tplObj.thumbnail.startsWith('/') ? tplObj.thumbnail : '/' + tplObj.thumbnail;
         $('#tplThumb').style.backgroundImage = `url("${th}")`;
       }
-      $('#tplCat').textContent = tplObj.category || '';
+      $('#tplCat').textContent = tplObj.category || '✨ قالب';
       $('#tplTitle').textContent = tplObj.title || tplId;
-      $('#tplDesc').textContent = tplObj.description || '';
+      $('#tplDesc').textContent = tplObj.description || 'خصص معلومات دعوتك بسهولة وشاهد المعاينة مباشرة';
+
+      // تعيين تاريخ افتراضي بعد 14 يوماً حتى يظهر العدّاد يعمل فوراً!
+      const def = new Date(Date.now() + 14 * 86400000);
+      def.setMinutes(0, 0, 0);
+      const localIso = new Date(def.getTime() - def.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+      $('#fDateTime').value = localIso;
 
       baseUrl = await resolveTemplateEntry(tplId);
-      const ex = await loadAndExtract(baseUrl);
-      extractedTexts = ex.texts;
-      mapLinkOrig = ex.mapHref || '';
+      await detectTemplateDefaults(baseUrl);
 
-      renderFields();
+      renderSchedule();
+      startCountdownPreview();
+      renderAiEditsBox();
+
       $('#loadBox').classList.add('hidden');
       $('#formWrap').classList.remove('hidden');
-      $('#actBar').classList.remove('hidden');
     } catch (e) {
       showError(e.message || 'حدث خطأ أثناء تحميل القالب');
     }
   }
-
   init();
 })();
 </script>
+<script src="/sv-buddy.js" defer></script>
+<script src="/sv-ai-chat.js" defer></script>
 </body>
 </html>
