@@ -82,27 +82,27 @@ function fillContent() {
 /* وردة الجدول الزمني — SVG ثابتة (لا بيانات مستخدم)، بألوان ورد الفيديو وأوراقه الزرقاء */
 const ROSE_SVG = `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <g transform="rotate(-8 32 32)">
-<ellipse cx="14" cy="46" rx="8" ry="3.4" fill="#8e9a86" opacity=".85" transform="rotate(-32 14 46)"/>
-<ellipse cx="50" cy="46" rx="8" ry="3.4" fill="#828a79" opacity=".85" transform="rotate(32 50 46)"/>
-<g stroke="rgba(146,110,102,.32)" stroke-width=".7">
-<g fill="#f6e0db">
+<ellipse cx="14" cy="46" rx="8" ry="3.4" fill="#158983" opacity=".85" transform="rotate(-32 14 46)"/>
+<ellipse cx="50" cy="46" rx="8" ry="3.4" fill="#1f7a72" opacity=".85" transform="rotate(32 50 46)"/>
+<g stroke="rgb(154,90,80,.32)" stroke-width=".7">
+<g fill="#9fd3ca">
 <ellipse cx="32" cy="15" rx="8.5" ry="11.5"/><ellipse cx="32" cy="15" rx="8.5" ry="11.5" transform="rotate(45 32 32)"/>
 <ellipse cx="32" cy="15" rx="8.5" ry="11.5" transform="rotate(90 32 32)"/><ellipse cx="32" cy="15" rx="8.5" ry="11.5" transform="rotate(135 32 32)"/>
 <ellipse cx="32" cy="15" rx="8.5" ry="11.5" transform="rotate(180 32 32)"/><ellipse cx="32" cy="15" rx="8.5" ry="11.5" transform="rotate(225 32 32)"/>
 <ellipse cx="32" cy="15" rx="8.5" ry="11.5" transform="rotate(270 32 32)"/><ellipse cx="32" cy="15" rx="8.5" ry="11.5" transform="rotate(315 32 32)"/>
 </g>
-<g fill="#e5c5bc">
+<g fill="#efc7a6">
 <ellipse cx="32" cy="20.5" rx="6.5" ry="9" transform="rotate(30 32 32)"/><ellipse cx="32" cy="20.5" rx="6.5" ry="9" transform="rotate(90 32 32)"/>
 <ellipse cx="32" cy="20.5" rx="6.5" ry="9" transform="rotate(150 32 32)"/><ellipse cx="32" cy="20.5" rx="6.5" ry="9" transform="rotate(210 32 32)"/>
 <ellipse cx="32" cy="20.5" rx="6.5" ry="9" transform="rotate(270 32 32)"/><ellipse cx="32" cy="20.5" rx="6.5" ry="9" transform="rotate(330 32 32)"/>
 </g>
-<g fill="#dcb0a5">
+<g fill="#3b8881">
 <ellipse cx="32" cy="25" rx="5" ry="7" transform="rotate(60 32 32)"/><ellipse cx="32" cy="25" rx="5" ry="7" transform="rotate(150 32 32)"/>
 <ellipse cx="32" cy="25" rx="5" ry="7" transform="rotate(240 32 32)"/><ellipse cx="32" cy="25" rx="5" ry="7" transform="rotate(330 32 32)"/>
 </g>
 </g>
-<circle cx="32" cy="32" r="7.2" fill="#cf9e93"/>
-<path d="M32 26.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5 4.2 4.2 0 0 1-4.2-4.2 3.2 3.2 0 0 1 3.2-3.2 2.4 2.4 0 0 1 2.4 2.4 1.7 1.7 0 0 1-1.7 1.7" fill="none" stroke="#b08a7e" stroke-width="1.1" stroke-linecap="round"/>
+<circle cx="32" cy="32" r="7.2" fill="#1f7a72"/>
+<path d="M32 26.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5 4.2 4.2 0 0 1-4.2-4.2 3.2 3.2 0 0 1 3.2-3.2 2.4 2.4 0 0 1 2.4 2.4 1.7 1.7 0 0 1-1.7 1.7" fill="none" stroke="#116561" stroke-width="1.1" stroke-linecap="round"/>
 </g></svg>`;
 
 function buildTimeline(items) {

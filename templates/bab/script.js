@@ -105,14 +105,14 @@ function fitCoverNames() {
 
 /* زهرة الجدول الزمني — SVG ثابتة (لا بيانات مستخدم) */
 const BLOOM_SVG = `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<g stroke="rgba(125,86,148,.45)" stroke-width=".8">
-<ellipse cx="32" cy="17" rx="8" ry="12" fill="#c3a1d6"/>
-<ellipse cx="32" cy="17" rx="8" ry="12" fill="#c3a1d6" transform="rotate(72 32 32)"/>
-<ellipse cx="32" cy="17" rx="8" ry="12" fill="#b48fc9" transform="rotate(144 32 32)"/>
-<ellipse cx="32" cy="17" rx="8" ry="12" fill="#c3a1d6" transform="rotate(216 32 32)"/>
-<ellipse cx="32" cy="17" rx="8" ry="12" fill="#b48fc9" transform="rotate(288 32 32)"/>
+<g stroke="rgb(156,63,48,.45)" stroke-width=".8">
+<ellipse cx="32" cy="17" rx="8" ry="12" fill="#f3b8a4"/>
+<ellipse cx="32" cy="17" rx="8" ry="12" fill="#f3b8a4" transform="rotate(72 32 32)"/>
+<ellipse cx="32" cy="17" rx="8" ry="12" fill="#e5a792" transform="rotate(144 32 32)"/>
+<ellipse cx="32" cy="17" rx="8" ry="12" fill="#f3b8a4" transform="rotate(216 32 32)"/>
+<ellipse cx="32" cy="17" rx="8" ry="12" fill="#e5a792" transform="rotate(288 32 32)"/>
 </g>
-<circle cx="32" cy="32" r="6.5" fill="#f0e0b4" stroke="#c9a45c" stroke-width="1"/>
+<circle cx="32" cy="32" r="6.5" fill="#ffe6d2" stroke="#b07a45" stroke-width="1"/>
 </svg>`;
 
 function buildTimeline(items) {
@@ -213,7 +213,7 @@ function startFx() {
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const pl = document.getElementById("petals");
   if (pl && !pl.dataset.on) { pl.dataset.on = "1";
-    const glyphs = ["❀", "✿", "❁", "✽", "❀"]; const colors = ["#c3a1d6", "#b48fc9", "#d8c2e6", "#f0e0b4", "#c3a1d6"];
+    const glyphs = ["❀", "✿", "❁", "✽", "❀"]; const colors = ["#f3b8a4", "#e5a792", "#ffd6c7", "#ffe6d2", "#f3b8a4"];
     for (let i = 0; i < 16; i++) { const s = document.createElement("span"); s.className = "petal"; s.textContent = glyphs[i % glyphs.length];
       s.style.left = Math.random() * 100 + "%"; s.style.color = colors[i % colors.length]; s.style.fontSize = (10 + Math.random() * 15) + "px";
       s.style.animationDuration = (8 + Math.random() * 7) + "s"; s.style.animationDelay = (Math.random() * 8) + "s"; pl.appendChild(s); } }
@@ -254,7 +254,7 @@ function makeCtx() {
 /* التوليف يطلب فتح القناة ثم يجدول الصوت باللحظة نفسها — و`resume` غير
    فوري، فالصوت الأول يُجدوَل على قناة مقفلة ويضيع. هذا سبب ضياع الدقّة
    الأولى حين تسبق فكَّ ترميز ملف الطرقة. ننتظر الفتح ثم نصدر التوليف.
-   (نفس علاج playSfx بـPR #364 — فاتني المسار المُولَّف.) */
+   (نفس علاج playSfx بـPR #95643f — فاتني المسار المُولَّف.) */
 function whenLive(fn) {
   const c = makeCtx(); if (!c) return;
   if (c.state === "running") { fn(); return; }
@@ -411,7 +411,7 @@ function onKnock(e) {
   const dots = document.querySelectorAll(".knocks__dot");
   if (dots[knocks - 1]) dots[knocks - 1].classList.add("is-hit");
   if (knocks >= 3) {
-    /* ⚠️ الأغنية لا تُسلَّم هنا: نداؤها داخل الدقّة الثالثة (#382) كان يُسمعها قبل
+    /* ⚠️ الأغنية لا تُسلَّم هنا: نداؤها داخل الدقّة الثالثة (#c07658) كان يُسمعها قبل
        صرير الباب بثانية ونصف وقبل أن تتحرّك دفّتاه — «الموسيقى تظهر مباشرة» (دعوة
        nwr-dt4h). تُسلَّم من swing عند انتهاء الصرير، والدقّات تكتفي بالتسليح الصامت. */
     setTimeout(openInvite, 280);
@@ -420,7 +420,7 @@ function onKnock(e) {
 
 /* ==================== الأغنية: بعد صرير الباب ====================
    الترتيب: دقّات ← الباب ينفتح بصريره ← الأغنية. تُسلَّم **مرة واحدة** لحظة انتهاء
-   الصرير — والباب ما زال ينفتح (طلب #377: مع الانفتاح لا بعد اكتماله) — وتُقاس من
+   الصرير — والباب ما زال ينفتح (طلب #9f7756: مع الانفتاح لا بعد اكتماله) — وتُقاس من
    لحظة الصرير الفعلية، فتصمد إن رُفض الفيديو أو تعثّر timeupdate أو غاب الفيديو.
    آيفون: أغنية الملف تعزف على قناة القالب التي فتحتها الدقّات، فتنطلق وحدها بالمؤقّت.
    إطار يوتيوب يحتاج إذن لمسة حيّة، وWebKit يحمل إذن اللمسة عبر المؤقّتات ثانيةً واحدة

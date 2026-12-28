@@ -305,19 +305,19 @@ const WEDDING_CONFIG = (typeof window !== "undefined" && window.__INVITE__ && wi
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.globalCompositeOperation = "source-over";
         var g = ctx.createLinearGradient(0, 0, w, h);
-        g.addColorStop(0, "#a9cbdf");
-        g.addColorStop(.5, "#94b9d0");
-        g.addColorStop(1, "#6f9db8");
+        g.addColorStop(0, "#bbc8a6");
+        g.addColorStop(.5, "#a8b894");
+        g.addColorStop(1, "#6a8a5d");
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, w, h);
         /* لمعةٌ مائلة كالتي على الماء */
         var sh = ctx.createLinearGradient(0, h, w, 0);
-        sh.addColorStop(.38, "rgba(255,255,255,0)");
-        sh.addColorStop(.5, "rgba(255,255,255,.3)");
-        sh.addColorStop(.62, "rgba(255,255,255,0)");
+        sh.addColorStop(.38, "rgb(255,255,255,0)");
+        sh.addColorStop(.5, "rgb(255,255,255,.3)");
+        sh.addColorStop(.62, "rgb(255,255,255,0)");
         ctx.fillStyle = sh;
         ctx.fillRect(0, 0, w, h);
-        ctx.fillStyle = "rgba(255,255,255,.72)";
+        ctx.fillStyle = "rgb(255,255,255,.72)";
         ctx.font = "600 " + Math.round(Math.min(w, h) * .3) + "px system-ui, sans-serif";
         ctx.textAlign = "center"; ctx.textBaseline = "middle";
         ctx.fillText("؟", w / 2, h / 2 + 1);
