@@ -210,13 +210,13 @@ function buildSparkles(count) {
 }
 
 /* ---------------- بالونات صاعدة ---------------- */
-const BALLOON_COLORS = ["#a8e6cf", "#ffd3b6", "#d9c2f0", "#aed9ff", "#ffc2d9", "#b5ead7"];
+const BALLOON_COLORS = ["#ffe0a8", "#f2a93b", "#ffe4d4", "#ffd0bd", "#ff9d8a", "#ffe6b4"];
 function balloonSVG(color) {
   return `<svg width="100%" height="100%" viewBox="0 0 60 86" xmlns="http://www.w3.org/2000/svg">
-    <path d="M30 70 Q26 78 30 86" fill="none" stroke="rgba(120,110,150,0.4)" stroke-width="1.2"/>
+    <path d="M30 70 Q26 78 30 86" fill="none" stroke="rgb(122,114,151,0.4)" stroke-width="1.2"/>
     <ellipse cx="30" cy="34" rx="24" ry="30" fill="${color}"/>
     <path d="M30 64 l-5 7 h10 z" fill="${color}"/>
-    <ellipse cx="22" cy="24" rx="6" ry="9" fill="rgba(255,255,255,0.5)"/>
+    <ellipse cx="22" cy="24" rx="6" ry="9" fill="rgb(249,249,249,0.5)"/>
   </svg>`;
 }
 function launchBalloons(count, opts) {
