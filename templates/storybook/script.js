@@ -7,23 +7,23 @@
     groom: "أحمد",
     bride: "مريم",
     date: "2026-12-18T19:00:00",
-    dateText: "يوم الجمعة، ١٨ كانون الأول ٢٠٢٦",
+    dateText: "السبت، 21 تموز ٢٠٢٧",
     timeText: "الساعة السابعة مساءً",
-    heroSub: "يتشرّفان بدعوتكم لمشاركتهما فرحة العمر",
-    verse: "اللّهُمَّ بارِكْ لهُما وبارِكْ عليهِما واجمَعْ بينهُما في خير",
-    invitationText: "بقلوبٍ مفعمة بالفرح، نتشرّف بدعوتكم لمشاركتنا فصلاً جديداً من حكايتنا؛ فبحضوركم تكتمل الصفحة وتزهو الحكاية.",
+    heroSub: "يرجوان حضوركم لتكتمل بهما فرحة هذا اليوم المبارك",
+    verse: "اللّهُمَّ اجمعْ بينهما في خيرٍ وبركة، واملأْ أيامَهما سكينةً ومحبةً",
+    invitationText: "بقلوبٍ تفيض بالسعادة، ندعوكم لحضور ليلة زفافنا ومشاركتنا فرحةَ بدايةِ حياةٍ جديدة. وجودكم بيننا يضفي على هذه الليلة بهاءً لا يُنسى.",
     groomParents: "السيد محمد والسيدة سعاد",
     brideParents: "السيد علي والسيدة ليلى",
-    venueName: "قاعة القصر الأبيض",
-    venueAddr: "بغداد — المنصور",
+    venueName: "قاعة الياسمين",
+    venueAddr: "بغداد — شارع فلسطين",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=Baghdad",
     program: [
-      { time: "٧:٠٠ مساءً", title: "استقبال الضيوف" },
+      { time: "٧:٠٠ مساءً", title: "الترحيب بالضيوف" },
       { time: "٨:٠٠ مساءً", title: "مراسم الزفاف" },
-      { time: "٩:٠٠ مساءً", title: "العشاء والاحتفال" }
+      { time: "٩:٠٠ مساءً", title: "تقديم العشاء" }
     ],
-    notes: ["يُرجى الحضور قبل الموعد بنصف ساعة", "الدعوة خاصة مع التقدير"],
-    closingNote: "حضوركم يزيّن فرحتنا",
+    notes: ["نرجو الحضور قبل الموعد بربع ساعة", "يُفضّل الوصول مبكراً لالترحيب بالضيوف"],
+    closingNote: "امتنانٌ لكم على مشاركتنا هذه الفرحة",
     closingFamilies: "عائلتا أحمد ومريم",
     hashtag: "#أحمد_ومريم",
     contactLabel: "",
@@ -691,7 +691,7 @@
   var hero = byId("hero");
   var fx = byId("heroFx");
   /* ألوان مشبعة تُرى فوق الرقّ الكريمي (الباستيل الفاتح يذوب فيه) */
-  var PALETTE = ["#e2a93a", "#e07a8c", "#5f9fd6", "#a684d9", "#f2c15c", "#d98b93"];
+  var PALETTE = ["#e2bc63", "#7ae0b5", "#5fd6b7", "#84d9c1", "#f2c15c", "#8bd9b9"];
 
   /* ---------- قماش الجسيمات: شرارات + ألعاب نارية ---------- */
   var ctx = fx && fx.getContext ? fx.getContext("2d") : null;
@@ -733,7 +733,7 @@
       var alpha = Math.max(0, Math.min(1, p.life));
       /* هالة دافئة تحت كل شرارة كي تبرز على اللوحة الفاتحة */
       ctx.globalAlpha = alpha * .11;
-      ctx.fillStyle = "#8a5a22";
+      ctx.fillStyle = "#8a723c";
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.size * 2.1, 0, Math.PI * 2);
       ctx.fill();
@@ -1023,23 +1023,23 @@
     var paintFoil = function () {
       var gradient = fctx.createLinearGradient(0, 0, fw, fh);
       gradient.addColorStop(0, "#e9cf9a");
-      gradient.addColorStop(.32, "#c9a55f");
+      gradient.addColorStop(.32, "#c9a95f");
       gradient.addColorStop(.5, "#f3e1b3");
-      gradient.addColorStop(.7, "#c39a55");
+      gradient.addColorStop(.7, "#c3a255");
       gradient.addColorStop(1, "#e6c98f");
       fctx.globalCompositeOperation = "source-over";
       fctx.fillStyle = gradient;
       fctx.fillRect(0, 0, fw, fh);
       for (var i = 0; i < 48; i += 1) {
-        fctx.fillStyle = "rgba(255,250,235," + (.25 + Math.random() * .55) + ")";
+        fctx.fillStyle = "rgba(255, 250, 235," + (.25 + Math.random() * .55) + ")";
         fctx.beginPath();
         fctx.arc(Math.random() * fw, Math.random() * fh, Math.random() * 1.7 + .4, 0, Math.PI * 2);
         fctx.fill();
       }
-      fctx.strokeStyle = "rgba(255,250,235,.55)";
+      fctx.strokeStyle = "rgba(255, 250, 235,.55)";
       fctx.lineWidth = 1;
       fctx.strokeRect(9.5, 9.5, fw - 19, fh - 19);
-      fctx.fillStyle = "rgba(90,60,30,.85)";
+      fctx.fillStyle = "rgba(90, 74, 39,.85)";
       fctx.font = "700 15px Tajawal, sans-serif";
       fctx.textAlign = "center";
       fctx.textBaseline = "middle";
@@ -1061,7 +1061,7 @@
       fctx.lineCap = "round";
       fctx.lineJoin = "round";
       fctx.lineWidth = 34;
-      fctx.strokeStyle = "rgba(0,0,0,1)";
+      fctx.strokeStyle = "rgba(22, 54, 45,1)";
       fctx.beginPath();
       fctx.moveTo(lastPoint ? lastPoint.x : x, lastPoint ? lastPoint.y : y);
       fctx.lineTo(x, y);

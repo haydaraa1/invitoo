@@ -6,11 +6,11 @@
 :root {
   --rz-page: #e9e2d3;
   --rz-card: #f2ecdf;
-  --rz-ink: #3f3b33;
-  --rz-soft: #6d665b;
-  --rz-rust: #96492f;
+  --rz-ink: #1b4338;
+  --rz-soft: #4e6d5e;
+  --rz-rust: #41967b;
   --rz-gold: #b7a06b;
-  --rz-wax: #bb8a70;
+  --rz-wax: #6fbba5;
   /* وحدة قياس الغلاف: عرض إطار الفيديو الظاهر فعلاً (نسبته 0.563) */
   --cu: min(100vw, calc(100svh * 0.563));
   --u: calc(var(--cu) / 100);
@@ -155,9 +155,9 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
   padding: calc(var(--u) * 2.5) calc(var(--u) * 5.4);
   border-radius: 999px;
   background: rgba(252, 249, 242, 0.9);
-  border: 1px solid rgba(151, 134, 102, 0.45);
-  box-shadow: 0 10px 26px rgba(84, 68, 48, 0.24);
-  color: #55493a;
+  border: 1px solid rgba(151, 135, 99, 0.45);
+  box-shadow: 0 10px 26px rgba(74, 60, 30, 0.24);
+  color: #4a3c1e;
   font-size: calc(var(--u) * 3.1);
   font-weight: 500;
   animation-delay: 0.4s;
@@ -203,7 +203,7 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
     height: calc(var(--cu) / 0.563);
     max-height: 94svh;
     border-radius: calc(var(--u) * 2.4);
-    box-shadow: 0 34px 90px rgba(84, 68, 48, 0.4), 0 8px 22px rgba(84, 68, 48, 0.24);
+    box-shadow: 0 34px 90px rgba(74, 60, 30, 0.4), 0 8px 22px rgba(74, 60, 30, 0.24);
   }
   .cover {
     width: var(--cu);
@@ -247,7 +247,7 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
   font-weight: 400;
   font-size: calc(var(--u) * 8.8);
   line-height: 1.32;
-  color: rgb(var(--rz-ink-rgb, 55, 51, 44)); /* #37332c — يتبع لون الزبون إن اختاره (انظر .cover__names) */
+  color: rgb(var(--rz-ink-rgb, 55, 51, 44)); /* #4a3c1e — يتبع لون الزبون إن اختاره (انظر .cover__names) */
   white-space: nowrap;
 }
 .hero__amp {
@@ -283,14 +283,14 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
   margin-top: calc(var(--u) * 4);
   display: flex; flex-direction: column; align-items: center;
   gap: 2px;
-  color: #5f5545;
+  color: #5f553e;
   font-size: calc(var(--u) * 2.7);
   font-weight: 500;
   text-decoration: none;
   padding: calc(var(--u) * 1.5) calc(var(--u) * 3.6);
   border-radius: 999px;
   background: rgba(252, 249, 242, 0.8);
-  border: 1px solid rgba(151, 134, 102, 0.4);
+  border: 1px solid rgba(151, 135, 99, 0.4);
 }
 .hero__scroll svg {
   width: calc(var(--u) * 3.6); height: calc(var(--u) * 3.6);
@@ -326,7 +326,7 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
   margin: 44px 0;
   padding: 40px 28px 36px;
   text-align: center;
-  box-shadow: 0 16px 38px rgba(92, 78, 58, 0.17);
+  box-shadow: 0 16px 38px rgba(92, 81, 58, 0.17);
 }
 .sheet::before, .sheet::after {
   content: "";
@@ -343,7 +343,7 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
 .sheet__kick {
   font-family: "Aref Ruqaa", serif;
   font-size: 23px;
-  color: #4a4438;
+  color: #4a3c1e;
 }
 .sheet__rule { width: 150px; margin: 12px auto 20px; }
 .sheet__rule i { width: 6px; height: 6px; }
@@ -363,7 +363,7 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
   font-family: "Scheherazade New", "Amiri", serif;
   font-size: 21px;
   line-height: 2.15;
-  color: #4a4438;
+  color: #4a3c1e;
 }
 
 /* ============ موعد الفرح: طبقة غبار تُمسح بالإصبع ============ */
@@ -437,7 +437,7 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
 .family__label {
   display: block;
   font-size: 13px; font-weight: 500;
-  color: #8d8271;
+  color: #658d7a;
   margin-bottom: 8px;
 }
 .family__names {
@@ -464,18 +464,18 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
   display: grid; place-items: center;
   font-size: 21px; font-weight: 700;
   color: #fff6ea;
-  text-shadow: 0 1px 1px rgba(80, 42, 24, 0.55), 0 -1px 1px rgba(255, 238, 224, 0.3);
-  background: radial-gradient(circle at 32% 27%, #d5a68e, var(--rz-wax, #bb8a70) 56%, #9e7057);
+  text-shadow: 0 1px 1px rgba(27, 67, 56, 0.55), 0 -1px 1px rgba(245, 255, 251, 0.3);
+  background: radial-gradient(circle at 32% 27%, #8ed5c0, var(--rz-wax, #6fbba5) 56%, #579e89);
   border-radius: 47% 53% 51% 49% / 51% 46% 54% 49%;
   box-shadow:
-    inset 2px 3px 6px rgba(255, 235, 220, 0.5),
-    inset -3px -5px 9px rgba(96, 52, 30, 0.38),
-    0 7px 16px rgba(120, 70, 45, 0.3);
+    inset 2px 3px 6px rgba(244, 255, 250, 0.5),
+    inset -3px -5px 9px rgba(42, 96, 80, 0.38),
+    0 7px 16px rgba(52, 120, 100, 0.3);
 }
 .cd__cell:nth-child(2) .cd__num { border-radius: 52% 48% 47% 53% / 48% 53% 47% 52%; }
 .cd__cell:nth-child(3) .cd__num { border-radius: 49% 51% 54% 46% / 53% 49% 51% 47%; }
 .cd__cell:nth-child(4) .cd__num { border-radius: 53% 47% 49% 51% / 46% 52% 48% 54%; }
-.cd__lbl { font-size: 13px; color: #8d8271; }
+.cd__lbl { font-size: 13px; color: #658d7a; }
 .when__arrived { font-size: 19px; color: var(--rz-rust); font-weight: 700; }
 
 /* برنامج الحفل */
@@ -493,8 +493,8 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
   inset-inline-start: -25.5px; top: 7px;
   width: 11px; height: 11px;
   border-radius: 50% 46% 52% 48%;
-  background: radial-gradient(circle at 34% 30%, #d5a68e, var(--rz-wax, #bb8a70) 60%, #9e7057);
-  box-shadow: 0 0 0 3px var(--rz-card), 0 2px 5px rgba(120, 70, 45, 0.35);
+  background: radial-gradient(circle at 34% 30%, #8ed5c0, var(--rz-wax, #6fbba5) 60%, #579e89);
+  box-shadow: 0 0 0 3px var(--rz-card), 0 2px 5px rgba(52, 120, 100, 0.35);
 }
 .timeline__time {
   display: block;
@@ -525,7 +525,7 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
   border: 1px solid rgba(var(--rz-gold-rgb, 183, 160, 107), 0.55);
   box-shadow:
     inset 0 0 0 3px rgba(252, 249, 242, 0.72),
-    0 9px 22px rgba(92, 78, 58, 0.2);
+    0 9px 22px rgba(92, 81, 58, 0.2);
 }
 .venue__name {
   font-family: "Aref Ruqaa", serif;
@@ -564,7 +564,7 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
 .closing__note {
   font-family: "Amiri", serif;
   font-size: 21px;
-  color: #4a4438;
+  color: #4a3c1e;
 }
 .closing__hashtag {
   font-size: 15px; font-weight: 700;
@@ -572,7 +572,7 @@ button { font: inherit; border: 0; background: none; cursor: pointer; color: inh
   margin-top: 10px;
 }
 .contact { margin-top: 18px; }
-.contact__label { display: block; font-size: 13px; color: #8d8271; margin-bottom: 4px; }
+.contact__label { display: block; font-size: 13px; color: #658d7a; margin-bottom: 4px; }
 .contact__link { margin-top: 8px; padding: 9px 24px; }
 .closing__families {
   font-family: "Aref Ruqaa", serif;
@@ -646,14 +646,14 @@ html.da3wa-intro-on .hero::before {
   transform: translateX(-50%);
   background: url("assets/hero.webp") top center / 100% auto no-repeat;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(180deg, #000 76%, transparent 90%);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #16362d 9%, #16362d 91%, transparent), linear-gradient(180deg, #16362d 76%, transparent 90%);
   -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(180deg, #000 76%, transparent 90%);
+  mask-image: linear-gradient(90deg, transparent, #16362d 9%, #16362d 91%, transparent), linear-gradient(180deg, #16362d 76%, transparent 90%);
   mask-composite: intersect;
 }
 html.da3wa-intro-on .hero__text [data-da3wa-intro] {
   --di-accent: var(--rz-gold);
-  --di-verse-color: #4a4438;
+  --di-verse-color: #4a3c1e;
   --di-font: "Amiri", serif;
   --di-verse-size: clamp(15px, 4.4vw, 19px);
   --di-text-size: clamp(16px, 4.8vw, 20px);

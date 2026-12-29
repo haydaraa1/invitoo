@@ -9,34 +9,34 @@
 
 const WEDDING_CONFIG = (typeof window !== "undefined" && window.__INVITE__ && window.__INVITE__.config) || {
   groom: "آدم",
-  bride: "ميرا",
+  bride: "أمل",
   date: "2026-10-24T19:00:00",
-  dateText: "يوم السبت، ٢٤ تشرين الأول ٢٠٢٦",
+  dateText: "السبت، 18 تموز ٢٠٢٧",
   timeText: "الساعة السابعة مساءً",
-  heroSub: "يتشرّفان بدعوتكم لمشاركتهما فرحة العمر",
-  verse: "وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً",
-  invitationText: "بقلوبٍ مفعمةٍ بالفرح والسرور، نتشرّف بدعوتكم لمشاركتنا أجمل لحظات حياتنا في حفل زفافنا. حضوركم شرفٌ لنا وبهجةٌ تكتمل بها فرحتنا.",
-  groomParents: "نجل السيّد كريم عبد الله و السيّدة هدى",
-  brideParents: "كريمة السيّد سامي حسن و السيّدة رنا",
-  venueName: "جناح الحديقة",
-  venueAddr: "بغداد — المنصور",
+  heroSub: "يتطلّعان إلى مشاركتكم فرحةَ بدايةِ حياةٍ جديدة",
+  verse: "اللّهُمَّ اجعلْ هذا القرانَ مباركاً، وارزقْهما السعادةَ والطمأنينة",
+  invitationText: "يسرّنا أن ندعوكم إلى حفل زفافنا، لنشارككم أجمل لحظات العمر. حضوركم الكريم شرفٌ لنا وزينةٌ لفرحتنا.",
+  groomParents: "نجل السيّد كريم والسيّدة نادية",
+  brideParents: "كريمة السيّد حسن والسيّدة زينب",
+  venueName: "قاعة الأصيل للمناسبات",
+  venueAddr: "بغداد — اليرموك",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=Baghdad",
   program: [
-    { time: "٧:٠٠ مساءً", title: "استقبال الضيوف" },
-    { time: "٨:٠٠ مساءً", title: "بدء الحفل" },
-    { time: "٩:٣٠ مساءً", title: "العشاء" },
-    { time: "١٠:٣٠ مساءً", title: "السهرة" },
+    { time: "٧:٠٠ مساءً", title: "الترحيب بالضيوف" },
+    { time: "٨:٠٠ مساءً", title: "مراسم الزفاف" },
+    { time: "٩:٣٠ مساءً", title: "تقديم العشاء" },
+    { time: "١٠:٣٠ مساءً", title: "الأفراح والسمر" },
   ],
   notes: [
-    "يُرجى الحضور قبل الموعد بنصف ساعة",
-    "نتشرّف بحضوركم بأبهى حلّة",
+    "نرجو إبلاغنا في حال تعذّر الحضور",
+    "أبهى الحلل تليق بهذه المناسبة",
   ],
-  closingNote: "حضوركم يزيّن فرحتنا ويُكمل بهجتنا",
-  hashtag: "#آدم_وميرا",
+  closingNote: "شكراً لكونكم جزءاً من هذه الليلة",
+  hashtag: "#آدم_وأمل",
   contactLabel: "",
   contactName: "أبو آدم",
   contactPhone: "+9647700000000",
-  closingFamilies: "عائلة عبد الله  &  عائلة حسن",
+  closingFamilies: "عائلة فارس  &  عائلة رشيد",
   images: {},
 };
 
@@ -59,7 +59,7 @@ function fitText(el) {
 /* العبارات الجاهزة التي يبدأ بها كل محرر (src/lib/content/starter.ts) — ليست
    كتابة زبون، فلا تحلّ محلّ عبارة القالب */
 const STARTER_SUBS = new Set([
-  "يتشرّفان بدعوتكم لمشاركتهما فرحة العمر",
+  "يتطلّعان إلى مشاركتكم فرحةَ بدايةِ حياةٍ جديدة",
   "يتشرّفان بدعوتكم لمشاركتهما فرحة الخطوبة",
   "بە شانازیەوە بانگهێشتتان دەکەن بۆ هاوبەشی لە خۆشی تەمەنیان",
   "بە شانازیەوە بانگهێشتتان دەکەن بۆ هاوبەشی لە خۆشی دەستگیرانیەکەیان",
@@ -262,37 +262,37 @@ function setupWipe() {
     /* ورق شفّاف (vellum) فوق الورقة: كريمي دافئ لا رمادي — الرمادي يُقرأ
        كوسخٍ ويخرج عن لوحة القالب. بقع فاتحة غالبة + لمسات بيج خفيفة جداً
        + ذرّات ذهب، ثم ڤنييت وحدّ رفيع كي يُقرأ كطبقة مستقلة فوق الورق. */
-    ctx.fillStyle = "#ece5d4";
+    ctx.fillStyle = "#e4ece9";
     ctx.fillRect(0, 0, w, h);
     for (let i = 0; i < 74; i += 1) {
       const x = Math.random() * w, y = Math.random() * h, r = 14 + Math.random() * 52;
       const g = ctx.createRadialGradient(x, y, 0, x, y, r);
       const light = Math.random() > 0.3;
-      /* الطرف الشفّاف يحمل نفس اللون لا الأسود: التدرّج إلى rgba(0,0,0,0)
+      /* الطرف الشفّاف يحمل نفس اللون لا الأسود: التدرّج إلى rgba(22, 54, 45,0)
          يُنتقل عبر الرمادي فتظهر هالات رمادية تُفسد اللوحة الكريمية */
-      g.addColorStop(0, light ? "rgba(255,253,247,0.55)" : "rgba(196,183,159,0.16)");
-      g.addColorStop(1, light ? "rgba(255,253,247,0)" : "rgba(196,183,159,0)");
+      g.addColorStop(0, light ? "rgba(255, 253, 247,0.55)" : "rgba(141, 196, 170,0.16)");
+      g.addColorStop(1, light ? "rgba(255, 253, 247,0)" : "rgba(141, 196, 170,0)");
       ctx.fillStyle = g;
       ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
     }
     for (let i = 0; i < 700; i += 1) {
-      ctx.fillStyle = Math.random() > 0.42 ? "rgba(255,255,252,0.3)" : "rgba(150,138,116,0.1)";
+      ctx.fillStyle = Math.random() > 0.42 ? "rgba(255, 255, 252,0.3)" : "rgba(150, 134, 98,0.1)";
       ctx.fillRect(Math.random() * w, Math.random() * h, 1.1, 1.1);
     }
     for (let i = 0; i < 30; i += 1) {   /* ذرّات ذهب متفرّقة */
-      ctx.fillStyle = "rgba(183,160,107,0.42)";
+      ctx.fillStyle = "rgba(183, 160, 107,0.42)";
       ctx.beginPath();
       ctx.arc(Math.random() * w, Math.random() * h, 0.7 + Math.random() * 0.9, 0, Math.PI * 2);
       ctx.fill();
     }
     /* ڤنييت دافئ: الحواف أغمق قليلاً فتبدو الطبقة ملقاة فوق الورق */
     const vg = ctx.createLinearGradient(0, 0, 0, h);
-    vg.addColorStop(0, "rgba(168,154,128,0.18)");
-    vg.addColorStop(0.5, "rgba(168,154,128,0)");
-    vg.addColorStop(1, "rgba(168,154,128,0.16)");
+    vg.addColorStop(0, "rgba(168, 150, 110,0.18)");
+    vg.addColorStop(0.5, "rgba(168, 150, 110,0)");
+    vg.addColorStop(1, "rgba(168, 150, 110,0.16)");
     ctx.fillStyle = vg;
     ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = "rgba(150,73,47,0.2)";
+    ctx.strokeStyle = "rgba(65, 150, 123,0.2)";
     ctx.lineWidth = 1;
     ctx.strokeRect(0.5, 0.5, w - 1, h - 1);
 
@@ -304,9 +304,9 @@ function setupWipe() {
   function erase(x, y) {
     ctx.globalCompositeOperation = "destination-out";
     const g = ctx.createRadialGradient(x, y, 0, x, y, R);
-    g.addColorStop(0, "rgba(0,0,0,1)");
-    g.addColorStop(0.65, "rgba(0,0,0,0.92)");
-    g.addColorStop(1, "rgba(0,0,0,0)");
+    g.addColorStop(0, "rgba(22, 54, 45,1)");
+    g.addColorStop(0.65, "rgba(22, 54, 45,0.92)");
+    g.addColorStop(1, "rgba(22, 54, 45,0)");
     ctx.fillStyle = g;
     ctx.beginPath(); ctx.arc(x, y, R, 0, Math.PI * 2); ctx.fill();
     if (!cells) return;
@@ -419,7 +419,7 @@ function startPetals(count) {
   if (!layer || layer.dataset.on) return;
   layer.dataset.on = "1";
   const glyphs = ["❀", "✿", "❁", "·"];
-  const colors = ["#d9b2a5", "#c9967f", "#e6cdb8", "#b7a06b"];
+  const colors = ["#9cd9c6", "#7fc9b3", "#e6cdb8", "#b7a06b"];
   for (let i = 0; i < count; i++) {
     const s = document.createElement("span");
     s.className = "petal";

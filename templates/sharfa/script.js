@@ -259,7 +259,7 @@ window.__da3waMusicManualStart = true;
     ctx.beginPath(); ctx.moveTo(0, -p.r);
     ctx.bezierCurveTo(p.r * 0.72, -p.r * 0.55, p.r * 0.62, p.r * 0.5, 0, p.r);
     ctx.bezierCurveTo(-p.r * 0.62, p.r * 0.5, -p.r * 0.72, -p.r * 0.55, 0, -p.r);
-    ctx.fillStyle = "#fff9ec"; ctx.shadowColor = "rgba(84,52,18,.34)"; ctx.shadowBlur = 3; ctx.fill(); ctx.restore();
+    ctx.fillStyle = "#fff9ec"; ctx.shadowColor = "rgba(74, 60, 30,.34)"; ctx.shadowBlur = 3; ctx.fill(); ctx.restore();
   }
   function frame() {
     petalsRaf = 0;

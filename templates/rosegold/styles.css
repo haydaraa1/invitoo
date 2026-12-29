@@ -3,17 +3,17 @@
    ============================================================ */
 
 :root {
-  --blush-0: #f3ddd6;   /* خلفية الصفحة */
-  --blush-1: #f8e7e1;   /* أفتح */
-  --blush-2: #efd0c7;   /* أغمق قليلاً */
-  --rose:    #b98a7e;   /* وردي ذهبي */
-  --rose-dp: #9c6b5e;
-  --gold:    #c2a25c;   /* ذهبي */
-  --gold-sf: #d8bd83;   /* ذهبي فاتح */
-  --gold-dp: #9a7c3f;
-  --ink:     #6e4a44;   /* نص بني دافئ */
-  --ink-sf:  #8a635b;   /* نص ثانوي */
-  --line:    rgba(var(--gold-rgb, 194, 162, 92), 0.45);
+  --blush-0: #e9efe7;   /* خلفية الصفحة */
+  --blush-1: #f4f7f1;   /* أفتح */
+  --blush-2: #d7e3d5;   /* أغمق قليلاً */
+  --rose:    #3f7a63;   /* زمردي ناعم */
+  --rose-dp: #1f5947;   /* زمردي عميق */
+  --gold:    #c9a45c;   /* ذهبي شامبانيا */
+  --gold-sf: #e0c68d;   /* ذهبي فاتح */
+  --gold-dp: #9b7634;   /* ذهبي داكن */
+  --ink:     #1b4338;   /* نص أخضر غامق */
+  --ink-sf:  #46695d;   /* نص ثانوي */
+  --line:    rgba(var(--gold-rgb, 201, 164, 92), 0.45);
 
   --font-display: "Aref Ruqaa", serif;
   --font-script:  "Amiri", serif;
@@ -29,8 +29,8 @@ body {
   background-color: var(--blush-0);
   background-image:
     radial-gradient(circle at 50% 0%, var(--blush-1), transparent 55%),
-    radial-gradient(circle at 100% 100%, #f6ddd4, transparent 45%),
-    radial-gradient(circle at 0% 80%, #f1d3ca, transparent 40%);
+    radial-gradient(circle at 100% 100%, #dce9db, transparent 45%),
+    radial-gradient(circle at 0% 80%, #d8e5d6, transparent 40%);
   line-height: 1.85;
   overflow-x: hidden;
 }
@@ -45,7 +45,7 @@ body {
   justify-content: center;
   padding: 24px;
   background:
-    radial-gradient(ellipse at 50% 40%, #fbeee9, var(--blush-0) 95%);
+    radial-gradient(ellipse at 50% 40%, #f3f8f1, var(--blush-0) 95%);
   transition: opacity 1s ease, visibility 1s ease;
 }
 .envelope { transition: opacity 0.8s ease 0.7s, visibility 0s linear 1.5s; }
@@ -60,7 +60,7 @@ body {
   background:
     linear-gradient(135deg, rgba(255,255,255,0.35), transparent 40%),
     var(--blush-1);
-  box-shadow: 0 30px 80px rgba(var(--rose-dp-rgb, 156, 107, 94), 0.28), 0 0 0 8px rgba(var(--gold-rgb, 194, 162, 92), 0.06);
+  box-shadow: 0 30px 80px rgba(var(--rose-dp-rgb, 31, 89, 71), 0.28), 0 0 0 8px rgba(var(--gold-rgb, 201, 164, 92), 0.06);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -95,7 +95,7 @@ body {
 .seal {
   background: none; border: none; cursor: pointer; padding: 0;
   width: clamp(130px, 38vw, 170px);
-  filter: drop-shadow(0 10px 18px rgba(var(--gold-dp-rgb, 154, 124, 63), 0.35));
+  filter: drop-shadow(0 10px 18px rgba(var(--gold-dp-rgb, 155, 118, 52), 0.35));
   transition: transform 0.4s ease, filter 0.4s ease;
   animation: sealPulse 2.6s ease-in-out infinite;
 }
@@ -114,8 +114,8 @@ body {
 .seal__star--bot { font-size: 18px; }
 
 @keyframes sealPulse {
-  0%, 100% { filter: drop-shadow(0 10px 18px rgba(var(--gold-dp-rgb, 154, 124, 63), 0.3)); }
-  50%      { filter: drop-shadow(0 12px 26px rgba(var(--gold-rgb, 194, 162, 92), 0.55)); }
+  0%, 100% { filter: drop-shadow(0 10px 18px rgba(var(--gold-dp-rgb, 155, 118, 52), 0.3)); }
+  50%      { filter: drop-shadow(0 12px 26px rgba(var(--gold-rgb, 201, 164, 92), 0.55)); }
 }
 
 /* ====================== خلفية مخصّصة بحواف متلاشية (اختياري) ====================== */
@@ -169,13 +169,13 @@ body {
 .stage__veil {
   position: absolute; inset: 0; z-index: -1;
   background:
-    linear-gradient(180deg, rgba(var(--blush-0-rgb, 243, 221, 214), 0.25) 0%, rgba(var(--blush-0-rgb, 243, 221, 214), 0.05) 35%, rgba(var(--blush-0-rgb, 243, 221, 214), 0.55) 100%),
+    linear-gradient(180deg, rgba(var(--blush-0-rgb, 233, 239, 231), 0.25) 0%, rgba(var(--blush-0-rgb, 233, 239, 231), 0.05) 35%, rgba(var(--blush-0-rgb, 233, 239, 231), 0.55) 100%),
     radial-gradient(circle at 50% 42%, rgba(255,247,240,0.35), transparent 60%);
 }
 
 .stage__content {
   position: relative; z-index: 2; padding: 54px 30px;
-  background: radial-gradient(ellipse 85% 78% at 50% 50%, rgba(249,233,227,0.82), rgba(249,233,227,0.4) 60%, rgba(249,233,227,0) 78%);
+  background: radial-gradient(ellipse 85% 78% at 50% 50%, rgba(240,247,238,0.82), rgba(240,247,238,0.4) 60%, rgba(240,247,238,0) 78%);
 }
 /* صورة العرسين المؤطّرة في الواجهة */
 .hero-photo {
@@ -188,8 +188,8 @@ body {
   padding: 4px;
   background: linear-gradient(145deg, var(--gold-sf), var(--rose));
   box-shadow:
-    0 0 0 1px rgba(var(--gold-rgb, 194, 162, 92), 0.5),
-    0 14px 34px rgba(var(--rose-dp-rgb, 156, 107, 94), 0.32);
+    0 0 0 1px rgba(var(--gold-rgb, 201, 164, 92), 0.5),
+    0 14px 34px rgba(var(--rose-dp-rgb, 31, 89, 71), 0.32);
 }
 .hero-photo img {
   width: 100%;
@@ -208,19 +208,19 @@ body {
   to   { opacity: 1; transform: scale(1); }
 }
 
-.stage__content .bismillah { color: var(--gold-dp); text-shadow: 0 1px 12px rgba(255,252,248,0.95); }
-.stage__content .hero__kicker { color: var(--rose-dp); letter-spacing: normal; font-size: 15px; margin: 14px 0 6px; text-shadow: 0 1px 10px rgba(255,252,248,0.9); }
-.stage__content .couple { color: #5a3a34; text-shadow: 0 2px 16px rgba(255,252,248,0.98), 0 1px 3px rgba(255,252,248,0.95); }
-.stage__content .hero__sub { text-shadow: 0 1px 10px rgba(255,252,248,0.9); }
+.stage__content .bismillah { color: var(--gold-dp); text-shadow: 0 1px 12px rgba(250,253,248,0.95); }
+.stage__content .hero__kicker { color: var(--rose-dp); letter-spacing: normal; font-size: 15px; margin: 14px 0 6px; text-shadow: 0 1px 10px rgba(250,253,248,0.9); }
+.stage__content .couple { color: #1b4338; text-shadow: 0 2px 16px rgba(250,253,248,0.98), 0 1px 3px rgba(250,253,248,0.95); }
+.stage__content .hero__sub { text-shadow: 0 1px 10px rgba(250,253,248,0.9); }
 .stage__content .hero__date {
   margin-top: 16px; font-family: var(--font-display);
   color: var(--rose-dp); font-size: clamp(15px, 4.2vw, 20px);
-  text-shadow: 0 1px 10px rgba(255,252,248,0.95);
+  text-shadow: 0 1px 10px rgba(250,253,248,0.95);
 }
 .scroll-cue {
   display: inline-flex; flex-direction: column; align-items: center; gap: 4px;
   margin-top: 30px; color: var(--gold-dp);
-  text-shadow: 0 1px 8px rgba(0,0,0,0.45), 0 1px 10px rgba(255,252,248,0.6);
+  text-shadow: 0 1px 8px rgba(0,0,0,0.45), 0 1px 10px rgba(250,253,248,0.6);
 }
 .scroll-cue__text {
   font-family: var(--font-body); font-size: 0.88rem; font-weight: 500; letter-spacing: normal;
@@ -241,7 +241,7 @@ body {
   text-align: center;
   background: var(--blush-0);
   border-radius: 26px 26px 0 0;
-  box-shadow: 0 -20px 50px rgba(var(--rose-dp-rgb, 156, 107, 94), 0.18);
+  box-shadow: 0 -20px 50px rgba(var(--rose-dp-rgb, 31, 89, 71), 0.18);
 }
 
 /* الإطار المقوّس */
@@ -319,7 +319,7 @@ body {
   height: 170px; margin: 0 auto 18px; max-width: 380px;
   border-radius: 16px; border: 1px solid var(--line);
   background:
-    radial-gradient(circle at 50% 40%, #f7e6df, #ecd0c6),
+    radial-gradient(circle at 50% 40%, #e4eee1, #cddfca),
     var(--blush-2);
   background-size: cover; background-position: center;
   display: flex; align-items: center; justify-content: center;
@@ -333,10 +333,10 @@ body {
 .venue__btn {
   display: inline-flex; align-items: center; gap: 9px;
   margin-top: 22px; font-weight: 700; font-size: 15px;
-  color: #5a3a34; text-decoration: none;
+  color: #1b4338; text-decoration: none;
   background: linear-gradient(180deg, var(--gold-sf), var(--gold));
   border-radius: 999px; padding: 12px 28px;
-  box-shadow: 0 8px 20px rgba(var(--gold-rgb, 194, 162, 92), 0.35);
+  box-shadow: 0 8px 20px rgba(var(--gold-rgb, 201, 164, 92), 0.35);
   transition: transform 0.25s ease, filter 0.25s ease;
 }
 .venue__btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
@@ -439,11 +439,11 @@ html.da3wa-intro-on .stage__intro {
   max-width: 400px;
   margin: 0 auto 4px;
   color: var(--ink);
-  text-shadow: 0 1px 10px rgba(255,252,248,0.95), 0 0 2px rgba(255,252,248,0.9);
+  text-shadow: 0 1px 10px rgba(250,253,248,0.95), 0 0 2px rgba(250,253,248,0.9);
 }
 /* أسطر Enter بحقل الآية كما كتبها الزبون — كآية القالب نفسها (.verse__text) */
 html.da3wa-intro-on .stage__intro .da3wa-intro__verse { max-width: 320px; margin-inline: auto; white-space: pre-line; }
-html.da3wa-intro-on .stage__intro .da3wa-intro__fams p { font-weight: 700; color: #5a3a34; }
+html.da3wa-intro-on .stage__intro .da3wa-intro__fams p { font-weight: 700; color: #1b4338; }
 html.da3wa-intro-on .stage__content .hero-photo { width: clamp(78px, 22vw, 120px); margin: 6px auto 0; }
 html.da3wa-intro-on .stage__content .couple {
   display: flex;
