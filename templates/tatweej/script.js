@@ -13,14 +13,14 @@
 
   /* ملفّ القالب الخام (بلا منصّة) يُعرض بهذه البيانات */
   const SAMPLE = {
-    title: "حفل تخرّج سارة أحمد", host: "عائلة الكاظمي", heroSub: "بكل فخرٍ ندعوكم لمشاركتنا فرحة التخرّج",
+    title: "حفل تخرّج سارة أحمد", host: "عائلة الكاظمي", heroSub: "ندعوكم لمشاركتنا ليلةً من الفرح والضحكات",
     verse: "بكالوريوس طب الأسنان — جامعة بغداد",
     invitationText: "بقلوبٍ يملؤها الفخر والامتنان، نتشرّف بدعوتكم لحضور حفل تخرّج ابنتنا سارة.\nحضوركم يزيد فرحتنا فرحة.",
-    date: "2026-12-18T18:00:00", dateText: "يوم الجمعة، ١٨ كانون الأول ٢٠٢٦", timeText: "الساعة السادسة مساءً",
-    venueName: "قاعة الزوراء", venueAddr: "بغداد — المنصور", mapUrl: "",
-    program: [{ time: "٦:٠٠ مساءً", title: "استقبال الضيوف" }, { time: "٧:٠٠ مساءً", title: "كلمة الخرّيجة والتكريم" }, { time: "٨:٠٠ مساءً", title: "العشاء والصور التذكارية" }],
-    notes: ["نتشرّف بحضوركم في الموعد", "حضوركم أجمل هديّة"],
-    closingNote: "بحضوركم تكتمل الفرحة", hashtag: "#تخرّج_سارة",
+    date: "2026-12-18T18:00:00", dateText: "يوم الجمعة، ١٨ كانون الأول ٢٠٢٦", timeText: "الساعة السابعة مساءً",
+    venueName: "قاعة الزوراء", venueAddr: "بغداد — الجادرية", mapUrl: "",
+    program: [{ time: "٦:٠٠ مساءً", title: "استقبال الأحبة" }, { time: "٧:٠٠ مساءً", title: "عقد القران" }, { time: "٨:٠٠ مساءً", title: "وليمة العشاء" }],
+    notes: ["يسعدنا التقاط الصور معكم، شاركونا الذكريات", "حضوركم أثمن من أي هدية"],
+    closingNote: "بوجودكم تكتمل فرحتنا", hashtag: "#تخرّج_سارة",
     contactLabel: "للاستفسار", contactName: "", contactPhone: "", images: {},
   };
   const C = (window.__INVITE__ && window.__INVITE__.config) || SAMPLE;
@@ -135,7 +135,7 @@
     link.textContent = clean(C.contactName) || clean(C.contactPhone);
   } else $("contactBox").hidden = true;
 
-  setText("closingNote", clean(C.closingNote) || "بحضوركم تكتمل الفرحة");
+  setText("closingNote", clean(C.closingNote) || "بوجودكم تكتمل فرحتنا");
   setText("closingHashtag", clean(C.hashtag));
   setText("closingHost", host);
 
@@ -169,7 +169,7 @@
      بقوسٍ وجاذبية وتدور حول مركزها. تتوقّف حين تُخفى الصفحة ولا تعمل مع «تقليل الحركة». */
   const sky = $("skyCanvas"), ctx = sky.getContext("2d");
   const sheet = new Image(); sheet.src = "./assets/caps.webp";
-  const GOLDS = ["#f6e3b4", "#d7b06a", "#f0d9a8", "#b58a44", "#fbf3e4"];
+  const GOLDS = ["#f6e3b4", "#d7b66a", "#f0d9a8", "#b5964f", "#fbf3e4"];
   let W = 0, H = 0, flecks = [], caps = [], sparks = [], frame = 0, last = 0, ambient = false;
   function spawnFleck(p, anywhere) {
     p.x = Math.random() * W; p.y = anywhere ? Math.random() * H : -20 - Math.random() * 90;

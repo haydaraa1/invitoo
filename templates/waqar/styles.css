@@ -9,13 +9,13 @@
 
 :root {
   /* الألوان الأربعة التي تعرضها «ألوان القالب» (hex فقط تُقرأ — color-roles.ts) */
-  --silk: #1f3c2c;
-  --gold: #d8b86a;
+  --silk: #1b4338;
+  --gold: #d8b76a;
   --gold-hi: #f3dea0;
   --ink: #f8f5ec;
   /* مشتقّاتٌ منها — تتبعها تلقائياً */
   --silk-hi: color-mix(in srgb, var(--silk) 80%, #ffffff);
-  --silk-lo: color-mix(in srgb, var(--silk) 60%, #000000);
+  --silk-lo: color-mix(in srgb, var(--silk) 60%, #16362d);
   --ink-soft: color-mix(in srgb, var(--ink) 84%, transparent);
   --ink-faint: color-mix(in srgb, var(--ink) 60%, transparent);
   --gold-line: color-mix(in srgb, var(--gold) 50%, transparent);
@@ -79,7 +79,7 @@ a { color: inherit; }
 .sheen {
   position: absolute; inset: 0;
   -webkit-mask: var(--m-emblem) center / 100% 100% no-repeat; mask: var(--m-emblem) center / 100% 100% no-repeat;
-  background: linear-gradient(112deg, transparent 40%, rgba(255, 244, 205, .9) 50%, transparent 60%) no-repeat;
+  background: linear-gradient(112deg, transparent 40%, rgba(240, 255, 248, .9) 50%, transparent 60%) no-repeat;
   background-size: 260% 100%; background-position: 130% 0;
   opacity: 0; pointer-events: none;
 }
@@ -103,14 +103,14 @@ a { color: inherit; }
   pointer-events: none;
 }
 .gate__emblem { position: relative; width: min(34vw, 136px, 19vh); aspect-ratio: 521 / 773; }
-.gate__emblem img { width: 100%; height: 100%; filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .45)); }
-.gate__title { display: block; width: min(66vw, 268px); margin-top: 12px; filter: drop-shadow(0 2px 10px rgba(0, 0, 0, .35)); }
+.gate__emblem img { width: 100%; height: 100%; filter: drop-shadow(0 8px 18px rgba(22, 54, 45, .45)); }
+.gate__title { display: block; width: min(66vw, 268px); margin-top: 12px; filter: drop-shadow(0 2px 10px rgba(22, 54, 45, .35)); }
 .gate__title img { width: 100%; }
 .gate__emblem, .gate__title { transform-origin: 50% 50%; transition: transform 1.15s cubic-bezier(.6, .02, .2, 1); }
 .gate__title { width: min(42vw, 168px); }
 .gate__names {
   margin: 10px 0 0; font-family: var(--callig); font-weight: 700; font-size: clamp(26px, 8vw, 36px); line-height: 1.6;
-  color: var(--ink); text-shadow: 0 2px 12px rgba(0, 0, 0, .35); transition: opacity .5s ease;
+  color: var(--ink); text-shadow: 0 2px 12px rgba(22, 54, 45, .35); transition: opacity .5s ease;
 }
 .gate.is-shine .gate__names { opacity: 0; }
 .gate__hint {
@@ -146,14 +146,14 @@ body:has(#da3wa-democta) .gate__hint { bottom: calc(max(9vh, 62px) + 80px); }
 .inv p { margin: 0; }
 .inv__title { margin: 0; line-height: 0; }
 .inv__title img { width: min(38vw, 150px); }
-.inv__title .art-shadow { filter: drop-shadow(0 2px 10px rgba(0, 0, 0, .35)); }
+.inv__title .art-shadow { filter: drop-shadow(0 2px 10px rgba(22, 54, 45, .35)); }
 .inv__dua { margin-top: 4px !important; }
 .inv__dua img { width: min(88vw, 360px); }
-.inv__dua .art-shadow, .inv__closing .art-shadow { filter: drop-shadow(0 0 10px var(--glow)) drop-shadow(0 2px 6px rgba(0, 0, 0, .3)); }
+.inv__dua .art-shadow, .inv__closing .art-shadow { filter: drop-shadow(0 0 10px var(--glow)) drop-shadow(0 2px 6px rgba(22, 54, 45, .3)); }
 .inv__verse {
   display: block; max-width: 26ch; text-wrap: balance; white-space: pre-line;
   font-family: var(--callig); font-size: clamp(21px, 6vw, 26px); line-height: 1.8;
-  color: var(--ink); text-shadow: 0 0 14px var(--glow), 0 2px 8px rgba(0, 0, 0, .3);
+  color: var(--ink); text-shadow: 0 0 14px var(--glow), 0 2px 8px rgba(22, 54, 45, .3);
 }
 .inv__body {
   margin-top: 10px !important; max-width: 30ch; text-wrap: balance;
@@ -161,7 +161,7 @@ body:has(#da3wa-democta) .gate__hint { bottom: calc(max(9vh, 62px) + 80px); }
   white-space: pre-line;
 }
 .inv__emblem { position: relative; width: clamp(54px, 16vw, 66px); aspect-ratio: 521 / 773; margin: 12px auto 0; }
-.inv__emblem img { width: 100%; height: 100%; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .45)); }
+.inv__emblem img { width: 100%; height: 100%; filter: drop-shadow(0 6px 14px rgba(22, 54, 45, .45)); }
 .inv__emblem .sheen { animation: sheen 1.3s ease-in-out 3s 1 both, sheenLoop 8s ease-in-out 6s infinite; }
 @keyframes sheenLoop {
   0%, 82% { opacity: 0; background-position: 130% 0; }
@@ -172,7 +172,7 @@ body:has(#da3wa-democta) .gate__hint { bottom: calc(max(9vh, 62px) + 80px); }
 .inv__names { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0 14px; margin-top: 4px; max-width: 100%; }
 .inv__name {
   font-family: var(--callig); font-weight: 700; font-size: clamp(30px, 9.2vw, 42px); line-height: 1.6;
-  color: var(--ink); text-shadow: 0 2px 12px rgba(0, 0, 0, .35);
+  color: var(--ink); text-shadow: 0 2px 12px rgba(22, 54, 45, .35);
   overflow-wrap: anywhere;
 }
 .inv__amp { font-family: var(--callig); font-size: clamp(22px, 6.4vw, 28px); color: var(--gold-hi); text-shadow: 0 0 12px var(--glow); }
@@ -206,7 +206,7 @@ body:has(#da3wa-democta) .gate__hint { bottom: calc(max(9vh, 62px) + 80px); }
   border: 1px solid var(--gold-line); border-radius: 999px;
   background: color-mix(in srgb, var(--silk-lo) 74%, transparent);
   -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, .38), 0 0 18px var(--gold-faint), inset 0 1px 0 rgba(255, 255, 255, .1);
+  box-shadow: 0 10px 28px rgba(22, 54, 45, .38), 0 0 18px var(--gold-faint), inset 0 1px 0 rgba(255, 255, 255, .1);
   color: var(--gold-hi); text-decoration: none;
   opacity: 0; transform: translateY(16px); pointer-events: none;
   transition: opacity .7s ease, transform .8s cubic-bezier(.2, .7, .2, 1);
@@ -279,7 +279,7 @@ body:has(#da3wa-democta) #da3wa-music { bottom: calc(16px + 88px + env(safe-area
 .btn:active { transform: scale(.97); background: rgba(255, 255, 255, .12); }
 
 .closing { padding: 40px 0 12px; }
-.closing__emblem { width: 48px; height: auto; margin: 0 auto 6px; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .4)); }
+.closing__emblem { width: 48px; height: auto; margin: 0 auto 6px; filter: drop-shadow(0 6px 14px rgba(22, 54, 45, .4)); }
 .closing__welcome { margin: 0; }
 .closing__welcome img { width: min(48vw, 190px); }
 .closing__welcome .art-shadow { filter: drop-shadow(0 0 10px var(--glow)); }
