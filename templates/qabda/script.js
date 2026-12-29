@@ -5,8 +5,8 @@
 
 const WEDDING_CONFIG = (typeof window !== "undefined" && window.__INVITE__ && window.__INVITE__.config) || {
   // ===== الأساسيات =====
-  celebrant: "يوسف",                 // اسم المولود
-  groom: "يوسف",                     // نسخة احتياطية للاسم
+  celebrant: "جنى",                 // اسم المولود
+  groom: "جنى",                     // نسخة احتياطية للاسم
   parents: "عائلة العبيدي",
   host: "عائلة العبيدي",
   bride: "عائلة العبيدي",
@@ -23,20 +23,20 @@ const WEDDING_CONFIG = (typeof window !== "undefined" && window.__INVITE__ && wi
   dateText: "يوم السبت، ١٧ تشرين الأول ٢٠٢٦",
   timeText: "الساعة الخامسة عصراً",
 
-  heroSub: "بشرى سارّة",
+  heroSub: "بقلبٍ يمتلئ حمداً وفرحاً، نشارككم بشارة قدوم صغيرنا",
   verse: "أهلاً بأحلى مولود",
 
-  invitationText: "بقلوبٍ تفيض بالحمد والفرح، نزفّ إليكم بشرى قدوم ضيفٍ صغيرٍ ملأ بيتنا نوراً. يسعدنا أن نشارككم هذه الفرحة وندعوكم للدعاء له بالبركة والعمر الطويل.",
+  invitationText: "بقلوبٍ مفعمةٍ بالحمد والسرور، نبشّركم بقدوم مولودٍ جديد أضاء حياتنا. ندعوكم لمشاركتنا فرحة هذه البشارة.",
 
   venueName: "قاعة الندى للمناسبات",
   venueAddr: "بغداد — حي الجادرية",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=Baghdad",
 
   program: [
-    { time: "٥:٠٠ عصراً", title: "استقبال الضيوف" },
+    { time: "٥:٠٠ عصراً", title: "استقبال الأحبة" },
     { time: "٥:٤٥ عصراً", title: "التهنئة والتصوير" },
-    { time: "٦:٣٠ مساءً", title: "قصّ الكيكة" },
-    { time: "٧:٣٠ مساءً", title: "العشاء" },
+    { time: "٦:٣٠ مساءً", title: "وليمة الرقص والسهرة" },
+    { time: "٧:٣٠ مساءً", title: "الرقص والسهرة" },
   ],
 
   notes: [
@@ -45,10 +45,10 @@ const WEDDING_CONFIG = (typeof window !== "undefined" && window.__INVITE__ && wi
     "شاركونا الدعاء للمولود بالصحّة والبركة",
   ],
 
-  closingNote: "بقدومه اكتملت فرحتنا",
-  hashtag: "#أهلاً_يوسف",
+  closingNote: "بوجودكم تكتمل فرحتنا",
+  hashtag: "#أهلاً_جنى",
   contactLabel: "للتواصل والتهنئة",
-  contactName: "أبو يوسف",
+  contactName: "أبو جنى",
   contactPhone: "+9647700000000",
   closingHost: "بدعوة من عائلة العبيدي",
 
@@ -95,8 +95,8 @@ function fillContent() {
   const parents = c.parents || c.host || c.bride;
 
   setText("celebrantName", babyName || null);
-  setText("coverKicker", c.heroSub || "بشرى سارّة");
-  setText("heroKicker", c.heroSub || "بشرى سارّة");
+  setText("coverKicker", c.heroSub || "بقلبٍ يمتلئ حمداً وفرحاً، نشارككم بشارة قدوم صغيرنا");
+  setText("heroKicker", c.heroSub || "بقلبٍ يمتلئ حمداً وفرحاً، نشارككم بشارة قدوم صغيرنا");
   setText("heroGreet", babyName ? `أهلاً بـ ${babyName}` : "");
   setText("heroVerse", c.verse);
   setText("invitationText", c.invitationText);
@@ -217,9 +217,9 @@ function setupFog() {
     ctx.globalCompositeOperation = "source-over";
     ctx.clearRect(0, 0, w, h);
     const g = ctx.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0,   "rgba(253,251,247,.975)");
-    g.addColorStop(0.5, "rgba(247,244,238,.955)");
-    g.addColorStop(1,   "rgba(241,237,230,.975)");
+    g.addColorStop(0,   "rgba(253, 251, 247,.975)");
+    g.addColorStop(0.5, "rgba(247, 244, 238,.955)");
+    g.addColorStop(1,   "rgba(241, 237, 230,.975)");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, w, h);
 
@@ -227,8 +227,8 @@ function setupFog() {
     for (let i = 0; i < 70; i++) {
       const x = Math.random() * w, y = Math.random() * h, rr = 3 + Math.random() * 11;
       const rg = ctx.createRadialGradient(x, y, 0, x, y, rr);
-      rg.addColorStop(0, "rgba(255,255,255,.5)");
-      rg.addColorStop(1, "rgba(255,255,255,0)");
+      rg.addColorStop(0, "rgba(255, 255, 255,.5)");
+      rg.addColorStop(1, "rgba(255, 255, 255,0)");
       ctx.fillStyle = rg;
       ctx.beginPath(); ctx.arc(x, y, rr, 0, 6.2832); ctx.fill();
     }
@@ -238,9 +238,9 @@ function setupFog() {
     const r = Math.max(24, wrap.clientWidth * 0.115);
     ctx.globalCompositeOperation = "destination-out";
     const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-    g.addColorStop(0,   "rgba(0,0,0,1)");
-    g.addColorStop(0.55, "rgba(0,0,0,.9)");
-    g.addColorStop(1,   "rgba(0,0,0,0)");
+    g.addColorStop(0,   "rgba(22, 54, 45,1)");
+    g.addColorStop(0.55, "rgba(22, 54, 45,.9)");
+    g.addColorStop(1,   "rgba(22, 54, 45,0)");
     ctx.fillStyle = g;
     ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill();
   }
@@ -644,7 +644,7 @@ function buildPetals(count) {
   if (reduced()) return;
   const layer = document.getElementById("petals");
   if (!layer || layer.children.length) return;
-  const tints = ["#f4cdb4", "#f7dfa4", "#ffffff", "#dcedf6"];
+  const tints = ["#e0f4ec", "#f7dfa4", "#ffffff", "#eef6f2"];
   for (let i = 0; i < count; i++) {
     const s = document.createElement("span");
     s.className = "petal";

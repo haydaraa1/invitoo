@@ -11,31 +11,31 @@
   --ivory: #fbf9f3;
   --paper: #f6f2ea;
   --stone-100: #f0e8d9;
-  --stone-300: #e1d5bf;
-  --stone-500: #c9b89a;
-  --sand: #ecd9c3;
+  --stone-300: #a2e1c3;
+  --stone-500: #c9b484;
+  --sand: #dfece6;
 
   /* ── المريمي (السياج والأشجار) ── */
-  --sage-200: #d6d8c3;
-  --sage-400: #a3a98c;
-  --sage-600: #7c8466;
-  --sage-800: #52593f;
+  --sage-200: #7a998c;
+  --sage-400: #79a999;
+  --sage-600: #5f8478;
+  --sage-800: #3f5951;
 
   /* ── الأردوازي (أسطح القصر وبدلة العريس) ── */
-  --slate-300: #9ea3ad;
-  --slate-500: #5b616c;
-  --slate-700: #3b414b;
+  --slate-300: #7a998c;
+  --slate-500: #4d6c5d;
+  --slate-700: #1b4338;
 
   /* ── الشمبانيا (زخرفة الواجهة الحجرية) ── */
-  --champ-200: #efe2c0;
-  --champ-500: #b9a06b;
-  --champ-700: #8d7646;
+  --champ-200: #e0efe9;
+  --champ-500: #b9a16b;
+  --champ-700: #8d7746;
 
-  --ink: #3b414b;
-  --ink-soft: #78808a;
+  --ink: #1b4338;
+  --ink-soft: #6e8a7e;
 
-  --shadow: 0 18px 40px -22px rgba(59, 65, 75, .38);
-  --hair: 1px solid rgba(185, 160, 107, .42);
+  --shadow: 0 18px 40px -22px rgba(27, 67, 56, .38);
+  --hair: 1px solid rgba(185, 161, 107, .42);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -69,10 +69,10 @@ body::before {
   pointer-events: none;
   background:
     /* نصف القطر × آخر محطة ≤ ٥٠٪ فلا تُقصّ الهالة عند حافّة الصندوق */
-    radial-gradient(60% 34% at 8% 4%, rgba(var(--sage-400-rgb, 163, 169, 140), 0.3) 0%, rgba(163, 169, 140, 0) 46%),
-    radial-gradient(54% 30% at 94% 16%, rgba(var(--sage-200-rgb, 214, 216, 195), 0.52) 0%, rgba(214, 216, 195, 0) 46%),
-    radial-gradient(58% 32% at 4% 64%, rgba(var(--sage-400-rgb, 163, 169, 140), 0.18) 0%, rgba(163, 169, 140, 0) 46%),
-    radial-gradient(62% 34% at 52% 98%, rgba(var(--sand-rgb, 236, 217, 195), 0.62) 0%, rgba(236, 217, 195, 0) 46%),
+    radial-gradient(60% 34% at 8% 4%, rgba(var(--sage-400-rgb, 163, 169, 140), 0.3) 0%, rgba(121, 169, 153, 0) 46%),
+    radial-gradient(54% 30% at 94% 16%, rgba(var(--sage-200-rgb, 214, 216, 195), 0.52) 0%, rgba(122, 153, 140, 0) 46%),
+    radial-gradient(58% 32% at 4% 64%, rgba(var(--sage-400-rgb, 163, 169, 140), 0.18) 0%, rgba(121, 169, 153, 0) 46%),
+    radial-gradient(62% 34% at 52% 98%, rgba(var(--sand-rgb, 236, 217, 195), 0.62) 0%, rgba(223, 236, 230, 0) 46%),
     linear-gradient(180deg, var(--ivory, #fbf9f3) 0%, var(--paper, #f6f2ea) 40%, #f3eee3 100%);
 }
 
@@ -86,7 +86,7 @@ img, svg { max-width: 100%; }
   inset: 0;
   z-index: 90;
   cursor: pointer;
-  background: #e9e2cf;
+  background: #e1e9e5;
   overflow: hidden;
   -webkit-tap-highlight-color: transparent;
 }
@@ -114,7 +114,7 @@ img, svg { max-width: 100%; }
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(40, 46, 34, .22) 0%, rgba(40, 46, 34, 0) 26%, rgba(40, 46, 34, 0) 52%, rgba(40, 46, 34, .70) 100%);
+  background: linear-gradient(180deg, rgba(22, 54, 45, .22) 0%, rgba(22, 54, 45, 0) 26%, rgba(22, 54, 45, 0) 52%, rgba(22, 54, 45, .70) 100%);
   transition: opacity 1.6s ease;
 }
 #gate.is-playing .gate__veil { opacity: 0; }
@@ -143,7 +143,7 @@ img, svg { max-width: 100%; }
 #gate.is-playing .gate__hint { opacity: 0; pointer-events: none; }
 
 .gate__load { display: grid; justify-items: center; gap: 8px; width: min(240px, 62vw); }
-.gate__load-txt { font-size: .82rem; color: rgba(251, 249, 243, .92); text-shadow: 0 1px 10px rgba(30, 36, 24, .7); }
+.gate__load-txt { font-size: .82rem; color: rgba(251, 249, 243, .92); text-shadow: 0 1px 10px rgba(22, 54, 45, .7); }
 .gate__load-bar {
   display: block;
   width: 100%;
@@ -169,19 +169,19 @@ img, svg { max-width: 100%; }
 #gate.is-ready .gate__hint-ar,
 #gate.is-ready .gate__hint-sub { opacity: 1; }
 
-.gate__hint-orn { width: 148px; filter: drop-shadow(0 2px 6px rgba(30, 36, 24, .5)); }
+.gate__hint-orn { width: 148px; filter: drop-shadow(0 2px 6px rgba(22, 54, 45, .5)); }
 .gate__hint-orn svg { display: block; width: 100%; height: auto; }
 .gate__hint-ar {
   font-family: "Aref Ruqaa", "Amiri", serif;
   font-size: 1.36rem;
   color: #fdfcf8;
-  text-shadow: 0 2px 16px rgba(30, 36, 24, .92), 0 0 40px rgba(30, 36, 24, .6);
+  text-shadow: 0 2px 16px rgba(22, 54, 45, .92), 0 0 40px rgba(22, 54, 45, .6);
   animation: breathe 3.4s ease-in-out infinite;
 }
 .gate__hint-sub {
   font-size: .82rem;
   color: rgba(253, 252, 248, .86);
-  text-shadow: 0 2px 12px rgba(30, 36, 24, .85);
+  text-shadow: 0 2px 12px rgba(22, 54, 45, .85);
 }
 @keyframes breathe { 0%, 100% { opacity: .84; } 50% { opacity: 1; } }
 
@@ -347,15 +347,15 @@ body:not(.locked) #petals { opacity: 1; }
    ════════════════════════════════════════════════════════════ */
 /* ظلّ خفيف تحت الوردة البيضاء يفصلها عن الورق الفاتح */
 .wr__shade { fill: rgba(var(--sage-800-rgb, 82, 89, 63), 0.1); }
-.wr__outer path { fill: url(#gPetal); stroke: rgba(120, 112, 92, .34); stroke-width: .8; stroke-linejoin: round; }
-.wr__inner path { fill: url(#gPetalIn); stroke: rgba(120, 112, 92, .28); stroke-width: .7; stroke-linejoin: round; }
-.wr__heart { fill: #efe2b4; stroke: rgba(150, 130, 80, .35); stroke-width: .6; }
-.wr__dots circle { fill: #cdb56e; }
+.wr__outer path { fill: url(#gPetal); stroke: rgba(120, 107, 79, .34); stroke-width: .8; stroke-linejoin: round; }
+.wr__inner path { fill: url(#gPetalIn); stroke: rgba(120, 107, 79, .28); stroke-width: .7; stroke-linejoin: round; }
+.wr__heart { fill: #efe2b4; stroke: rgba(150, 129, 80, .35); stroke-width: .6; }
+.wr__dots circle { fill: #cdb06e; }
 
 .bud__sepal { fill: url(#gLeaf); }
-.bud__petal { fill: url(#gPetal); stroke: rgba(120, 112, 92, .3); stroke-width: .8; }
+.bud__petal { fill: url(#gPetal); stroke: rgba(120, 107, 79, .3); stroke-width: .8; }
 .bud__petal2 { fill: url(#gPetalIn); opacity: .9; }
-.bud__fold { fill: none; stroke: #b7ab8c; stroke-width: 1.4; opacity: .5; }
+.bud__fold { fill: none; stroke: #b7a478; stroke-width: 1.4; opacity: .5; }
 
 .leaf__blade { fill: url(#gLeaf); stroke: var(--sage-800); stroke-width: .8; stroke-opacity: .4; }
 .leaf__rib { fill: none; stroke: var(--sage-800); stroke-width: 1; opacity: .5; }
@@ -382,7 +382,7 @@ body:not(.locked) #petals { opacity: 1; }
   font-size: clamp(1.5rem, 6.4vw, 2rem);
   line-height: 1.7;
   /* شمبانيا الواجهة الحجرية — العميق أولاً كي يُقرأ على ورق فاتح */
-  background: linear-gradient(180deg, var(--champ-700, #8d7646) 0%, var(--champ-500, #b9a06b) 52%, #dcc79a 100%);
+  background: linear-gradient(180deg, var(--champ-700, #8d7746) 0%, var(--champ-500, #b9a16b) 52%, #dcc591 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -426,7 +426,7 @@ body:not(.locked) #petals { opacity: 1; }
   font-family: "Aref Ruqaa", "Amiri", serif;
   font-size: clamp(1rem, 4.4vw, 1.2rem);
   line-height: 2.1;
-  color: #525430;
+  color: #4a3c1e;
 }
 .invite__rule { display: block; width: 150px; }
 .invite__rule svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -434,7 +434,7 @@ body:not(.locked) #petals { opacity: 1; }
   margin: 0;
   font-size: .95rem;
   line-height: 2.05;
-  color: #484746;
+  color: #1b4338;
   /* أسطر الزبون تُحترم كما كتبها */
   white-space: pre-line;
 }
@@ -529,7 +529,7 @@ body:not(.locked) #petals { opacity: 1; }
   height: 18px;
   border-radius: 4px;
   background: linear-gradient(180deg, var(--champ-200), var(--champ-500));
-  box-shadow: 0 1px 2px rgba(0, 0, 0, .18);
+  box-shadow: 0 1px 2px rgba(22, 54, 45, .18);
 }
 .cal__ring--a { inset-inline-start: 30%; }
 .cal__ring--b { inset-inline-end: 30%; }
@@ -537,7 +537,7 @@ body:not(.locked) #petals { opacity: 1; }
   padding: 16px 12px 10px;
   border-bottom: 1px solid rgba(var(--champ-500-rgb, 185, 160, 107), 0.3);
   border-radius: 26px 26px 0 0;
-  background: linear-gradient(180deg, rgba(var(--sage-200-rgb, 214, 216, 195), 0.45), rgba(214, 216, 195, 0));
+  background: linear-gradient(180deg, rgba(var(--sage-200-rgb, 214, 216, 195), 0.45), rgba(122, 153, 140, 0));
 }
 .cal__month { font-family: "Aref Ruqaa", "Amiri", serif; font-size: 1.22rem; color: var(--slate-700); }
 .cal__grid {
@@ -654,7 +654,7 @@ body:not(.locked) #petals { opacity: 1; }
 .ftn__basin { fill: url(#gStone); stroke: rgba(var(--champ-500-rgb, 185, 160, 107), 0.5); stroke-width: 1; }
 .ftn__water { fill: #d4e2e6; opacity: .9; }
 .ftn__stone { fill: url(#gStone); stroke: rgba(var(--champ-500-rgb, 185, 160, 107), 0.5); stroke-width: 1; }
-.ftn__bowl { fill: #e9e1cf; stroke: rgba(var(--champ-500-rgb, 185, 160, 107), 0.55); stroke-width: 1; }
+.ftn__bowl { fill: #e1e9e5; stroke: rgba(var(--champ-500-rgb, 185, 160, 107), 0.55); stroke-width: 1; }
 .ftn__top { fill: var(--champ-500); }
 .ftn__jets path {
   fill: none;
@@ -874,7 +874,7 @@ body:not(.locked) #petals { opacity: 1; }
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  color: #fff;
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -912,8 +912,8 @@ body:not(.locked) #petals { opacity: 1; }
   place-items: center;
   font-size: 24px;
   line-height: 1;
-  border: 2px solid #fff;
-  box-shadow: 0 6px 16px rgba(120, 90, 70, .3);
+  border: 2px solid #ffffff;
+  box-shadow: 0 6px 16px rgba(70, 120, 106, .3);
   transform: translateX(50%);
   transform-origin: top center;
   animation: hnRing 2.2s ease-in-out infinite;
@@ -956,8 +956,8 @@ body:not(.locked) #petals { opacity: 1; }
   /* الاستدارة قصٌّ احتياطي؛ القناع يذيب الحافّة قبله فلا يُرى حدٌّ قاسٍ.
      نصف القطر (٥٢٪) × آخر محطة (٩٦٪) = ٤٩٫٩٪ ≤ ٥٠٪ فلا تُقصّ الهالة. */
   border-radius: 50%;
-  -webkit-mask-image: radial-gradient(ellipse 52% 52% at 50% 50%, #000 58%, rgba(0, 0, 0, 0) 96%);
-  mask-image: radial-gradient(ellipse 52% 52% at 50% 50%, #000 58%, rgba(0, 0, 0, 0) 96%);
+  -webkit-mask-image: radial-gradient(ellipse 52% 52% at 50% 50%, #16362d 58%, rgba(22, 54, 45, 0) 96%);
+  mask-image: radial-gradient(ellipse 52% 52% at 50% 50%, #16362d 58%, rgba(22, 54, 45, 0) 96%);
 }
 .closing.is-visible .cameo__img { animation: cameoIn 2.4s cubic-bezier(.2, .7, .3, 1) both; }
 @keyframes cameoIn { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: none; } }

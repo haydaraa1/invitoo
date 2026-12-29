@@ -348,7 +348,7 @@
       ctx.globalAlpha = alpha;
       ctx.fillStyle = p.c;
       /* ظلّ خفيف: البتلة البيضاء لا تُرى على ورق فاتح بلا حافّة */
-      ctx.shadowColor = "rgba(82, 89, 63, .45)";
+      ctx.shadowColor = "rgba(63, 89, 81, .45)";
       ctx.shadowBlur = 3;
       ctx.shadowOffsetY = 1;
       /* بتلة: قوسان يلتقيان بطرفين — لا دائرة، فتُقرأ وردةً لا فقاعة */
@@ -690,8 +690,8 @@
     btn.setAttribute("aria-label", "الموسيقى");
     btn.textContent = "🔇";
     btn.style.cssText = "position:fixed;inset-inline-start:16px;bottom:16px;z-index:60;width:50px;height:50px;"
-      + "border-radius:50%;border:none;cursor:pointer;background:rgba(255,255,255,.92);"
-      + "box-shadow:0 8px 22px rgba(0,0,0,.22);font-size:22px;display:grid;place-items:center;line-height:1";
+      + "border-radius:50%;border:none;cursor:pointer;background:rgba(255, 255, 255,.92);"
+      + "box-shadow:0 8px 22px rgba(22, 54, 45,.22);font-size:22px;display:grid;place-items:center;line-height:1";
     document.body.appendChild(btn);
 
     var player, ready = false, gestured = false, audible = false, tries = 0;

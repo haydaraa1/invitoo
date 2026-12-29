@@ -15,7 +15,7 @@ const WEDDING_CONFIG = (typeof window !== "undefined" && window.__INVITE__ && wi
   // تاريخ ووقت الحفلة: YYYY-MM-DDTHH:MM:SS — لازم مستقبلي
   date: "2026-12-18T20:00:00",
   dateText: "يوم الجمعة، ١٨ كانون الأول ٢٠٢٦",
-  timeText: "الساعة الثامنة مساءً",
+  timeText: "الساعة السابعة مساءً",
 
   heroSub: "يسعدنا حضوركم حفلة عيد ميلادها",
 
@@ -32,7 +32,7 @@ const WEDDING_CONFIG = (typeof window !== "undefined" && window.__INVITE__ && wi
 
   // ===== برنامج الحفلة =====
   program: [
-    { time: "٨:٠٠ مساءً", title: "استقبال الضيفات" },
+    { time: "٨:٠٠ مساءً", title: "وصول الضيوف" },
     { time: "٨:٣٠ مساءً", title: "جلسة تصوير وذكريات" },
     { time: "٩:٣٠ مساءً", title: "قطع الكيكة والأمنية" },
     { time: "١٠:٠٠ مساءً", title: "سهرة وأغاني" },

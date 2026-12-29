@@ -5,15 +5,15 @@
    ============================================================ */
 
 :root {
-  --sky:     #7ec4e4;   /* أزرق سماء المشهد */
-  --sky-dp:  #3f88b0;
-  --sky-sf:  #dcedf6;
+  --sky:     #7de4c5;   /* أزرق سماء المشهد */
+  --sky-dp:  #4db093;
+  --sky-sf:  #eef6f2;
   --cream:   #fbf7ef;
-  --gold:    #e0ac33;   /* أصفر الزهرات الصغيرة */
-  --gold-sf: #f9edcd;
-  --petal:   #f4cdb4;
-  --ink:     #2b4756;   /* رمادي أزرق عميق — لا أسود */
-  --ink-sf:  #7d97a6;
+  --gold:    #e0ba62;   /* أصفر الزهرات الصغيرة */
+  --gold-sf: #ebf9f3;
+  --petal:   #e0f4ec;
+  --ink:     #1b4338;   /* رمادي أزرق عميق — لا أسود */
+  --ink-sf:  #77a698;
   --line:    rgba(var(--ink-rgb, 43, 71, 86), 0.13);
 
   --font-display: "Amiri", Georgia, serif;
@@ -41,7 +41,7 @@ body {
 .cover {
   position: fixed; inset: 0; z-index: 60;
   overflow: hidden;
-  background: #cfe6f2;
+  background: #e7f2ed;
   transition: opacity 1s ease, visibility 1s ease;
 }
 .cover.is-open { opacity: 0; visibility: hidden; }
@@ -58,8 +58,8 @@ body {
 .cover__scrim {
   position: absolute; inset: 0; z-index: 2; pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(20,50,66,.34) 0%, rgba(20,50,66,0) 26%),
-    linear-gradient(0deg,   rgba(20,50,66,.46) 0%, rgba(20,50,66,0) 32%);
+    linear-gradient(180deg, rgba(27, 67, 56,.34) 0%, rgba(27, 67, 56,0) 26%),
+    linear-gradient(0deg,   rgba(27, 67, 56,.46) 0%, rgba(27, 67, 56,0) 32%);
 }
 
 .cover__top, .cover__bottom {
@@ -76,17 +76,17 @@ body {
 .cover__kicker {
   font-family: var(--font-display);
   font-size: clamp(17px, 4.8vw, 21px);
-  color: #fff;
+  color: #ffffff;
   /* لا letter-spacing على نصّ عربي — يفكّ اتصال الحروف فتبدو الكلمة مقطّعة.
      المسافة بين الكلمات (word-spacing) آمنة وتعطي التنفّس نفسه. */
   word-spacing: .12em;
-  text-shadow: 0 2px 14px rgba(16,44,58,.5);
+  text-shadow: 0 2px 14px rgba(27, 67, 56,.5);
 }
 
 .cover__cue {
   font-size: clamp(15px, 4.4vw, 17.5px);
-  color: #fff;
-  text-shadow: 0 2px 12px rgba(16,44,58,.55);
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(27, 67, 56,.55);
   transition: opacity .4s ease;
 }
 .cover.is-held .cover__cue { opacity: .45; }
@@ -96,7 +96,7 @@ body {
   width: min(180px, 52vw); height: 2px;
   margin: 14px auto 0;
   border-radius: 2px;
-  background: rgba(255,255,255,.3);
+  background: rgba(255, 255, 255,.3);
   overflow: hidden;
   opacity: 0; transition: opacity .35s ease;
 }
@@ -104,19 +104,19 @@ body {
 .prog__fill {
   display: block; width: 0; height: 100%;
   border-radius: 2px;
-  background: linear-gradient(90deg, #fff, var(--gold));
+  background: linear-gradient(90deg, #ffffff, var(--gold));
   box-shadow: 0 0 10px rgba(var(--gold-rgb, 224, 172, 51), 0.8);
 }
 .prog__fill.is-resetting { transition: width .45s cubic-bezier(.4,0,.2,1); }
 
 .cover__hint {
   margin-top: 12px; font-size: 14px; font-weight: 500; color: #ffeab4;
-  text-shadow: 0 2px 10px rgba(16,44,58,.7);
+  text-shadow: 0 2px 10px rgba(27, 67, 56,.7);
   animation: fadeUp .45s ease both;
 }
 /* أثناء الضغط: نبض خفيف يشدّ الانتباه إلى «استمرّ» بلا إزعاج */
 .cover__hint.is-urgent {
-  color: #fff;
+  color: #ffffff;
   animation: fadeUp .45s ease both, hintPulse 1.5s ease-in-out .45s infinite;
 }
 @keyframes hintPulse {
@@ -128,10 +128,10 @@ body {
   margin-top: 16px;
   font-family: var(--font-display);
   font-size: 16px; color: var(--ink);
-  background: rgba(255,255,255,.92);
+  background: rgba(255, 255, 255,.92);
   border: 0; border-radius: 999px;
   padding: 10px 30px; cursor: pointer;
-  box-shadow: 0 6px 24px rgba(16,44,58,.24);
+  box-shadow: 0 6px 24px rgba(27, 67, 56,.24);
   animation: fadeUp .6s ease both;
 }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
@@ -144,12 +144,12 @@ body {
   touch-action: none;            /* التثبيت لا يتحوّل إلى تمرير */
   user-select: none; -webkit-user-select: none;
 }
-.cover__hit:focus-visible { outline: 2px solid #fff; outline-offset: -6px; }
+.cover__hit:focus-visible { outline: 2px solid #ffffff; outline-offset: -6px; }
 
 /* وميض الاكتمال: المشهد يغمره النور ثم تُفتح البشارة */
 .cover::after {
   content: ""; position: absolute; inset: 0; z-index: 6;
-  background: #fff; opacity: 0; pointer-events: none;
+  background: #ffffff; opacity: 0; pointer-events: none;
 }
 .cover.is-flash::after { animation: flashOut 1.15s ease forwards; }
 @keyframes flashOut { 0% { opacity: 0; } 34% { opacity: .92; } 100% { opacity: 0; } }
@@ -220,8 +220,8 @@ body {
 .heroShot__melt {
   position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(180deg,
-    rgba(251,247,239,0)   0%,
-    rgba(251,247,239,0)   58%,
+    rgba(251, 247, 239,0)   0%,
+    rgba(251, 247, 239,0)   58%,
     rgba(var(--cream-rgb, 251, 247, 239), 0.7)  82%,
     var(--cream)          98%);
 }
@@ -230,9 +230,9 @@ body {
   position: absolute; inset-inline: 0; top: 0; height: 52%;
   pointer-events: none;
   background: linear-gradient(180deg,
-    rgba(255,253,248,.58) 0%,
-    rgba(255,253,248,.26) 48%,
-    rgba(255,253,248,0)   100%);
+    rgba(255, 253, 248,.58) 0%,
+    rgba(255, 253, 248,.26) 48%,
+    rgba(255, 253, 248,0)   100%);
 }
 
 /* اسم المولود في أعلى الصورة */
@@ -318,9 +318,9 @@ body {
 /* ---- بطاقة الشهادة ---- */
 .cert__card {
   position: relative;
-  background: rgba(255,255,255,.72);
+  background: rgba(255, 255, 255,.72);
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-  border: 1px solid rgba(255,255,255,.9);
+  border: 1px solid rgba(255, 255, 255,.9);
   border-radius: 24px;
   padding: 42px 22px 32px;
   box-shadow: 0 14px 44px rgba(var(--ink-rgb, 43, 71, 86), 0.1);
@@ -359,7 +359,7 @@ body {
   position: relative;            /* مرجع طبقة الضباب — بدونه تتمدّد على القسم كلّه */
   width: min(100%, 330px); margin: 0 auto;
   aspect-ratio: 4 / 5; border-radius: 24px; overflow: hidden;
-  border: 7px solid #fff;
+  border: 7px solid #ffffff;
   box-shadow: 0 16px 46px rgba(var(--ink-rgb, 43, 71, 86), 0.16);
   background: var(--sky-sf);
 }
@@ -395,7 +395,7 @@ body {
 .countdown { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
 .cd__cell {
   min-width: 68px; padding: 13px 8px;
-  background: rgba(255,255,255,.72); border: 1px solid rgba(255,255,255,.9);
+  background: rgba(255, 255, 255,.72); border: 1px solid rgba(255, 255, 255,.9);
   border-radius: 16px; box-shadow: 0 6px 20px rgba(var(--ink-rgb, 43, 71, 86), 0.07);
 }
 .cd__num { display: block; font-family: var(--font-display); font-weight: 700; font-size: 25px; color: var(--sky-dp); }
@@ -436,7 +436,7 @@ body {
   height: 190px;
   max-width: 420px;
   margin: 0 auto 18px;
-  border: 5px solid #fff;
+  border: 5px solid #ffffff;
   box-shadow: 0 12px 34px rgba(var(--ink-rgb, 43, 71, 86), 0.16);
 }
 
@@ -444,7 +444,7 @@ body {
 .venue__addr { color: var(--ink-sf); font-size: 14.5px; margin-bottom: 20px; }
 .venue__btn {
   display: inline-block; text-decoration: none;
-  font-size: 15px; color: #fff; background: var(--sky-dp);
+  font-size: 15px; color: #ffffff; background: var(--sky-dp);
   border-radius: 999px; padding: 10px 28px;
   box-shadow: 0 8px 22px rgba(var(--sky-dp-rgb, 63, 136, 176), 0.28);
 }

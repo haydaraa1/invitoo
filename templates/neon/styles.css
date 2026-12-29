@@ -7,22 +7,22 @@
 
 :root {
   /* الليل البنفسجي — مطابق لدرجات الصورة */
-  --void:       #150920;   /* html bg + قاع الذوبان */
-  --violet:     #241035;
-  --violet-hi:  #38184f;
-  --wall-top:   #2c1038;   /* أعلى المشهد = theme-color */
+  --void:       #16362d;   /* html bg + قاع الذوبان */
+  --violet:     #16362d;
+  --violet-hi:  #1b4338;
+  --wall-top:   #16362d;   /* أعلى المشهد = theme-color */
 
   /* النيون الوردي */
-  --neon:      #ff3d8f;
-  --neon-soft: #ff7cb8;
-  --neon-hi:   #ffd3e6;
+  --neon:      #dbfff0;
+  --neon-soft: #dbfff0;
+  --neon-hi:   #f1fff9;
   --neon-ice:  #fff4fa;
 
   /* شرارات الشموع */
   --spark-gold: #ffd98a;
 
   --text:  #f6e8fa;
-  --muted: #cfaede;
+  --muted: #9fdec1;
 
   --radius: 20px;
   --maxw: 620px;
@@ -67,8 +67,8 @@ button { font-family: inherit; }
 /* خلفية العميلة الاختيارية بقناع متلاشي الحواف */
 .cover-bg {
   position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  -webkit-mask-image: radial-gradient(ellipse 82% 76% at 50% 42%, #000 44%, transparent 100%);
-  mask-image: radial-gradient(ellipse 82% 76% at 50% 42%, #000 44%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 82% 76% at 50% 42%, #16362d 44%, transparent 100%);
+  mask-image: radial-gradient(ellipse 82% 76% at 50% 42%, #16362d 44%, transparent 100%);
 }
 .cover-bg .bg-photo {
   width: 100%; height: 100%; object-fit: cover;
@@ -95,8 +95,8 @@ button { font-family: inherit; }
 .dimmer {
   position: absolute; inset: 0;
   background:
-    radial-gradient(ellipse 90% 70% at 50% 38%, rgba(16,5,24,.5), rgba(12,4,20,.68) 70%),
-    rgba(12,4,20,.28);
+    radial-gradient(ellipse 90% 70% at 50% 38%, rgba(22, 54, 45,.5), rgba(22, 54, 45,.68) 70%),
+    rgba(22, 54, 45,.28);
   opacity: .95;
   transition: opacity .6s ease;
 }
@@ -126,8 +126,8 @@ button { font-family: inherit; }
   transform: translate(-50%, -50%) scale(.9);
   border-radius: 50%;
   background: radial-gradient(circle,
-    rgba(255,120,180,0) 26%,
-    rgba(255,92,168,.5) 45%,
+    rgba(219, 255, 240,0) 26%,
+    rgba(219, 255, 240,.5) 45%,
     rgba(var(--neon-rgb, 255, 61, 143), 0.28) 58%,
     transparent 74%);
   mix-blend-mode: screen;
@@ -165,19 +165,19 @@ button { font-family: inherit; }
   letter-spacing: normal;
   color: var(--neon-ice);
   text-shadow:
-    0 0 5px #fff,
-    0 0 12px #ff9ec9,
+    0 0 5px #ffffff,
+    0 0 12px #e1fff2,
     0 0 26px var(--neon),
     0 0 52px var(--neon),
-    0 2px 7px rgba(20,4,18,.85),
-    0 5px 20px rgba(20,4,18,.6);
+    0 2px 7px rgba(22, 54, 45,.85),
+    0 5px 20px rgba(22, 54, 45,.6);
   pointer-events: none;
 }
 .neon-name::before { /* هالة داكنة ضبابية خلف الاسم داخل الحلقة */
   content: "";
   position: absolute; z-index: -1;
   inset: -22% -14%;
-  background: radial-gradient(ellipse at center, rgba(22,7,30,.55), rgba(22,7,30,.28) 58%, transparent 78%);
+  background: radial-gradient(ellipse at center, rgba(22, 54, 45,.55), rgba(22, 54, 45,.28) 58%, transparent 78%);
   filter: blur(12px);
 }
 .neon-name .nn-in { display: block; }
@@ -257,7 +257,7 @@ button { font-family: inherit; }
   top: -30px; left: 50%;
   width: min(96vw, 440px); height: calc(100% + 62px);
   transform: translateX(-50%);
-  background: radial-gradient(ellipse 52% 54% at 50% 46%, rgba(18,6,26,.62), rgba(18,6,26,.32) 62%, transparent 78%);
+  background: radial-gradient(ellipse 52% 54% at 50% 46%, rgba(22, 54, 45,.62), rgba(22, 54, 45,.32) 62%, transparent 78%);
   filter: blur(14px);
 }
 .latin-accent {
@@ -267,14 +267,14 @@ button { font-family: inherit; }
   letter-spacing: .22em;   /* كلمة لاتينية فقط — لا عربية هنا أبداً */
   text-transform: uppercase;
   color: var(--neon-soft);
-  text-shadow: 0 0 10px rgba(var(--neon-rgb, 255, 61, 143), 0.75), 0 1px 6px rgba(16,4,22,.9);
+  text-shadow: 0 0 10px rgba(var(--neon-rgb, 255, 61, 143), 0.75), 0 1px 6px rgba(22, 54, 45,.9);
 }
 .cover-kicker {
   margin: 0;
   font-family: "Lalezar", "Tajawal", sans-serif;
   font-size: clamp(21px, 5.8vw, 28px);
   color: var(--neon-hi);
-  text-shadow: 0 1px 4px rgba(16,4,22,.9), 0 2px 14px rgba(16,4,22,.7), 0 0 22px rgba(255,92,168,.4);
+  text-shadow: 0 1px 4px rgba(22, 54, 45,.9), 0 2px 14px rgba(22, 54, 45,.7), 0 0 22px rgba(219, 255, 240,.4);
 }
 
 /* شارة العمر على الغلاف — صغيرة بلغة النيون نفسها، لا تنافس الاسم داخل الحلقة */
@@ -288,15 +288,15 @@ button { font-family: inherit; }
   line-height: 1.2;
   color: var(--neon-ice);
   text-shadow:
-    0 0 5px #fff,
-    0 0 12px #ff9ec9,
+    0 0 5px #ffffff,
+    0 0 12px #e1fff2,
     0 0 24px var(--neon),
-    0 2px 6px rgba(16,4,22,.85);
+    0 2px 6px rgba(22, 54, 45,.85);
 }
 .cover-age-kicker {
   font-size: 14px;
   color: var(--neon-soft);
-  text-shadow: 0 1px 4px rgba(16,4,22,.9), 0 0 12px rgba(var(--neon-rgb, 255, 61, 143), 0.45);
+  text-shadow: 0 1px 4px rgba(22, 54, 45,.9), 0 0 12px rgba(var(--neon-rgb, 255, 61, 143), 0.45);
 }
 
 .cover-hint {
@@ -307,7 +307,7 @@ button { font-family: inherit; }
   margin: 0;
   font-size: 14.5px;
   color: var(--neon-hi);
-  text-shadow: 0 1px 4px rgba(16,4,22,.95), 0 2px 12px rgba(16,4,22,.75);
+  text-shadow: 0 1px 4px rgba(22, 54, 45,.95), 0 2px 12px rgba(22, 54, 45,.75);
   animation: hintPulse 2.4s ease-in-out infinite;
   pointer-events: none;
 }
@@ -332,7 +332,7 @@ button { font-family: inherit; }
   position: absolute; inset: 0;
   background:
     radial-gradient(110% 60% at 50% -8%, rgba(var(--neon-rgb, 255, 61, 143), 0.14), transparent 58%),
-    radial-gradient(80% 60% at 12% 92%, rgba(90,32,120,.5), transparent 64%),
+    radial-gradient(80% 60% at 12% 92%, rgba(52, 120, 89,.5), transparent 64%),
     radial-gradient(80% 60% at 88% 90%, rgba(var(--violet-hi-rgb, 56, 24, 79), 0.6), transparent 64%),
     linear-gradient(180deg, var(--wall-top) 0%, var(--violet) 45%, var(--void) 100%);
 }
@@ -340,8 +340,8 @@ button { font-family: inherit; }
   content: "";
   position: absolute; inset: 0;
   background:
-    repeating-linear-gradient(108deg, rgba(255,255,255,.02) 0 2px, transparent 2px 6px),
-    repeating-linear-gradient(-12deg, rgba(0,0,0,.045) 0 3px, transparent 3px 9px);
+    repeating-linear-gradient(108deg, rgba(255, 255, 255,.02) 0 2px, transparent 2px 6px),
+    repeating-linear-gradient(-12deg, rgba(22, 54, 45,.045) 0 3px, transparent 3px 9px);
   mix-blend-mode: overlay;
 }
 
@@ -359,10 +359,10 @@ button { font-family: inherit; }
 .orbs span:nth-child(2) { left: 74%; top: 8%;  width: 110px; height: 110px; animation-delay: -3s; animation-duration: 19s; }
 .orbs span:nth-child(3) { left: 82%; top: 46%; width: 170px; height: 170px; animation-delay: -6s; animation-duration: 22s; }
 .orbs span:nth-child(4) { left: 10%; top: 58%; width: 120px; height: 120px; animation-delay: -9s;
-  background: radial-gradient(circle at 40% 35%, rgba(180,110,240,.45), rgba(120,60,190,.16) 55%, transparent 72%); }
+  background: radial-gradient(circle at 40% 35%, rgba(206, 240, 226,.45), rgba(83, 190, 162,.16) 55%, transparent 72%); }
 .orbs span:nth-child(5) { left: 42%; top: 78%; width: 140px; height: 140px; animation-delay: -12s; animation-duration: 18s; }
 .orbs span:nth-child(6) { left: 60%; top: 30%; width: 90px;  height: 90px;  animation-delay: -5s;
-  background: radial-gradient(circle at 40% 35%, rgba(180,110,240,.4), rgba(120,60,190,.14) 55%, transparent 72%); }
+  background: radial-gradient(circle at 40% 35%, rgba(206, 240, 226,.4), rgba(83, 190, 162,.14) 55%, transparent 72%); }
 .orbs span:nth-child(7) { left: 28%; top: 36%; width: 80px;  height: 80px;  animation-delay: -14s; animation-duration: 21s; }
 @keyframes orbDrift {
   from { transform: translate3d(0, 12px, 0) scale(1); opacity: .14; }
@@ -380,14 +380,14 @@ button { font-family: inherit; }
 .hb::before { /* القلب */
   content: "";
   position: absolute; inset: 0 0 auto 0; height: 24px;
-  background: radial-gradient(circle at 35% 30%, var(--neon-hi, #ffd3e6), var(--neon) 62%, #d92878);
+  background: radial-gradient(circle at 35% 30%, var(--neon-hi, #f1fff9), var(--neon) 62%, #5fd99d);
   clip-path: path("M13 24 L2.4 12.8 A6.8 6.8 0 0 1 13 4.4 A6.8 6.8 0 0 1 23.6 12.8 Z");
 }
 .hb::after { /* خيط البالون */
   content: "";
   position: absolute; left: 50%; top: 23px;
   width: 1.5px; height: 24px;
-  background: linear-gradient(180deg, rgba(255,158,201,.75), rgba(255,158,201,0));
+  background: linear-gradient(180deg, rgba(225, 255, 242,.75), rgba(225, 255, 242,0));
 }
 .hb-1 { left: 7%;  top: 32%; animation: hbDrift1 24s ease-in-out infinite alternate; }
 .hb-2 { left: 80%; top: 14%; animation: hbDrift2 29s ease-in-out infinite alternate; opacity: .4; }
@@ -456,7 +456,7 @@ button { font-family: inherit; }
   top: -26px; left: 50%;
   width: min(96vw, 520px); height: calc(100% + 54px);
   transform: translateX(-50%);
-  background: radial-gradient(ellipse 54% 52% at 50% 42%, rgba(16,6,26,.6), rgba(16,6,26,.3) 62%, transparent 80%);
+  background: radial-gradient(ellipse 54% 52% at 50% 42%, rgba(22, 54, 45,.6), rgba(22, 54, 45,.3) 62%, transparent 80%);
   filter: blur(14px);
 }
 
@@ -465,7 +465,7 @@ button { font-family: inherit; }
   font-family: "Lalezar", "Tajawal", sans-serif;
   font-size: clamp(18px, 5vw, 23px);
   color: var(--neon-hi);
-  text-shadow: 0 1px 4px rgba(16,4,22,.9), 0 2px 14px rgba(16,4,22,.7);
+  text-shadow: 0 1px 4px rgba(22, 54, 45,.9), 0 2px 14px rgba(22, 54, 45,.7);
 }
 
 /* صورة صاحبة العيد المؤطّرة بحلقة نيون */
@@ -475,8 +475,8 @@ button { font-family: inherit; }
   margin: 4px auto 16px;
   border-radius: 50%;
   padding: 4px;
-  background: conic-gradient(from 30deg, var(--neon-hi), var(--neon), #b31f66, var(--neon), var(--neon-hi));
-  box-shadow: 0 0 0 1px rgba(255,158,201,.45), 0 0 26px rgba(var(--neon-rgb, 255, 61, 143), 0.5), 0 16px 36px rgba(8,2,14,.6);
+  background: conic-gradient(from 30deg, var(--neon-hi), var(--neon), #4eb381, var(--neon), var(--neon-hi));
+  box-shadow: 0 0 0 1px rgba(225, 255, 242,.45), 0 0 26px rgba(var(--neon-rgb, 255, 61, 143), 0.5), 0 16px 36px rgba(22, 54, 45,.6);
   animation: photoIn .9s var(--ease-lux) both;
 }
 .hero-photo img {
@@ -498,18 +498,18 @@ button { font-family: inherit; }
   line-height: 1.05;
   color: var(--neon-ice);
   text-shadow:
-    0 0 6px #fff,
-    0 0 16px #ff9ec9,
+    0 0 6px #ffffff,
+    0 0 16px #e1fff2,
     0 0 34px var(--neon),
     0 0 64px var(--neon),
-    0 3px 8px rgba(16,4,22,.85);
+    0 3px 8px rgba(22, 54, 45,.85);
 }
 .age-kicker {
   margin-top: 2px;
   font-family: "Lalezar", "Tajawal", sans-serif;
   font-size: clamp(17px, 4.8vw, 22px);
   color: var(--neon-soft);
-  text-shadow: 0 1px 4px rgba(16,4,22,.9), 0 0 16px rgba(var(--neon-rgb, 255, 61, 143), 0.45);
+  text-shadow: 0 1px 4px rgba(22, 54, 45,.9), 0 0 16px rgba(var(--neon-rgb, 255, 61, 143), 0.45);
 }
 
 .hero-sub {
@@ -517,14 +517,14 @@ button { font-family: inherit; }
   font-size: clamp(15px, 4.2vw, 18px);
   color: var(--text);
   opacity: .95;
-  text-shadow: 0 1px 8px rgba(16,4,22,.7);
+  text-shadow: 0 1px 8px rgba(22, 54, 45,.7);
 }
 .hero-date {
   margin: 12px 0 0;
   font-family: "Lalezar", "Tajawal", sans-serif;
   font-size: clamp(16px, 4.6vw, 21px);
   color: var(--neon-hi);
-  text-shadow: 0 1px 8px rgba(16,4,22,.7), 0 0 18px rgba(255,92,168,.35);
+  text-shadow: 0 1px 8px rgba(22, 54, 45,.7), 0 0 18px rgba(219, 255, 240,.35);
 }
 .scroll-cue {
   display: flex;
@@ -533,7 +533,7 @@ button { font-family: inherit; }
   gap: 3px;
   margin-top: 22px;
   color: var(--neon-soft);
-  text-shadow: 0 1px 8px rgba(0,0,0,.45), 0 0 12px rgba(var(--neon-rgb, 255, 61, 143), 0.6);
+  text-shadow: 0 1px 8px rgba(22, 54, 45,.45), 0 0 12px rgba(var(--neon-rgb, 255, 61, 143), 0.6);
 }
 .scroll-cue-label {
   font-family: "Tajawal", system-ui, sans-serif;
@@ -558,8 +558,8 @@ button { font-family: inherit; }
   inset-inline-start: 14px;
   width: 52px; height: 58px;
   padding: 7px;
-  background: radial-gradient(circle at 50% 40%, rgba(255,92,168,.18), rgba(255,92,168,.03) 70%);
-  border: 1px solid rgba(255,92,168,.5);
+  background: radial-gradient(circle at 50% 40%, rgba(219, 255, 240,.18), rgba(219, 255, 240,.03) 70%);
+  border: 1px solid rgba(219, 255, 240,.5);
   border-radius: 50%;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -584,16 +584,16 @@ button { font-family: inherit; }
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   border-radius: var(--radius);
-  border: 1px solid rgba(255,92,168,.4);
+  border: 1px solid rgba(219, 255, 240,.4);
   box-shadow:
     0 0 0 4px rgba(var(--neon-rgb, 255, 61, 143), 0.07),
     0 0 26px rgba(var(--neon-rgb, 255, 61, 143), 0.13),
-    0 20px 44px rgba(6,2,12,.55);
+    0 20px 44px rgba(22, 54, 45,.55);
 }
 .card::before { /* خيط نيون داخلي رفيع */
   content: "";
   position: absolute; inset: 8px;
-  border: 1px solid rgba(255,92,168,.22);
+  border: 1px solid rgba(219, 255, 240,.22);
   border-radius: calc(var(--radius) - 7px);
   pointer-events: none;
 }
@@ -650,7 +650,7 @@ button { font-family: inherit; }
 .host-line {
   margin: 0;
   padding-top: 16px;
-  border-top: 1px dashed rgba(255,92,168,.35);
+  border-top: 1px dashed rgba(219, 255, 240,.35);
   font-family: "Lalezar", "Tajawal", sans-serif;
   font-size: clamp(17px, 4.8vw, 21px);
   color: var(--neon-soft);
@@ -667,9 +667,9 @@ button { font-family: inherit; }
 .cd-unit {
   padding: 14px 4px 10px;
   border-radius: 14px;
-  background: linear-gradient(180deg, rgba(28,12,42,.85), rgba(20,8,32,.9));
-  border: 1px solid rgba(255,92,168,.4);
-  box-shadow: inset 0 -3px 0 rgba(var(--neon-rgb, 255, 61, 143), 0.22), 0 6px 14px rgba(6,2,12,.4);
+  background: linear-gradient(180deg, rgba(22, 54, 45,.85), rgba(22, 54, 45,.9));
+  border: 1px solid rgba(219, 255, 240,.4);
+  box-shadow: inset 0 -3px 0 rgba(var(--neon-rgb, 255, 61, 143), 0.22), 0 6px 14px rgba(22, 54, 45,.4);
 }
 .cd-num {
   display: block;
@@ -702,7 +702,7 @@ button { font-family: inherit; }
   align-items: baseline;
   gap: 12px;
   padding: 12px 0; padding-inline: 20px 0;
-  border-inline-start: 2px solid rgba(255,92,168,.4);
+  border-inline-start: 2px solid rgba(219, 255, 240,.4);
   margin-inline-start: 8px;
 }
 .tl-dot {
@@ -746,11 +746,11 @@ button { font-family: inherit; }
   max-width: 430px;
   margin: 0 auto 16px;
   opacity: 1;
-  border: 1px solid rgba(255,92,168,.45);
+  border: 1px solid rgba(219, 255, 240,.45);
   box-shadow:
-    0 0 0 1px rgba(255,158,201,.35),
+    0 0 0 1px rgba(225, 255, 242,.35),
     0 0 22px rgba(var(--neon-rgb, 255, 61, 143), 0.28),
-    0 14px 30px rgba(8,2,14,.55);
+    0 14px 30px rgba(22, 54, 45,.55);
 }
 .venue-name {
   margin: 0;
@@ -769,10 +769,10 @@ button { font-family: inherit; }
   font-weight: 700;
   font-size: 15.5px;
   text-decoration: none;
-  color: #fff;
-  background: linear-gradient(180deg, #ff6cae, var(--neon) 60%, #d92878);
-  box-shadow: 0 0 22px rgba(var(--neon-rgb, 255, 61, 143), 0.55), 0 10px 24px rgba(217,40,120,.35), inset 0 1px 2px rgba(255,220,238,.7);
-  text-shadow: 0 1px 3px rgba(120,8,58,.6);
+  color: #ffffff;
+  background: linear-gradient(180deg, #dbfff0, var(--neon) 60%, #5fd99d);
+  box-shadow: 0 0 22px rgba(var(--neon-rgb, 255, 61, 143), 0.55), 0 10px 24px rgba(95, 217, 157,.35), inset 0 1px 2px rgba(244, 255, 250,.7);
+  text-shadow: 0 1px 3px rgba(52, 120, 87,.6);
   transition: transform .25s ease, filter .25s ease;
 }
 .btn:hover { transform: translateY(-2px); filter: brightness(1.07); }
@@ -874,7 +874,7 @@ button { font-family: inherit; }
 /* شرارة نافورة — من شمعات الكيكة: تصعد لذروة (--mx/--my) ثم تسقط بقوس */
 .fx-fount {
   width: 6px; height: 6px; border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fff6df, var(--spark-gold) 55%, transparent 78%);
+  background: radial-gradient(circle at 35% 30%, #f5fffb, var(--spark-gold) 55%, transparent 78%);
   filter: drop-shadow(0 0 4px rgba(var(--spark-gold-rgb, 255, 217, 138), 0.9));
   animation: fxFount 1.2s cubic-bezier(.2,.55,.5,1) forwards;
 }
@@ -886,7 +886,7 @@ button { font-family: inherit; }
 /* مطر ذهبي — شرائط تلمع وهي تهبط بعد الوميض */
 .fx-rain {
   width: 3px; height: 14px; border-radius: 3px;
-  background: linear-gradient(180deg, rgba(255,217,138,0), #ffedc4 45%, var(--spark-gold));
+  background: linear-gradient(180deg, rgba(255, 217, 138,0), #ffedc4 45%, var(--spark-gold));
   filter: drop-shadow(0 0 3px rgba(var(--spark-gold-rgb, 255, 217, 138), 0.8));
   animation: fxRain linear forwards;
 }
@@ -911,8 +911,8 @@ button { font-family: inherit; }
 /* بريق صاعد — حياة محيطية */
 .fx-rise {
   width: 7px; height: 7px; border-radius: 50%;
-  background: radial-gradient(circle at 40% 35%, #ffeaf4, rgba(255,92,168,.85) 55%, transparent 75%);
-  filter: drop-shadow(0 0 5px rgba(255,92,168,.8));
+  background: radial-gradient(circle at 40% 35%, #ffeaf4, rgba(219, 255, 240,.85) 55%, transparent 75%);
+  filter: drop-shadow(0 0 5px rgba(219, 255, 240,.8));
   animation: fxRise linear forwards;
 }
 @keyframes fxRise {

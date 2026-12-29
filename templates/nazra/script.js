@@ -221,9 +221,9 @@
     function dot(x, y, r, alpha) {
       ctx.globalAlpha = alpha;
       const g = ctx.createRadialGradient(x, y, 0, x, y, r * 5);
-      g.addColorStop(0, "rgba(255,236,170,.95)");
-      g.addColorStop(.35, "rgba(255,214,120,.35)");
-      g.addColorStop(1, "rgba(255,200,110,0)");
+      g.addColorStop(0, "rgba(255, 236, 170,.95)");
+      g.addColorStop(.35, "rgba(255, 214, 120,.35)");
+      g.addColorStop(1, "rgba(255, 200, 110,0)");
       ctx.fillStyle = g;
       ctx.beginPath(); ctx.arc(x, y, r * 5, 0, 6.283); ctx.fill();
       ctx.fillStyle = "#fffbe8";
@@ -231,7 +231,7 @@
     }
     function star(x, y, r, alpha) {
       ctx.globalAlpha = alpha;
-      ctx.fillStyle = "#fff4cf";
+      ctx.fillStyle = "#f0fff9";
       ctx.beginPath();
       ctx.moveTo(x, y - r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.quadraticCurveTo(x, y, x, y + r);
       ctx.quadraticCurveTo(x, y, x - r, y); ctx.quadraticCurveTo(x, y, x, y - r);
