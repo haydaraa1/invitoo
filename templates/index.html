@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" class="h-full antialiased VaqK4q_variable">
-  <head><script src="/invito-runtime.js"></script>
+  <head><script>/* SEVORA templates type redirect */(function(){try{var t=new URLSearchParams(location.search).get('type')||'';var m={wedding:'wedding',henna:'henna',birthday:'birthday',graduation:'graduation',quran_contract:'quran',quran:'quran',newborn:'newborn',circumcision:'circumcision'};var slug=m[t];if(slug){location.replace('/category.html?cat='+encodeURIComponent(slug));}else if(t){location.replace('/gallery.html');}}catch(e){}})();</script><script src="/invito-runtime.js"></script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- <link rel="preload" as="image" href="/brand/logo.png" /> -->
@@ -207,17 +207,16 @@
           text-align: center;
         }
         .n-root {
-          /* الألوان مأخوذة من شعار العلامة: ورق كريمي وذهب عتيق واحد */
-          --n-bg: #cad3c7;
-          --n-paper: #f5f2ea;
-          --n-gold: #b9955e;
-          --n-gold-deep: #424c40;
-          --n-rule: #e4d6bc;
-          /* بنّي داكن لا أسود — الأسود على الكريمي يبدو حادًّا ودعائيًّا */
-          --n-ink: #3a322a;
-          --n-muted: #424c40;
+          /* SEVORA palette (keeps the initial paint purple, no brown flash). */
+          --n-bg: #F8EAF5;
+          --n-paper: #FFF8FC;
+          --n-gold: #8050C5;
+          --n-gold-deep: #45236F;
+          --n-rule: rgba(182,154,232,.35);
+          --n-ink: #45236F;
+          --n-muted: #6A5A86;
 
-          background: var(--n-bg);
+          background: transparent;
           color: var(--n-ink);
           font-family: "Tajawal", "Segoe UI", sans-serif;
           -webkit-font-smoothing: antialiased;
@@ -991,7 +990,7 @@
             >اطلب دعوتك الآن</a
           ><span
             aria-live="polite"
-            class="text-[11px] leading-4 text-amber-700 transition-opacity duration-300 opacity-0"
+            class="sv-copy-note text-[11px] leading-4 text-amber-700 transition-opacity duration-300 opacity-0"
             >نُسخ نصّ الطلب — الصقه في المحادثة</span
           ></span
         ><a
