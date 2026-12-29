@@ -6,41 +6,41 @@
    الواجهة والكسوة: إطار «شينوازري» — كوّة كريمية بحافّة
    ذهبية مزدوجة على أزرق مغبّر، يحفّها زهر وردي وأوراق مريمية وفراشات
    وطير ذهبي. اللوحة كلها عيّنات من الصورة نفسها:
-     أزرق الأرضية  #9bcbc0…#a4dcd2   (المتوسط #9fd3ca)
-     كريم الكوّة   #e7f1ee…#f5f9f8   (المتوسط #e9f4f1)
-     وردي الزهر    #1f7a72…#9fd3ca   (المتوسط #efc7a6)
-     أخضر مريمي    #10504a…#7fb89b
-     ذهب الزخرفة   #94592f…#efc7a6   (المتوسط #c98a5e)
-   الخطوط: الأسماء والعناوين بـCormorant Garamond للّاتيني و Tajawal للعربي
+     أزرق الأرضية  #7a998c…#7a998c   (المتوسط #7a998c)
+     كريم الكوّة   #efe6df…#f5ede5   (المتوسط #f2e9e1)
+     وردي الزهر    #93cfbb…#edf6f2   (المتوسط #a4e5d0)
+     أخضر مريمي    #3e574f…#7a998c
+     ذهب الزخرفة   #89764b…#d6bb7f   (المتوسط #b99d5f)
+   الخطوط: الأسماء والعناوين بـCormorant Garamond للّاتيني و Markazi Text للعربي
    (نسخٌ كلاسيكي بطابع كورمورانت نفسه — كرار 2026-10-05: «الخطوط مثل الدعوة
-   الأصلية»، وأسماء منار لاتينية فتظهر بكورمورانت)، و El Messiri للمتن.
+   الأصلية»، وأسماء منار لاتينية فتظهر بكورمورانت)، و Mirza للمتن.
    ============================================================ */
 :root{
-  --blue:#9fd3ca; --blue-dk:#6fb5ab; --blue-lt:#aee2d9; --blue-mist:#d3e7e2;
-  --cream:#e9f4f1; --cream-lt:#f8fcfb; --cream-dk:#dde9e6;
-  --blush:#efc7a6; --blush-dp:#1f7a72; --blush-lt:#9fd3ca;
-  --sage:#1f7a72; --sage-dk:#10504a;
-  --gold:#c98a5e; --gold-dk:#94592f; --gold-lt:#efc7a6; --gold-pale:#ffe5ca;
-  --ink:#16393a; --ink-soft:#4f7375;
-  --line:rgba(var(--gold-rgb, 201, 138, 94), 0.42); --line-soft:rgba(var(--gold-rgb, 201, 138, 94), 0.2);
+  --blue:#7a998c; --blue-dk:#7a998c; --blue-lt:#7a998c; --blue-mist:#dde3e8;
+  --cream:#f2e9e1; --cream-lt:#f7f0e9; --cream-dk:#e8ddd3;
+  --blush:#a4e5d0; --blush-dp:#93cfbb; --blush-lt:#edf6f2;
+  --sage:#6e8a7e; --sage-dk:#3e574f;
+  --gold:#b99d5f; --gold-dk:#89764b; --gold-lt:#d6bb7f; --gold-pale:#e8d3ae;
+  --ink:#1b4338; --ink-soft:#5e8370;
+  --line:rgba(var(--gold-rgb, 185, 147, 95), 0.42); --line-soft:rgba(var(--gold-rgb, 185, 147, 95), 0.2);
   /* كورمورانت أولاً يلتقط اللاتيني وحده — وهو بلا حروف عربية، فالعربية تسقط
      تلقائياً إلى مركزي. يعمل بالاتّجاهين مهما بدّل الزبون أسماءه. مركزي بلا
      ڕ ڵ ێ ۆ ە: الدعوة الكردية تظلّله بأميري (KU_FAMILY_FALLBACKS). */
-  --display:"Marcellus","Tajawal",serif; --body:"El Messiri",serif;
-  --serif:"Marcellus",serif;
+  --display:"Cormorant Garamond","Markazi Text",serif; --body:"Mirza",serif;
+  --serif:"Cormorant Garamond",serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{font-family:var(--body);font-size:18px;color:var(--ink);background:var(--blue);
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
 body.locked{overflow:hidden;height:100vh}
-::selection{background:var(--gold);color:#fff}
+::selection{background:var(--gold);color:#ffffff}
 video{display:block}
 a{color:inherit;text-decoration:none}
 
 /* ==================== الدخولية: الظرف الأزرق بختم البسملة ==================== */
 .cover{position:fixed;inset:0;z-index:100;overflow:hidden;
-  background:radial-gradient(120% 82% at 50% 46%, #89d3c9 0%, #52b29f 62%, #5d8e8d 100%);
+  background:radial-gradient(120% 82% at 50% 46%, #92cbae 0%, #83b7a8 62%, #76a598 100%);
   display:grid;place-items:center;
   transition:opacity 2s ease .15s, transform 2.4s cubic-bezier(.2,.9,.2,1), filter 2s ease}
 .cover__hero{position:absolute;inset:0;z-index:0;opacity:0;transition:opacity .9s ease .2s;
@@ -50,8 +50,8 @@ a{color:inherit;text-decoration:none}
 .cover__vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
 
 .cover .fx{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
-.mote{position:absolute;bottom:-5vh;border-radius:50%;background:radial-gradient(circle,#e2f3f2,rgba(var(--gold-rgb, 201, 138, 94), 0.15));
-  box-shadow:0 0 9px rgb(249,214,177,.65);animation:floatUp linear infinite}
+.mote{position:absolute;bottom:-5vh;border-radius:50%;background:radial-gradient(circle,#f6e7c2,rgba(var(--gold-rgb, 185, 147, 95), 0.15));
+  box-shadow:0 0 9px rgba(222, 197, 140,.65);animation:floatUp linear infinite}
 .cover.is-playing .fx{opacity:0;transition:opacity .5s}
 
 .cover__ui{position:relative;z-index:8;text-align:center;padding:6vh 24px;align-self:end;margin-bottom:8vh;
@@ -59,20 +59,20 @@ a{color:inherit;text-decoration:none}
 .cover.is-playing .cover__ui{opacity:0;transform:translateY(18px);pointer-events:none}
 /* غُلزار نستعليق رفيع: الهالة الكريمية الواسعة كانت تبتلع خطوطه على ورق
    الظرف الأزرق — هالة ضيّقة متعدّدة الطبقات تُبقيه واضحاً بلا تحوير. */
-.cover__names{font-family:var(--display);font-size:clamp(2.1rem,9.6vw,3.2rem);line-height:1.75;color:#022b2d;
-  text-shadow:0 1px 2px rgb(253,253,253,.95),0 0 10px rgb(253,253,253,.7),0 2px 18px rgb(253,253,253,.55);
+.cover__names{font-family:var(--display);font-size:clamp(2.1rem,9.6vw,3.2rem);line-height:1.75;color:#1b4338;
+  text-shadow:0 1px 2px rgba(255, 253, 250,.95),0 0 10px rgba(255, 253, 250,.7),0 2px 18px rgba(255, 253, 250,.55);
   margin-bottom:26px;opacity:0;animation:fadeUp 1.1s .5s forwards}
 .cover__btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;
-  font-family:var(--body);font-weight:600;font-size:1.24rem;color:#083235;
+  font-family:var(--body);font-weight:600;font-size:1.24rem;color:#1b4338;
   padding:11px 40px;border-radius:100px;
-  border:1px solid rgba(var(--gold-rgb, 201, 138, 94), 0.75);
-  background:linear-gradient(180deg,#fdfdfd,var(--cream, #e9f4f1));
-  box-shadow:0 0 0 3px rgb(253,253,253,.45),0 0 0 4px rgba(var(--gold-rgb, 201, 138, 94), 0.42),0 16px 34px -14px rgb(8,50,53,.5),inset 0 1px 0 #fff;
+  border:1px solid rgba(var(--gold-rgb, 185, 147, 95), 0.75);
+  background:linear-gradient(180deg,#fffdf8,var(--cream, #f2e9e1));
+  box-shadow:0 0 0 3px rgba(255, 253, 248,.45),0 0 0 4px rgba(var(--gold-rgb, 185, 147, 95), 0.42),0 16px 34px -14px rgba(27, 67, 56,.5),inset 0 1px 0 #ffffff;
   opacity:0;animation:fadeUp 1s .8s forwards}
 .cover__btn::before,.cover__btn::after{content:"";width:15px;height:15px;flex:none;opacity:.85;
   background:url("./assets/butterfly.png") center/contain no-repeat}
 .cover__btn::after{transform:scaleX(-1)}
-.cover__btn-ring{position:absolute;inset:-9px;border-radius:100px;border:1px solid rgb(253,253,253,.55);animation:btnRing 2.4s ease-out infinite}
+.cover__btn-ring{position:absolute;inset:-9px;border-radius:100px;border:1px solid rgba(255, 253, 248,.55);animation:btnRing 2.4s ease-out infinite}
 .cover__btn:hover{transform:translateY(-2px)}
 
 @keyframes fadeUp{to{opacity:1;transform:none}}
@@ -101,7 +101,7 @@ a{color:inherit;text-decoration:none}
 .stage__kicker{font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,6.4vw,1.9rem);line-height:1.9;color:var(--gold-dk);margin-bottom:4px}
 .stage__orn{display:block;width:26px;height:26px;margin:0 auto 10px;
   background:url("./assets/butterfly.png") center/contain no-repeat}
-.couple{font-family:var(--display);line-height:1.62;color:#083235;
+.couple{font-family:var(--display);line-height:1.62;color:#1b4338;
   font-size:clamp(2rem,10vw,3.6rem);display:flex;flex-direction:column;align-items:center}
 .couple__amp{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:.4em;line-height:1;margin:2px 0}
 .stage__date{font-family:var(--body);font-weight:600;font-size:clamp(1rem,3.6vw,1.2rem);color:var(--ink);margin-top:12px}
@@ -116,7 +116,7 @@ a{color:inherit;text-decoration:none}
   background:linear-gradient(180deg,var(--cream-lt),var(--cream));
   border:1px solid var(--line);
   border-radius:52% 52% 26px 26px / 13% 13% 26px 26px;
-  box-shadow:0 26px 60px -34px rgb(17,55,57,.55)}
+  box-shadow:0 26px 60px -34px rgba(27, 67, 56,.55)}
 /* الخيط الذهبي الداخلي — يحاكي الحافّة المزدوجة بالصورة */
 .card__glow{position:absolute;inset:9px;pointer-events:none;
   border:1px solid var(--line-soft);
@@ -153,8 +153,8 @@ a{color:inherit;text-decoration:none}
 .family__names{font-family:var(--display);font-size:clamp(1rem,3.8vw,1.28rem);line-height:1.85;color:var(--ink)}
 
 .countdown{display:flex;justify-content:center;gap:clamp(8px,3vw,18px)}
-.cd__u{min-width:64px;background:linear-gradient(180deg,#fbfbfb,var(--cream-dk));
-  border:1px solid var(--line);border-radius:18px;padding:12px 6px;box-shadow:0 10px 22px -16px rgb(17,55,57,.5)}
+.cd__u{min-width:64px;background:linear-gradient(180deg,#fdfaf5,var(--cream-dk));
+  border:1px solid var(--line);border-radius:18px;padding:12px 6px;box-shadow:0 10px 22px -16px rgba(27, 67, 56,.5)}
 .cd__n{display:block;font-family:var(--display);font-size:clamp(1.3rem,5.4vw,1.75rem);color:var(--ink);line-height:1.6}
 .cd__l{display:block;font-family:var(--body);font-size:.8rem;color:var(--gold-dk);margin-top:2px}
 .count__arrived{font-family:var(--display);color:var(--ink);font-size:1.25rem;line-height:1.8}
@@ -168,16 +168,16 @@ a{color:inherit;text-decoration:none}
 .sched__dot{width:7px;height:7px;margin:0 auto;background:var(--gold-dk);transform:rotate(45deg);opacity:.7}
 .sched__event{font-family:var(--body);font-size:clamp(1rem,3.6vw,1.16rem);color:var(--ink);text-align:center;line-height:1.6}
 .sched__rose{position:absolute;left:50%;top:16px;width:46px;height:46px;margin:-23px 0 0 -23px;z-index:2;pointer-events:none;
-  filter:drop-shadow(0 3px 6px rgb(17,55,57,.25));transition:top .5s cubic-bezier(.25,.6,.3,1)}
+  filter:drop-shadow(0 3px 6px rgba(27, 67, 56,.25));transition:top .5s cubic-bezier(.25,.6,.3,1)}
 .sched__rose svg{width:100%;height:100%;display:block}
 
 .venue__photo{width:100%;height:0;background:var(--blue-mist) center/cover no-repeat;border-radius:18px;border:1px solid var(--line)}
 .venue.has-photo .venue__photo{height:190px;margin-bottom:14px}
 .venue__name{font-family:var(--display);font-size:clamp(1.12rem,4.4vw,1.45rem);line-height:1.8;color:var(--ink)}
 .venue__addr{font-family:var(--body);color:var(--ink-soft);margin-top:2px}
-.venue__map{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-family:var(--body);font-weight:600;color:#fdfdfd;
+.venue__map{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-family:var(--body);font-weight:600;color:#fffdf8;
   background:linear-gradient(180deg,var(--gold-lt),var(--gold));padding:9px 26px;border-radius:100px;
-  box-shadow:0 12px 26px -12px rgba(var(--gold-rgb, 201, 138, 94), 0.75)}
+  box-shadow:0 12px 26px -12px rgba(var(--gold-rgb, 185, 147, 95), 0.75)}
 
 .notes__list{list-style:none;max-width:400px;margin:0 auto;text-align:start;display:grid;gap:8px}
 .notes__item{display:flex;gap:9px;align-items:flex-start;font-family:var(--body);color:var(--ink);line-height:1.8}
@@ -187,7 +187,7 @@ a{color:inherit;text-decoration:none}
 .contact{display:flex;flex-direction:column;align-items:center;gap:8px}
 .contact__label{font-family:var(--body);font-size:.88rem;color:var(--gold-dk)}
 .contact__link{display:inline-flex;align-items:center;gap:8px;font-family:var(--body);font-weight:600;color:var(--ink);
-  border:1px solid var(--line);border-radius:100px;padding:8px 24px;background:#fbfbfb}
+  border:1px solid var(--line);border-radius:100px;padding:8px 24px;background:#fdfaf5}
 
 /* الختام — الطير الذهبي يحطّ فوق العبارة */
 .closing{padding-bottom:6px}
@@ -221,7 +221,7 @@ html.da3wa-intro-on .stage__intro .da3wa-intro__verse{line-height:1.85}
 html.da3wa-intro-on .stage__intro .da3wa-intro__verse::after{margin-top:8px}
 html.da3wa-intro-on .stage__intro .da3wa-intro__lead{margin-top:12px!important}
 html.da3wa-intro-on .stage__intro .da3wa-intro__fams{margin:10px 0 0;column-gap:12px}
-html.da3wa-intro-on .stage__intro .da3wa-intro__fams p{font-weight:600;color:#083235}
+html.da3wa-intro-on .stage__intro .da3wa-intro__fams p{font-weight:600;color:#1b4338}
 html.da3wa-intro-on .stage__intro .da3wa-intro__fams + .da3wa-intro__lead{margin-top:10px!important}
 html.da3wa-intro-on .couple{font-size:clamp(2.2rem,10.2vw,3.1rem);flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:.3em;line-height:1.45}
 html.da3wa-intro-on .couple__amp{margin:0;font-size:.5em}

@@ -244,9 +244,9 @@
       ctx.scale(Math.max(.18, Math.abs(Math.cos(p.f))), 1);
       ctx.globalAlpha = p.a;
       const g = ctx.createRadialGradient(-p.s * .3, -p.s * .3, 0, 0, 0, p.s * 1.2);
-      g.addColorStop(0, "#fff");
-      g.addColorStop(.7, "#e5edf8");
-      g.addColorStop(1, "#cad7e6");
+      g.addColorStop(0, "#ffffff");
+      g.addColorStop(.7, "#fbf3e2");
+      g.addColorStop(1, "#ead9b8");
       ctx.fillStyle = g;
       ctx.beginPath();
       ctx.moveTo(0, -p.s);
@@ -260,7 +260,7 @@
       if (glow) {
         const g = ctx.createRadialGradient(x, y, 0, x, y, r * 4);
         g.addColorStop(0, color);
-        g.addColorStop(1, "rgb(183,207,240,0)");
+        g.addColorStop(1, "rgba(255, 220, 150,0)");
         ctx.fillStyle = g;
         ctx.beginPath(); ctx.arc(x, y, r * 4, 0, 6.283); ctx.fill();
       }
@@ -269,7 +269,7 @@
     }
     function drawStar(x, y, r, alpha) {
       ctx.globalAlpha = alpha;
-      ctx.fillStyle = "#e3edfe";
+      ctx.fillStyle = "#f0fff9";
       ctx.beginPath();
       ctx.moveTo(x, y - r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.quadraticCurveTo(x, y, x, y + r);
       ctx.quadraticCurveTo(x, y, x - r, y); ctx.quadraticCurveTo(x, y, x, y - r);
@@ -293,7 +293,7 @@
           const life = p.t / p.life;
           if (life >= 1) { parts.splice(i, 1); continue; }
           const a = Math.sin(life * Math.PI) * (.55 + .45 * Math.sin(p.tw));
-          drawDot(p.x, p.y, p.r, "rgb(204,218,242,.95)", a * .9, true);
+          drawDot(p.x, p.y, p.r, "rgba(255, 236, 190,.95)", a * .9, true);
         } else if (p.k === "d") {
           p.t++; p.vy += .09; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
           if (p.t > p.life) { parts.splice(i, 1); continue; }
@@ -308,7 +308,7 @@
           if (p.t > p.life) { parts.splice(i, 1); continue; }
           const a = 1 - p.t / p.life;
           drawStar(p.x, p.y, p.r * (0.6 + a * .6), a);
-          drawDot(p.x, p.y, p.r * .25, "rgb(196,214,243,1)", a * .8, true);
+          drawDot(p.x, p.y, p.r * .25, "rgba(255, 230, 170,1)", a * .8, true);
         }
       }
       ctx.globalAlpha = 1;
@@ -324,7 +324,7 @@
       motes(n) { moteTarget = n; run(); },
       /* رقائق ذهب تتطاير من تحت الإصبع */
       dust(x, y) {
-        const golds = ["#aec1de", "#3b5892", "#d7e2f3", "#2b4c7e"];
+        const golds = ["#e9cf92", "#c9a95f", "#f6e7bd", "#b89b5a"];
         for (let i = 0; i < 3; i++) {
           parts.push({ k: "d", x: x + rnd(-8, 8), y: y + rnd(-6, 6), vx: rnd(-1.8, 1.8), vy: rnd(-2.6, -.4),
             s: rnd(2.5, 5.5), rot: rnd(0, 6.3), vr: rnd(-.25, .25), t: 0, life: rnd(38, 64), c: golds[(Math.random() * golds.length) | 0] });
@@ -376,13 +376,13 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.globalCompositeOperation = "source-over";
       const g = ctx.createLinearGradient(0, 0, W, H);
-      g.addColorStop(0, "#1a477b"); g.addColorStop(.22, "#b7c7e1"); g.addColorStop(.42, "#2f538a");
-      g.addColorStop(.6, "#c8d4ea"); g.addColorStop(.8, "#224a7f"); g.addColorStop(1, "#a0b4d1");
+      g.addColorStop(0, "#b4954f"); g.addColorStop(.22, "#ecd6a2"); g.addColorStop(.42, "#c3a35a");
+      g.addColorStop(.6, "#f5e6bb"); g.addColorStop(.8, "#b89952"); g.addColorStop(1, "#dcc184");
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, W, H);
       /* خطوط صقل أفقية خفيفة */
       for (let y = 0; y < H; y += 2) {
-        ctx.fillStyle = `rgba(255,255,255,${(Math.random() * .07).toFixed(3)})`;
+        ctx.fillStyle = `rgba(255, 255, 255,${(Math.random() * .07).toFixed(3)})`;
         ctx.fillRect(0, y, W, 1);
       }
       const u = W / 100, v = H / 140;
@@ -416,11 +416,11 @@
         ctx.beginPath(); ctx.arc(rx, ry, rr * .2, 0, 6.283); ctx.stroke();
         ctx.restore();
       };
-      tracery(1, 1.2, "rgb(0,28,60,.38)", 1.3);
-      tracery(0, 0, "rgb(233,240,255,.75)", 1.1);
+      tracery(1, 1.2, "rgba(110, 91, 48,.38)", 1.3);
+      tracery(0, 0, "rgba(245, 255, 250,.75)", 1.1);
       /* بريق */
       for (let i = 0; i < 70; i++) {
-        ctx.fillStyle = `rgba(255,255,255,${rnd(.15, .7).toFixed(2)})`;
+        ctx.fillStyle = `rgba(255, 255, 255,${rnd(.15, .7).toFixed(2)})`;
         const s = rnd(.6, 1.6);
         ctx.fillRect(rnd(0, W), rnd(0, H), s, s);
       }
