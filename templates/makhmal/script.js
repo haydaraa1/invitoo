@@ -14,19 +14,19 @@ const WEDDING_CONFIG = (typeof window !== "undefined" && window.__INVITE__ && wi
   dateText: "يوم الجمعة، ٢٠ تشرين الثاني ٢٠٢٦",
   timeText: "الساعة السابعة مساءً",
   heroSub: "بين الورد والمخمل… بقي مكانُكم",
-  verse: "وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً",
+  verse: "اللّهُمَّ اجمعْ بينهما في خيرٍ وبركة، واملأْ أيامَهما سكينةً ومحبةً",
   invitationText: "بقلوبٍ يغمرها الفرح، ندعوكم لمشاركتنا ليلةَ عمرنا. حضوركم هو الضوءُ الذي تكتمل به فرحتنا.",
   groomParents: "نجل السيّد كريم عبد الله و السيّدة هدى",
   brideParents: "كريمة السيّد سامي حسن و السيّدة رنا",
-  venueName: "قاعة بابل الكبرى", venueAddr: "بغداد — المنصور",
+  venueName: "قاعة بابل الكبرى", venueAddr: "بغداد — شارع الكرادة",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=Babylon+Hotel+Baghdad",
   program: [
-    { time: "٧:٠٠ مساءً", title: "استقبال الضيوف" },
+    { time: "٧:٠٠ مساءً", title: "الترحيب بالضيوف" },
     { time: "٧:٣٠ مساءً", title: "دخول العروسين" },
-    { time: "٩:٠٠ مساءً", title: "العشاء" },
+    { time: "٩:٠٠ مساءً", title: "تقديم العشاء" },
     { time: "١٠:٠٠ مساءً", title: "السهرة" },
   ],
-  notes: ["يُرجى الحضور قبل الموعد بنصف ساعة", "الدعوة تشمل حاملها والعائلة الكريمة"],
+  notes: ["أبهى الحلل تليق بهذه المناسبة", "الدعوة تشمل حاملها والعائلة الكريمة"],
   closingNote: "حضوركم يُتمّ فرحتنا",
   hashtag: "#محمد_وزينب",
   contactLabel: "للتواصل والتأكيد", contactName: "أبو محمد", contactPhone: "+9647700000000",
@@ -521,7 +521,7 @@ const petals = (function () {
   }
   size(); addEventListener("resize", size);
   /* درجاتٌ من ورد الصورة نفسها: من القرمزي العميق إلى الأحمر الفاتح */
-  const TONES = [["#5e0814", "#b51f33"], ["#7d0d1c", "#d03247"], ["#6a0a17", "#c2263b"], ["#8e1222", "#e2546a"]];
+  const TONES = [["#295e48", "#4fb58b"], ["#367d60", "#5bd0a0"], ["#2e6a51", "#55c295"], ["#3e8e6d", "#63e2ad"]];
   function petal(x, y, vx, vy, sc = 1, al = 1) {
     return { k: 0, x, y, vx, vy, rot: rnd(0, 6.28), vr: rnd(-2.4, 2.4), fl: rnd(0, 6.28), vf: rnd(2.2, 5), s: rnd(6.5, 12) * sc, al,
       c: TONES[(Math.random() * TONES.length) | 0], t: 0, max: rnd(6, 9), sw: rnd(.8, 1.7), ph: rnd(0, 6.28), dx: rnd(-14, 14) };
@@ -540,7 +540,7 @@ const petals = (function () {
     ctx.bezierCurveTo(s * .95, -s * .85, s * .9, s * .5, 0, s);
     ctx.bezierCurveTo(-s * .9, s * .5, -s * .95, -s * .85, 0, -s);
     ctx.fill();
-    ctx.strokeStyle = "rgba(255,225,225,.16)"; ctx.lineWidth = .8;
+    ctx.strokeStyle = "rgba(246, 255, 251,.16)"; ctx.lineWidth = .8;
     ctx.beginPath(); ctx.moveTo(0, -s * .7); ctx.quadraticCurveTo(s * .18, 0, 0, s * .8); ctx.stroke();
     ctx.restore();
   }
@@ -596,7 +596,7 @@ const petals = (function () {
     dust(x, y) {
       for (let i = 0; i < 2; i++) {
         add({ k: 1, x, y, vx: rnd(-50, 50), vy: rnd(-70, -10), r: rnd(.8, 1.9), t: 0, max: rnd(.5, .9),
-          c: Math.random() < .7 ? "rgba(243,223,166,.95)" : "rgba(196,38,59,.85)" });
+          c: Math.random() < .7 ? "rgba(243, 223, 166,.95)" : "rgba(86, 196, 151,.85)" });
       }
     },
   };
@@ -696,21 +696,21 @@ function setupScratch() {
     }
     /* ضوءٌ من الأعلى ككشّاف القاعة، وظلٌّ عند القاع */
     let g = ctx.createRadialGradient(W / 2, H * .12, 4, W / 2, H * .12, H * .75);
-    g.addColorStop(0, "rgba(255,170,175,.30)"); g.addColorStop(1, "rgba(255,170,175,0)");
+    g.addColorStop(0, "rgba(229, 255, 244,.30)"); g.addColorStop(1, "rgba(229, 255, 244,0)");
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     g = ctx.createLinearGradient(0, H * .55, 0, H);
-    g.addColorStop(0, "rgba(25,0,6,0)"); g.addColorStop(1, "rgba(25,0,6,.42)");
+    g.addColorStop(0, "rgba(22, 54, 45,0)"); g.addColorStop(1, "rgba(22, 54, 45,.42)");
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     /* وبر المخمل */
     for (let i = 0; i < W * H / 26; i++) {
-      ctx.fillStyle = Math.random() < .5 ? "rgba(255,210,210,.05)" : "rgba(10,0,3,.08)";
+      ctx.fillStyle = Math.random() < .5 ? "rgba(241, 255, 249,.05)" : "rgba(22, 54, 45,.08)";
       ctx.fillRect(rnd(0, W), rnd(0, H), 1, rnd(1, 2.4));
     }
     /* التطريز الذهبي: إطارٌ مزدوج يتبع القوس وغرزٌ متقطّعة داخله */
     const gold = ctx.createLinearGradient(0, 0, W, H);
-    gold.addColorStop(0, "#9a7434"); gold.addColorStop(.35, "#f3dfa6"); gold.addColorStop(.6, "#c2994f"); gold.addColorStop(1, "#f0d898");
+    gold.addColorStop(0, "#9a8043"); gold.addColorStop(.35, "#f3dfa6"); gold.addColorStop(.6, "#c2a155"); gold.addColorStop(1, "#f0d898");
     ctx.lineJoin = "round"; ctx.lineCap = "round";
-    ctx.strokeStyle = "rgba(30,4,8,.5)"; ctx.lineWidth = 2.6; archPath(10.6); ctx.stroke();
+    ctx.strokeStyle = "rgba(22, 54, 45,.5)"; ctx.lineWidth = 2.6; archPath(10.6); ctx.stroke();
     ctx.strokeStyle = gold; ctx.lineWidth = 1.8; archPath(10); ctx.stroke();
     ctx.setLineDash([3.2, 3.6]); ctx.lineWidth = 1.1; archPath(17); ctx.stroke(); ctx.setLineDash([]);
     /* وردةٌ جورية مطرّزة بخطٍّ واحد بوسط القوس: برعمٌ ملتفّ في كأسٍ من بتلاتٍ متراكبة، وساقٌ
@@ -721,7 +721,7 @@ function setupScratch() {
       /* التدرّج يُحسب بإحداثيات الرسم الحالية (المكبّرة) — فذهب الوردة تدرّجٌ خاصّ بمقاسها */
       if (color === "gold") {
         const gr = ctx.createLinearGradient(-.8, -.7, .8, 2);
-        gr.addColorStop(0, "#f6e3ae"); gr.addColorStop(.4, "#d4ac62"); gr.addColorStop(.7, "#f3dfa6"); gr.addColorStop(1, "#b88c46");
+        gr.addColorStop(0, "#f6e3ae"); gr.addColorStop(.4, "#d4b162"); gr.addColorStop(.7, "#f3dfa6"); gr.addColorStop(1, "#b89950");
         color = gr;
       }
       ctx.strokeStyle = color; ctx.lineWidth = lw / R;
@@ -747,13 +747,13 @@ function setupScratch() {
       P(.11, 1.66, .2, 1.62, .24, 1.56);
       ctx.restore();
     };
-    rose(.8, 1.1, "rgba(30,4,8,.5)", 2.2);
+    rose(.8, 1.1, "rgba(22, 54, 45,.5)", 2.2);
     rose(0, 0, "gold", 1.5);
     /* لمعات ذهبية متناثرة */
     for (let i = 0; i < 46; i++) {
       const x = rnd(0, W), y = rnd(0, H);
       if (!inArch(x, y)) continue;
-      ctx.fillStyle = `rgba(255,236,190,${rnd(.15, .6).toFixed(2)})`;
+      ctx.fillStyle = `rgba(255, 236, 190,${rnd(.15, .6).toFixed(2)})`;
       const s = rnd(.6, 1.5); ctx.fillRect(x, y, s, s);
     }
     ctx.globalCompositeOperation = "destination-out";

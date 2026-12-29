@@ -6,14 +6,14 @@
 const WEDDING_CONFIG = (typeof window!=="undefined" && window.__INVITE__ && window.__INVITE__.config) || {
   // ===== الأساسيات =====
   groom: "آدم",
-  bride: "ميرا",
+  bride: "هند",
 
   // تاريخ ووقت العرس: YYYY-MM-DDTHH:MM:SS (نظام 24 ساعة) — لازم مستقبلي
   date: "2026-11-20T19:00:00",
   dateText: "يوم الجمعة، ٢٠ تشرين الثاني ٢٠٢٦",
   timeText: "الساعة السابعة مساءً",
 
-  heroSub: "يتشرّفان بدعوتكم لمشاركتهما فرحة العمر",
+  heroSub: "يرجوان حضوركم لتكتمل بهما فرحة هذا اليوم المبارك",
 
   // ===== دعاء افتتاحي =====
   verse: "اللّهُمَّ بارِكْ لهُما وبارِكْ عليهِما واجمَعْ بينهُما في خير",
@@ -27,15 +27,15 @@ const WEDDING_CONFIG = (typeof window!=="undefined" && window.__INVITE__ && wind
 
   // ===== القاعة =====
   venueName: "قاعة بابل الكبرى",
-  venueAddr: "بغداد — المنصور",
+  venueAddr: "بغداد — الكرادة الشرقية",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=Babylon+Hotel+Baghdad",
 
   // ===== برنامج الحفل =====
   program: [
-    { time: "٧:٠٠ مساءً", title: "استقبال الضيوف" },
-    { time: "٧:٣٠ مساءً", title: "عقد القران" },
+    { time: "٧:٠٠ مساءً", title: "الترحيب بالضيوف" },
+    { time: "٧:٣٠ مساءً", title: "مراسم الزفاف" },
     { time: "٨:٣٠ مساءً", title: "الكوكتيل" },
-    { time: "٩:٣٠ مساءً", title: "العشاء" },
+    { time: "٩:٣٠ مساءً", title: "الأفراح والسمر" },
     { time: "١٠:٣٠ مساءً", title: "الرقص والسهرة" },
   ],
 
@@ -47,8 +47,8 @@ const WEDDING_CONFIG = (typeof window!=="undefined" && window.__INVITE__ && wind
   ],
 
   // ===== الخاتمة =====
-  closingNote: "حضوركم يزيّن فرحتنا",
-  hashtag: "#آدم_وميرا",
+  closingNote: "امتنانٌ لكم على مشاركتنا هذه الفرحة",
+  hashtag: "#آدم_وهند",
   contactLabel: "",
   contactName: "أبو آدم",
   contactPhone: "+9647700000000",   // رقم التواصل (واتساب)
@@ -265,7 +265,7 @@ function startPetals(count) {
   const layer = document.getElementById("petals");
   if (!layer) return;
   const glyphs = ["❀", "✿", "❁", "·"];
-  const colors = ["#c39a8e", "#c2a05a", "#e7b7ab", "#a6705f"];
+  const colors = ["#8cc3b1", "#c2a25a", "#d5e7df", "#5fa68f"];
   for (let i = 0; i < count; i++) {
     const s = document.createElement("span");
     s.className = "petal";
@@ -285,7 +285,7 @@ function startMsgs(count) {
   const layer = document.getElementById("petals");
   if (!layer) return;
   const glyphs = ["✉", "❦", "✦"];
-  const colors = ["#c2a05a", "#a6705f", "#ddc185"];
+  const colors = ["#c2a25a", "#5fa68f", "#ddc285"];
   for (let i = 0; i < count; i++) {
     const s = document.createElement("span");
     s.className = "msg";

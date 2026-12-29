@@ -3,13 +3,13 @@
    ============================================================ */
 
 :root {
-  --bg:        #0e1320;   /* خلفية كحلي عميق */
-  --bg-2:      #131a2c;   /* خلفية أفتح قليلاً للأقسام */
-  --gold:      #d4af6a;   /* ذهبي أساسي */
+  --bg:        #16362d;   /* خلفية كحلي عميق */
+  --bg-2:      #16362d;   /* خلفية أفتح قليلاً للأقسام */
+  --gold:      #d4b46a;   /* ذهبي أساسي */
   --gold-soft: #e7c98c;   /* ذهبي فاتح */
-  --gold-deep: #9c7c3c;   /* ذهبي غامق */
-  --cream:     #f3ead6;   /* نص فاتح كريمي */
-  --muted:     #b9b09a;   /* نص ثانوي */
+  --gold-deep: #9c8144;   /* ذهبي غامق */
+  --cream:     #eaf3ef;   /* نص فاتح كريمي */
+  --muted:     #85b9a1;   /* نص ثانوي */
   --line:      rgba(var(--gold-rgb, 212, 175, 106), 0.28);
 
   --font-display: "Aref Ruqaa", "Amiri", serif;
@@ -42,7 +42,7 @@ body {
   text-align: center;
   padding: 24px;
   background:
-    radial-gradient(circle at 50% 35%, #1a2238, var(--bg) 70%);
+    radial-gradient(circle at 50% 35%, #16362d, var(--bg) 70%);
   transition: opacity 1s ease, visibility 1s ease, transform 1.1s ease;
 }
 .cover.is-open {
@@ -62,8 +62,8 @@ body {
   opacity: 0;
   transition: opacity 0.9s ease;
   pointer-events: none;
-  -webkit-mask-image: radial-gradient(ellipse 80% 74% at 50% 42%, #000 48%, transparent 100%);
-  mask-image: radial-gradient(ellipse 80% 74% at 50% 42%, #000 48%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 74% at 50% 42%, #16362d 48%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 74% at 50% 42%, #16362d 48%, transparent 100%);
 }
 .bg-photo.is-shown { opacity: 0.5; }
 
@@ -74,8 +74,8 @@ body {
   border: 1px solid var(--line);
   border-radius: 18px;
   padding: clamp(32px, 8vw, 64px) clamp(28px, 9vw, 70px);
-  background: rgba(255,255,255,0.015);
-  box-shadow: 0 0 0 6px rgba(var(--gold-rgb, 212, 175, 106), 0.05), 0 30px 80px rgba(0,0,0,0.5);
+  background: rgba(255, 255, 255,0.015);
+  box-shadow: 0 0 0 6px rgba(var(--gold-rgb, 212, 175, 106), 0.05), 0 30px 80px rgba(22, 54, 45,0.5);
   animation: floatIn 1s ease both;
 }
 
@@ -103,7 +103,7 @@ body {
   font-family: var(--font-body);
   font-size: 16px;
   font-weight: 700;
-  color: #1a1206;
+  color: #16362d;
   background: linear-gradient(180deg, var(--gold-soft), var(--gold));
   border: none;
   border-radius: 999px;
@@ -186,7 +186,7 @@ body {
   font-size: 0.88rem;
   letter-spacing: normal;
   color: var(--gold-soft);
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 1px 8px rgba(22, 54, 45, 0.45);
 }
 .scroll-cue__arrow {
   font-size: 1.2rem;
@@ -211,7 +211,7 @@ body {
   background: linear-gradient(160deg, var(--gold-soft), var(--gold-deep));
   box-shadow:
     0 0 0 1px var(--line),
-    0 18px 44px rgba(0, 0, 0, 0.55),
+    0 18px 44px rgba(22, 54, 45, 0.55),
     0 0 36px rgba(var(--gold-rgb, 212, 175, 106), 0.22);
 }
 #heroPhoto.is-shown {
@@ -247,7 +247,7 @@ body {
   border: 1px solid var(--line);
   border-radius: 14px;
   padding: 16px 6px;
-  background: rgba(255,255,255,0.02);
+  background: rgba(255, 255, 255,0.02);
 }
 .cd__num {
   display: block;
@@ -277,7 +277,7 @@ body {
   padding: 13px 30px;
   transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
 }
-.venue__btn:hover { background: var(--gold); color: #1a1206; transform: translateY(-2px); }
+.venue__btn:hover { background: var(--gold); color: #16362d; transform: translateY(-2px); }
 
 /* صورة القاعة التي يرفعها الزبون — مطويّة تماماً ما لم تُحمَّل صورة فعلاً */
 .venue__photo {
@@ -295,7 +295,7 @@ body {
   border: 1px solid var(--line);
   box-shadow:
     0 0 0 1px rgba(var(--gold-rgb, 212, 175, 106), 0.1),
-    0 18px 44px rgba(0, 0, 0, 0.55),
+    0 18px 44px rgba(22, 54, 45, 0.55),
     0 0 30px rgba(var(--gold-rgb, 212, 175, 106), 0.14);
 }
 
@@ -336,7 +336,7 @@ body {
 /* ====================== الخاتمة ====================== */
 .closing__note { font-family: var(--font-display); font-size: clamp(20px, 5vw, 28px); color: var(--cream); margin-bottom: 10px; }
 .closing__hashtag { color: var(--gold-soft); font-weight: 700; font-size: 15px; letter-spacing: normal; margin-bottom: 18px; }
-.contact { margin: 0 auto 20px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 14px; max-width: 280px; background: rgba(255,255,255,0.03); }
+.contact { margin: 0 auto 20px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 14px; max-width: 280px; background: rgba(255, 255, 255,0.03); }
 .contact__label { display: block; color: var(--muted); font-size: 13px; margin-bottom: 4px; }
 .contact__link { color: var(--gold-soft); font-weight: 700; font-size: 17px; text-decoration: none; }
 .contact__link:hover { text-decoration: underline; }

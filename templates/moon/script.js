@@ -15,9 +15,9 @@ const WEDDING_CONFIG = (typeof window!=="undefined" && window.__INVITE__ && wind
   // تاريخ ووقت الاستقبال/العقيقة: YYYY-MM-DDTHH:MM:SS (نظام 24 ساعة) — لازم مستقبلي
   date: "2026-09-12T18:00:00",
   dateText: "يوم السبت، ١٢ أيلول ٢٠٢٦",
-  timeText: "الساعة السادسة مساءً",
+  timeText: "الساعة السابعة مساءً",
 
-  heroSub: "بشرى سارة",
+  heroSub: "بقلبٍ يمتلئ حمداً وفرحاً، نشارككم بشارة قدوم صغيرنا",
   verse: "أهلاً بأحلى مولود 🍼",  // عبارة ترحيب
 
   // ===== نص الدعوة =====
@@ -30,17 +30,17 @@ const WEDDING_CONFIG = (typeof window!=="undefined" && window.__INVITE__ && wind
 
   // ===== برنامج الاستقبال =====
   program: [
-    { time: "٦:٠٠ مساءً", title: "استقبال الضيوف" },
+    { time: "٦:٠٠ مساءً", title: "استقبال الأحبة" },
     { time: "٦:٤٥ مساءً", title: "التهنئة والتصوير" },
-    { time: "٧:٣٠ مساءً", title: "قصّ الكيكة" },
-    { time: "٨:٣٠ مساءً", title: "العشاء" },
+    { time: "٧:٣٠ مساءً", title: "وليمة الرقص والسهرة" },
+    { time: "٨:٣٠ مساءً", title: "الرقص والسهرة" },
   ],
 
   // ===== ملاحظات =====
   notes: [
     "نرجو الحضور في الموعد لمشاركتنا الفرحة من بدايتها",
     "هناك ركن لطيف لتصوير المولود مع الضيوف",
-    "دعاؤكم وحضوركم أحلى هديّة لقمرنا الصغير",
+    "دعاؤكم والالتزام بالموعد يضفي على الحفل بهاءً لقمرنا الصغير",
   ],
 
   // ===== الخاتمة =====
@@ -105,7 +105,7 @@ function fillContent() {
 
   // سطر ترحيب مبنيٌّ على الاسم
   setText("heroGreet", `أهلاً بـ ${babyName}`);
-  setText("heroKicker", c.heroSub || "بشرى سارة");
+  setText("heroKicker", c.heroSub || "بقلبٍ يمتلئ حمداً وفرحاً، نشارككم بشارة قدوم صغيرنا");
   setText("heroDate", [c.dateText, c.timeText].filter(Boolean).join(" • "));
   setText("invitationText", c.invitationText);
   setText("venueDate", c.dateText);

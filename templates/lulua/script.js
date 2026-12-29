@@ -1,5 +1,5 @@
 /* ============================================================
-   قالب «لؤلؤة» — عيد ميلاد وردي لؤلؤي (نسخةٌ عامّة من تصميم دعوة «حفلة زينة» الوردي، #940).
+   قالب «لؤلؤة» — عيد ميلاد وردي لؤلؤي (نسخةٌ عامّة من تصميم دعوة «حفلة زينة» الوردي، #997f43).
    كل النصوص من محرّر الزبون (window.__INVITE__.config): الاسم (celebrant)، العمر، الصورة
    (images.hero)، الترحيب (heroSub)، التحيّة (verse/greeting)، نصّ الدعوة، الموعد، المكان،
    الخريطة، البرنامج، التنويهات، الختام والوسم والمُضيف. التصميم لعيد ميلادها («Birthday Girl»).
@@ -12,13 +12,13 @@
 
   /* ملفّ القالب الخام (بلا منصّة) يُعرض بهذه البيانات */
   const SAMPLE = {
-    celebrant: "ليان", age: 18, host: "عائلة الربيعي", heroSub: "اليوم نحتفل بشخصٍ استثنائي",
+    celebrant: "سارة", age: 18, host: "عائلة الربيعي", heroSub: "ندعوكم لمشاركتنا ليلةً من الفرح والضحكات",
     verse: "سنة جديدة، أمنيات كثيرة،\nولمّة أحباب تُكمّل الفرحة.",
     invitationText: "بعض الأيام تستحق أن نحتفل بها بطريقةٍ استثنائية… 💌\nيسعدنا دعوتكم لمشاركتنا أمسيةً مميّزة نحتفل فيها بعيد ميلاد الغالية",
-    date: "2026-12-26T19:00:00", dateText: "يوم السبت، ٢٦ كانون الأول ٢٠٢٦", timeText: "الساعة السابعة مساءً",
-    venueName: "قاعة الورد", venueAddr: "بغداد — زيونة", mapUrl: "",
-    program: [{ time: "٧:٠٠ مساءً", title: "استقبال الضيوف" }, { time: "٨:٠٠ مساءً", title: "الكيكة والأمنيات" }, { time: "٩:٠٠ مساءً", title: "العشاء" }],
-    notes: ["حضوركم أجمل هديّة"], closingNote: "كل عام وأنتِ الفرح 💌", hashtag: "#عيد_ميلاد_ليان", images: {},
+    date: "2026-12-26T19:00:00", dateText: "السبت، 28 حزيران ٢٠٢٧", timeText: "الساعة السابعة مساءً",
+    venueName: "قاعة المجد", venueAddr: "بغداد — حي البنوك", mapUrl: "",
+    program: [{ time: "٧:٠٠ مساءً", title: "وصول الضيوف" }, { time: "٨:٠٠ مساءً", title: "إتمام المراسم" }, { time: "٩:٠٠ مساءً", title: "الضيافة" }],
+    notes: ["الالتزام بالموعد يضفي على الحفل بهاءً"], closingNote: "نرجو أن تبقى هذه الليلة ذكرى جميلة لدينا جميعاً", hashtag: "#عيد_ميلاد_سارة", images: {},
   };
   const config = (window.__INVITE__ && window.__INVITE__.config) || SAMPLE;
   const clean = (value) => (value == null ? "" : String(value)).trim();
@@ -137,7 +137,7 @@
     sec.hidden = true;
   }
 
-  setText("closingNote", clean(config.closingNote) || "كل عام وأنتِ الفرح 💌");
+  setText("closingNote", clean(config.closingNote) || "نرجو أن تبقى هذه الليلة ذكرى جميلة لدينا جميعاً");
   setText("closingHashtag", clean(config.hashtag));
   const host = clean(config.host);
   setText("closingHost", host ? `بدعوة من ${host}` : "");
@@ -182,7 +182,7 @@
 
   /* ==================== الكونفيتي والألعاب النارية ==================== */
   const canvas = $("confettiCanvas"), ctx = canvas && canvas.getContext("2d");
-  const colors = ["#ef87a8", "#f7c969", "#d4b8ef", "#96d5cc", "#fff0c2", "#e96391"];
+  const colors = ["#cfefe2", "#f7c969", "#deefe8", "#96d5bb", "#fff0c2", "#c8e9db"];
   let particles = [], animationFrame = 0, lastFrame = 0, stopAt = 0, width = innerWidth, height = innerHeight;
   function resizeCanvas() {
     width = innerWidth; height = innerHeight; if (!canvas || !ctx) return;
@@ -332,7 +332,7 @@
     relight.hidden = false; blowAll.disabled = true; celebrate(140, true);
   }
   /* الشموع متقاربة ومناطق لمسها تتداخل: لمسةٌ على شمعةٍ مطفأة تُطفئ أقرب مشتعلة، فكل لمسةٍ
-     على الكيكة تُطفئ واحدة (درس دعوة زينة، #952) */
+     على الكيكة تُطفئ واحدة (درس دعوة زينة، #439982) */
   candles.forEach((button) => button.addEventListener("click", () => {
     let target = button;
     if (!button.classList.contains("lit")) {

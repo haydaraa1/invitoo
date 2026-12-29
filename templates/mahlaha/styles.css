@@ -1,16 +1,16 @@
 /* «محلاها» — ستارة مخملية تُفتح على ليلة الحنّة: مخمل عنّابي وورد أحمر وذهب النحاس على عاجٍ
    مدمشق، من مشهد الحنّة نفسه. الألوان متغيّرات :root فتصلها «ألوان القالب» */
 :root {
-  --velvet: #5a0a15;
-  --velvet-deep: #3a050d;
-  --crimson: #7d0f1f;
-  --rose: #a3162b;
-  --gold: #b0843e;
-  --gold-soft: #d8b77a;
+  --velvet: #275a45;
+  --velvet-deep: #1b4338;
+  --crimson: #367d60;
+  --rose: #47a37d;
+  --gold: #b0924d;
+  --gold-soft: #d8bb7a;
   --ivory: #fbf7f3;
   --ivory-2: #f4ece5;
-  --ink: #4a1d1d;
-  --ink-soft: #87635a;
+  --ink: #1b4338;
+  --ink-soft: #5a8778;
   --col: 520px;
   --ruqaa: "Aref Ruqaa", "Amiri", serif;
   --naskh: "Amiri", serif;
@@ -25,7 +25,7 @@ body {
   color: var(--ink);
   font-family: var(--naskh);
   /* على الشاشات العريضة: عمود الدعوة على مخملٍ عنّابي */
-  background: radial-gradient(120% 80% at 50% 0%, #7a1020 0%, var(--velvet) 45%, var(--velvet-deep) 100%) fixed;
+  background: radial-gradient(120% 80% at 50% 0%, #357a5d 0%, var(--velvet) 45%, var(--velvet-deep) 100%) fixed;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -35,7 +35,7 @@ body {
   max-width: var(--col);
   margin: 0 auto;
   background: var(--ivory);
-  box-shadow: 0 0 60px rgba(0, 0, 0, .45);
+  box-shadow: 0 0 60px rgba(22, 54, 45, .45);
   overflow: hidden;
 }
 
@@ -134,7 +134,7 @@ body.is-open .line { clip-path: inset(0 0 0 0); opacity: 1; filter: none; animat
   padding: 12px 22px 12px 18px;
   border: 1px solid rgba(var(--gold-soft-rgb, 216, 183, 122), 0.75);
   border-radius: 999px;
-  background: rgba(40, 3, 9, .55);
+  background: rgba(22, 54, 45, .55);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   color: #fff7ea;
@@ -143,7 +143,7 @@ body.is-open .line { clip-path: inset(0 0 0 0); opacity: 1; filter: none; animat
   font-weight: 600;
   letter-spacing: 0;
   white-space: nowrap;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px rgba(255, 255, 255, .06);
+  box-shadow: 0 10px 30px rgba(22, 54, 45, .35), inset 0 0 0 1px rgba(255, 255, 255, .06);
   cursor: pointer;
   animation: hint-in .9s .4s both ease-out;
   transition: opacity .45s ease, transform .45s ease;
@@ -176,10 +176,10 @@ body.is-open .tap-hint { opacity: 0; transform: translateX(-50%) translateY(10px
   gap: 2px;
   padding: 8px 18px 6px;
   border-radius: 999px;
-  background: rgba(40, 3, 9, .5);
+  background: rgba(22, 54, 45, .5);
   -webkit-backdrop-filter: blur(5px);
   backdrop-filter: blur(5px);
-  color: #fff3e3;
+  color: #f6fffb;
   font-family: var(--ui);
   font-size: 14px;
   text-decoration: none;
@@ -309,7 +309,7 @@ body.is-open.scrolled .scroll-cue { opacity: 0; pointer-events: none; transition
   margin-top: 12px;
   padding: 10px 22px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #8f1424, var(--crimson));
+  background: linear-gradient(180deg, #3e8f6e, var(--crimson));
   color: #fff6ea;
   font-family: var(--ui);
   font-size: 16px;
@@ -327,7 +327,7 @@ body.is-open.scrolled .scroll-cue { opacity: 0; pointer-events: none; transition
   color: #fff4e6;
   background:
     radial-gradient(120% 100% at 50% 0%, rgba(255, 255, 255, .08), rgba(255, 255, 255, 0) 60%),
-    linear-gradient(180deg, #7a1020, var(--velvet));
+    linear-gradient(180deg, #357a5d, var(--velvet));
   box-shadow: 0 12px 28px rgba(var(--velvet-rgb, 90, 10, 21), 0.28), inset 0 0 0 1px rgba(var(--gold-soft-rgb, 216, 183, 122), 0.45);
 }
 .countdown[hidden] { display: none; }

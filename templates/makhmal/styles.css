@@ -6,23 +6,23 @@
    ============================================================ */
 
 :root{
-  --umber:#3d2b1d;        /* أعمق ظلّ بطيّات الستارة */
-  --mocha:#6d5138;
-  --taupe:#a98a6c;
-  --sand:#d8c3a5;
+  --umber:#4a3c1e;        /* أعمق ظلّ بطيّات الستارة */
+  --mocha:#6d5d38;
+  --taupe:#a9966b;
+  --sand:#d8c18e;
   --champ:#ffffff;        /* أرضية الصفحة: بيضاء كبدلة العريس وفستان العروس (طلب كرار) — الأحمر والذهب يحملان اللون */
   --ivory:#faf5eb;
-  --gold:#c2994f;
+  --gold:#c2a155;
   --gold-hi:#ecd7a2;      /* خيوط الأنوار */
-  --gold-ink:#8e692f;     /* ذهب مادّي للحبر — من شريط البشت بالصورة؛ --gold لونُ نورٍ لا حبر (تباينه ١٫٨٩:١) */
-  --blush:#d7b0a8;        /* الورد الوردي بالأطراف */
-  --ink:#4a3728;
-  --ink-soft:#83705c;
+  --gold-ink:#8e763e;     /* ذهب مادّي للحبر — من شريط البشت بالصورة؛ --gold لونُ نورٍ لا حبر (تباينه ١٫٨٩:١) */
+  --blush:#9ad7c2;        /* الورد الوردي بالأطراف */
+  --ink:#4a3c1e;
+  --ink-soft:#837556;
   /* نصوص الدخولية (الباب) — متغيّرات كي يبدّلها زبون VIP من «ألوان القالب»
      بلا لمس القالب. */
   --cover-name:#fff7e7;    /* الأسماء على الباب */
-  --cover-kicker:#f3e6cd;  /* سطر «دعوة زفاف» */
-  --cover-hint:#efe1c8;    /* سطر «المسوا الباب…» */
+  --cover-kicker:#e7f3ee;  /* سطر «دعوة زفاف» */
+  --cover-hint:#e3efea;    /* سطر «المسوا الباب…» */
   --disp:"Aref Ruqaa", serif;
   --serif:"Amiri", serif;
   --body:"Tajawal", system-ui, sans-serif;
@@ -49,7 +49,7 @@ img,video{max-width:100%}
   position:fixed; inset:0; z-index:50;
   /* ملصق الفيديو خلفيةً للباب: بين الضغطة وأول إطار (آيفون لا يحمّل الفيديو قبل اللمسة)
      كان العنصر شفّافاً فوق البنّي الداكن فتومض الشاشة معتمة لجزء من الثانية */
-  background:#241a12 url("./assets/poster.jpg") center/cover no-repeat;
+  background:#16362d url("./assets/poster.jpg") center/cover no-repeat;
   cursor:pointer; overflow:hidden;
   transition:opacity 1.15s ease, visibility 1.15s;
 }
@@ -65,11 +65,11 @@ img,video{max-width:100%}
 .cover__veil{
   position:absolute; inset:0; pointer-events:none;
   background:
-    radial-gradient(132% 82% at 50% 40%, transparent 32%, rgba(28,18,10,.34) 70%, rgba(18,12,6,.70) 100%),
+    radial-gradient(132% 82% at 50% 40%, transparent 32%, rgba(22, 54, 45,.34) 70%, rgba(22, 54, 45,.70) 100%),
     linear-gradient(180deg,
-      rgba(23,15,8,0) 0%, rgba(23,15,8,0) 34%,
-      rgba(23,15,8,.16) 50%, rgba(22,14,8,.28) 68%,
-      rgba(20,13,7,.42) 82%, rgba(17,11,6,.54) 92%, rgba(15,10,5,.62) 100%);
+      rgba(22, 54, 45,0) 0%, rgba(22, 54, 45,0) 34%,
+      rgba(22, 54, 45,.16) 50%, rgba(22, 54, 45,.28) 68%,
+      rgba(22, 54, 45,.42) 82%, rgba(22, 54, 45,.54) 92%, rgba(22, 54, 45,.62) 100%);
 }
 /* الأسماء بأعلى الغلاف: هناك الباب داكن فتُقرأ بلا أي حاجب. وأسفلُ الكادر
    ذيلُ الدانتيل — يُترك مضاءً، والتلميح يعتمد على ظلّه لا على تعتيم الكادر.
@@ -83,13 +83,13 @@ img,video{max-width:100%}
   content:""; position:absolute; inset:0 0 auto 0; z-index:-1;
   height:clamp(190px, 34vh, 320px); pointer-events:none;
   background:linear-gradient(180deg,
-    rgba(24,16,9,.60) 0%, rgba(24,16,9,.22) 53%, rgba(24,16,9,.04) 88%, rgba(24,16,9,0) 100%);
+    rgba(22, 54, 45,.60) 0%, rgba(22, 54, 45,.22) 53%, rgba(22, 54, 45,.04) 88%, rgba(22, 54, 45,0) 100%);
 }
 .cover__kicker{
   margin:0 0 9px;
   font-size:.82rem; font-weight:500; word-spacing:.4em;
   color:var(--cover-kicker);
-  text-shadow:0 1px 3px rgba(16,10,4,.9), 0 2px 12px rgba(18,11,5,.75);
+  text-shadow:0 1px 3px rgba(22, 54, 45,.9), 0 2px 12px rgba(22, 54, 45,.75);
 }
 .cover__rule{
   display:block; width:132px; height:1px; margin:0 auto 14px;
@@ -105,14 +105,14 @@ img,video{max-width:100%}
   /* inline-block + nowrap: بلا هذين يلتفّ النص بدل أن يفيض، فلا يقيس
      الحارس شيئاً (scrollWidth لعنصر block لا يتجاوز أباه أبداً). */
   display:inline-block; white-space:nowrap; max-width:100%;
-  margin:0; -webkit-text-stroke:.4px rgba(216,178,108,.38);
+  margin:0; -webkit-text-stroke:.4px rgba(216, 183, 108,.38);
   font-family:var(--disp); font-weight:700;
   /* ⚠️ لا letter-spacing مع «عرف رقعة» — يُعطّل الروابط الإلزامية فتسقط
      ميم «محمد» (٨٥٫٦ ← ٧١ بكسل: النصّ يضيق لأن حرفاً ذهب). */
   font-size:clamp(2.5rem, 11.4vw, 4.2rem);
   line-height:1.14;
   color:var(--cover-name);
-  text-shadow:0 1px 2px rgba(16,10,4,.9), 0 2px 8px rgba(18,11,5,.85), 0 6px 26px rgba(18,11,5,.75), 0 0 40px rgba(var(--gold-hi-rgb, 236, 215, 162), 0.28);
+  text-shadow:0 1px 2px rgba(22, 54, 45,.9), 0 2px 8px rgba(22, 54, 45,.85), 0 6px 26px rgba(22, 54, 45,.75), 0 0 40px rgba(var(--gold-hi-rgb, 236, 215, 162), 0.28);
 }
 /* ⚠️ نصّ فوق فيديو متغيّر السطوع: هالة تتلاشى داخل الصندوق قبل حافته،
    فلا تظهر حوافّ مستطيلة ولا يذوب النص حين يغمر الضوءُ المشهد. */
@@ -120,7 +120,7 @@ img,video{max-width:100%}
   margin:0 0 26px;
   font-size:.95rem; font-weight:400;
   color:var(--cover-hint);
-  text-shadow:0 1px 3px rgba(16,10,4,.95), 0 2px 12px rgba(18,11,5,.9);
+  text-shadow:0 1px 3px rgba(22, 54, 45,.95), 0 2px 12px rgba(22, 54, 45,.9);
   animation:hintPulse 3.4s ease-in-out infinite;
 }
 @keyframes hintPulse{0%,100%{opacity:.82}50%{opacity:1}}
@@ -170,22 +170,22 @@ img,video{max-width:100%}
 .plaque__board{
   display:block; position:relative;
   padding:6px 20px 8px; border-radius:4px;
-  background:linear-gradient(157deg, #e8d3a4 0%, #cdae74 40%, #b8934f 72%, #dcc189 100%);
+  background:linear-gradient(157deg, #e8d3a4 0%, #cdb274 40%, #b89950 72%, #dcc389 100%);
   box-shadow:
-    0 5px 14px rgba(12,7,3,.5),
-    inset 0 1px 0 rgba(255,248,228,.5),
-    inset 0 -1px 0 rgba(78,54,20,.42);
+    0 5px 14px rgba(22, 54, 45,.5),
+    inset 0 1px 0 rgba(246, 255, 251,.5),
+    inset 0 -1px 0 rgba(74, 60, 30,.42);
 }
 /* حافّة داخلية محفورة — تعطيها سماكةً بلا صورة */
 .plaque__board::before{
   content:""; position:absolute; inset:2.5px;
-  border:1px solid rgba(86,60,22,.3); border-radius:2px; pointer-events:none;
+  border:1px solid rgba(74, 60, 30,.3); border-radius:2px; pointer-events:none;
 }
 .plaque__board b{
   display:block; font-family:var(--disp); font-weight:700;
   font-size:1.06rem; line-height:1.45; color:var(--umber);
   /* نقشٌ غائر: ضوءٌ تحت الحرف وظلٌّ فوقه */
-  text-shadow:0 1px 0 rgba(255,246,222,.5), 0 -1px 0 rgba(66,45,16,.25);
+  text-shadow:0 1px 0 rgba(245, 255, 250,.5), 0 -1px 0 rgba(74, 60, 30,.25);
 }
 /* مع انفتاح الباب تنسحب — يافطةٌ معلّقة أمام بابٍ ينفتح تبدو معلّقة بالهواء */
 .cover.is-playing .plaque{opacity:0; pointer-events:none}
@@ -199,11 +199,11 @@ img,video{max-width:100%}
 .cover__taps{position:absolute; inset:0; pointer-events:none; z-index:3}
 .tapring{
   position:absolute; width:22px; height:22px; margin:-11px 0 0 -11px;
-  border-radius:50%; border:1px solid rgba(246,232,198,.8);
+  border-radius:50%; border:1px solid rgba(231, 246, 240,.8);
   box-shadow:0 0 14px rgba(var(--gold-hi-rgb, 236, 215, 162), 0.5);
   animation:tapOut 1s cubic-bezier(.2,.7,.3,1) forwards;
 }
-@keyframes tapOut{to{transform:scale(4.6); opacity:0; border-color:rgba(246,232,198,0)}}
+@keyframes tapOut{to{transform:scale(4.6); opacity:0; border-color:rgba(231, 246, 240,0)}}
 
 .cover.is-playing{cursor:default}
 .cover.is-playing .cover__ui{opacity:0; transform:translateY(12px); pointer-events:none}
@@ -216,8 +216,8 @@ img,video{max-width:100%}
 .cover::after{
   content:""; position:absolute; inset:0; z-index:4; pointer-events:none; opacity:0;
   background:
-    radial-gradient(62% 42% at 54% 32%, #fffdf6 0%, rgba(255,252,242,.97) 40%, rgba(248,239,220,.93) 100%),
-    linear-gradient(180deg, #f8efdc, var(--champ));
+    radial-gradient(62% 42% at 54% 32%, #fffdf6 0%, rgba(255, 252, 242,.97) 40%, rgba(239, 248, 244,.93) 100%),
+    linear-gradient(180deg, #eff8f4, var(--champ));
 }
 .cover.is-flood::after{opacity:1; transition:opacity 1.15s cubic-bezier(.4,0,.2,1)}
 .cover.is-flood .cover__vid{filter:brightness(1.22); transition:filter 1.15s ease}
@@ -243,8 +243,8 @@ img,video{max-width:100%}
   position:absolute;
   width:var(--spark-size, 3px); height:var(--spark-size, 3px);
   border-radius:50%;
-  background:#fff4d2;
-  box-shadow:0 0 7px #f0d49c, 0 0 16px rgba(240,212,156,.5);
+  background:#f1fff9;
+  box-shadow:0 0 7px #f0d49c, 0 0 16px rgba(240, 212, 156,.5);
   animation:glint var(--spark-duration, 3.6s) ease-in-out infinite;
   animation-delay:var(--spark-delay, 0s);
 }
@@ -289,8 +289,8 @@ img,video{max-width:100%}
   /* الحماية تتركّز تحت النصّ لا على الكادر كلّه: اسم القالب من خيوط
      الأنوار، والتعتيم العريض كان ينزل بسطوعها من ١٣٨ إلى ٦٠. */
   background:
-    radial-gradient(78% 47% at 50% 16%, rgba(46,29,15,.66) 0%, rgba(46,29,15,.34) 52%, transparent 80%),
-    linear-gradient(180deg, rgba(52,34,19,.30) 0%, rgba(52,34,19,.20) 18%, rgba(52,34,19,.10) 32%, rgba(52,34,19,.03) 44%, transparent 56%),
+    radial-gradient(78% 47% at 50% 16%, rgba(22, 54, 45,.66) 0%, rgba(22, 54, 45,.34) 52%, transparent 80%),
+    linear-gradient(180deg, rgba(74, 60, 30,.30) 0%, rgba(74, 60, 30,.20) 18%, rgba(74, 60, 30,.10) 32%, rgba(74, 60, 30,.03) 44%, transparent 56%),
     linear-gradient(0deg, var(--champ) 0%, rgba(var(--champ-rgb, 236, 220, 196), 0.55) 4%, transparent 15%);
 }
 .stage__inner{
@@ -303,13 +303,13 @@ img,video{max-width:100%}
   display:inline-block;
   margin:0 0 10px;
   font-family:var(--body); font-size:.9rem; font-weight:500;
-  word-spacing:.36em; color:#f6ecd8;
-  text-shadow:0 1px 3px rgba(22,14,6,.9), 0 2px 12px rgba(24,15,7,.7);
+  word-spacing:.36em; color:#edf6f2;
+  text-shadow:0 1px 3px rgba(22, 54, 45,.9), 0 2px 12px rgba(22, 54, 45,.7);
 }
 .stage__orn{
   display:block; margin:2px auto 8px;
   font-size:1rem; color:var(--gold-hi);
-  text-shadow:0 0 14px rgba(var(--gold-hi-rgb, 236, 215, 162), 0.7), 0 2px 6px rgba(24,15,7,.8);
+  text-shadow:0 0 14px rgba(var(--gold-hi-rgb, 236, 215, 162), 0.7), 0 2px 6px rgba(22, 54, 45,.8);
 }
 .couple{
   display:grid; justify-items:center;
@@ -317,7 +317,7 @@ img,video{max-width:100%}
   font-family:var(--disp); font-weight:700;
   font-size:clamp(3rem, 13.4vw, 5rem);
   line-height:1.14; color:#fff8e9;
-  text-shadow:0 2px 8px rgba(22,13,6,.85), 0 4px 24px rgba(22,13,6,.7), 0 0 46px rgba(var(--gold-hi-rgb, 236, 215, 162), 0.26);
+  text-shadow:0 2px 8px rgba(22, 54, 45,.85), 0 4px 24px rgba(22, 54, 45,.7), 0 0 46px rgba(var(--gold-hi-rgb, 236, 215, 162), 0.26);
 }
 /* هامش سالب طفيف يقارب السطرين فيُقرآن اسماً واحداً لا سطرين منفصلين.
    والشعرة الذهبية بـtext-stroke: التقنية الوحيدة التي تُذهّب النصّ العربي
@@ -329,7 +329,7 @@ img,video{max-width:100%}
 .couple__name{
   display:block; max-width:92vw; margin:-.18em 0 -.12em;
   line-height:1.38;
-  -webkit-text-stroke:.5px rgba(216,178,108,.42);
+  -webkit-text-stroke:.5px rgba(216, 183, 108,.42);
 }
 .couple__amp{
   display:block; margin:.22em 0 .08em;
@@ -337,21 +337,21 @@ img,video{max-width:100%}
      حرفاً مشوّهاً. الطراز العادي يعطي علامةً كلاسيكية أنيقة. */
   font-family:var(--serif);
   font-size:.5em; color:var(--gold-hi);
-  text-shadow:0 1px 3px rgba(20,12,5,.9), 0 0 20px rgba(var(--gold-hi-rgb, 236, 215, 162), 0.7);
+  text-shadow:0 1px 3px rgba(22, 54, 45,.9), 0 0 20px rgba(var(--gold-hi-rgb, 236, 215, 162), 0.7);
 }
 .stage__date{
   display:inline-block;
   margin:0 0 10px; padding:8px 26px;
-  font-family:var(--serif); font-size:1.03rem; color:#f8efdd;
+  font-family:var(--serif); font-size:1.03rem; color:#eff8f4;
   border-top:1px solid rgba(var(--gold-hi-rgb, 236, 215, 162), 0.4);
   border-bottom:1px solid rgba(var(--gold-hi-rgb, 236, 215, 162), 0.4);
-  text-shadow:0 1px 3px rgba(22,14,6,.9), 0 2px 12px rgba(24,15,7,.66);
+  text-shadow:0 1px 3px rgba(22, 54, 45,.9), 0 2px 12px rgba(22, 54, 45,.66);
 }
 .stage__sub{
   display:inline-block;
   margin:0 auto; max-width:34ch;
-  font-size:.97rem; line-height:1.95; color:#f0e3cb;
-  text-shadow:0 1px 3px rgba(22,14,6,.88), 0 2px 12px rgba(24,15,7,.64);
+  font-size:.97rem; line-height:1.95; color:#e4f0eb;
+  text-shadow:0 1px 3px rgba(22, 54, 45,.88), 0 2px 12px rgba(22, 54, 45,.64);
 }
 /* ⚠️ مثبّت أسفل الواجهة لا آخرَ كتلة النصّ: هناك كان يقع عند ٣٩٣-٤٤٧ بينما
    رأس العريس يبدأ عند ٤٤٠ (مقيسٌ على الصورة) — فالسهم يهبط على الوجه.
@@ -361,15 +361,15 @@ img,video{max-width:100%}
   margin-top:auto;                              /* يدفعه للقاع بلا تراكب */
   margin-bottom:calc(14px + var(--bars));
   width:100%; display:block; padding:0 20px; text-align:center;
-  font-size:.78rem; word-spacing:.28em; color:#f6ecd8;
-  text-shadow:0 1px 3px rgba(16,10,4,.95), 0 2px 10px rgba(18,11,5,.9), 0 0 24px rgba(18,11,5,.7);
+  font-size:.78rem; word-spacing:.28em; color:#edf6f2;
+  text-shadow:0 1px 3px rgba(22, 54, 45,.95), 0 2px 10px rgba(22, 54, 45,.9), 0 0 24px rgba(22, 54, 45,.7);
 }
 /* تدرّج بعرض الشاشة يتلاشى صعوداً — يعيد التباين فوق الفستان الأبيض بلا صندوق */
 .stage__floorfade{
   position:absolute; inset:auto 0 0 0; height:calc(190px + var(--bars)); z-index:2;
   pointer-events:none;
   background:linear-gradient(180deg,
-    rgba(38,24,13,0) 0%, rgba(38,24,13,.10) 34%, rgba(38,24,13,.26) 62%, rgba(38,24,13,.42) 100%);
+    rgba(22, 54, 45,0) 0%, rgba(22, 54, 45,.10) 34%, rgba(22, 54, 45,.26) 62%, rgba(22, 54, 45,.42) 100%);
 }
 .scroll-cue em{font-style:normal; margin:0 8px; color:var(--gold-hi); opacity:.9}
 .scroll-cue b{display:block; margin-top:6px; font-weight:400; animation:cueBob 2.2s ease-in-out infinite}
@@ -395,7 +395,7 @@ img,video{max-width:100%}
      يبدأ بعد الواجهة بالبكسل فلا يقع خطٌّ أفقي عند حافّتها مهما طال النصّ. */
   background:
     radial-gradient(150% 480px at 50% calc(var(--stage-h) + 300px),
-      rgba(255,246,232,.55) 0%, transparent 62%),
+      rgba(255, 246, 232,.55) 0%, transparent 62%),
     linear-gradient(180deg,
       var(--champ) 0px,
       var(--champ) calc(var(--stage-h) + 40px),
@@ -415,10 +415,10 @@ img,video{max-width:100%}
   background-size:5px 7px, 5px 9px, 5px 8px;
   background-position:0 0, 5px 3px, 10px 5px;
   background-repeat:repeat-y;
-  filter:drop-shadow(0 0 1.8px rgba(255,247,228,.85)) drop-shadow(0 0 5px rgba(var(--gold-hi-rgb, 236, 215, 162), 0.35));
+  filter:drop-shadow(0 0 1.8px rgba(246, 255, 251,.85)) drop-shadow(0 0 5px rgba(var(--gold-hi-rgb, 236, 215, 162), 0.35));
   /* تتلاشى نزولاً فلا تنتهي بحافّة مقصوصة */
-  -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,.25) 0%, #000 14%, #000 52%, transparent 100%);
-  mask-image:linear-gradient(180deg, rgba(0,0,0,.25) 0%, #000 14%, #000 52%, transparent 100%);
+  -webkit-mask-image:linear-gradient(180deg, rgba(22, 54, 45,.25) 0%, #16362d 14%, #16362d 52%, transparent 100%);
+  mask-image:linear-gradient(180deg, rgba(22, 54, 45,.25) 0%, #16362d 14%, #16362d 52%, transparent 100%);
   -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
   opacity:.6;
   /* ⚠️ متغيّران منفصلان: السكربت كان يكتب animation-duration واحدة لاختصارٍ
@@ -460,7 +460,7 @@ img,video{max-width:100%}
 .lamp{
   display:block; width:12px; height:12px; margin:0 auto 18px;
   border-radius:50%;
-  background:radial-gradient(circle at 42% 36%, #fff7e4 0%, var(--gold-hi) 42%, var(--gold) 100%);
+  background:radial-gradient(circle at 42% 36%, #f6fffb 0%, var(--gold-hi) 42%, var(--gold) 100%);
   box-shadow:0 0 16px rgba(var(--gold-hi-rgb, 236, 215, 162), 0.9), 0 0 34px rgba(var(--gold-rgb, 194, 153, 79), 0.42);
   position:relative;
 }
@@ -537,8 +537,8 @@ img,video{max-width:100%}
   min-width:0; padding:1rem .25rem .8rem;
   border:1px solid rgba(var(--gold-rgb, 194, 153, 79), 0.34);
   border-radius:1.6rem 1.6rem .7rem .7rem;
-  background:linear-gradient(180deg, rgba(255,253,248,.92) 0%, rgba(250,242,229,.7) 100%);
-  box-shadow:0 10px 26px rgba(var(--mocha-rgb, 109, 81, 56), 0.1), inset 0 1px 0 rgba(255,255,255,.9);
+  background:linear-gradient(180deg, rgba(255, 253, 248,.92) 0%, rgba(250, 242, 229,.7) 100%);
+  box-shadow:0 10px 26px rgba(var(--mocha-rgb, 109, 81, 56), 0.1), inset 0 1px 0 rgba(255, 255, 255,.9);
 }
 /* السلك — منسوخ حرفياً من .lamp::before فيقرأه القالب لغته لا زخرفة جديدة */
 .cd__u::before{
@@ -551,7 +551,7 @@ img,video{max-width:100%}
   font-family:var(--serif); font-weight:400;
   font-size:clamp(1.6rem, 7.6vw, 2.35rem); line-height:1;
   color:var(--gold-ink);
-  text-shadow:0 1px 0 rgba(255,255,255,.8);
+  text-shadow:0 1px 0 rgba(255, 255, 255,.8);
 }
 .cd__l{
   display:block; margin-top:.55rem;
@@ -582,7 +582,7 @@ img,video{max-width:100%}
 }
 .sched__dot{
   width:9px; height:9px; margin:0 auto; border-radius:50%;
-  background:radial-gradient(circle at 40% 35%, #fff7e4, var(--gold-hi) 45%, var(--gold));
+  background:radial-gradient(circle at 40% 35%, #f6fffb, var(--gold-hi) 45%, var(--gold));
   box-shadow:0 0 12px rgba(var(--gold-hi-rgb, 236, 215, 162), 0.95), 0 0 24px rgba(var(--gold-rgb, 194, 153, 79), 0.4);
 }
 .sched__event{
@@ -596,7 +596,7 @@ img,video{max-width:100%}
   display:none;                          /* الإظهار من .venue.has-photo */
   width:100%; max-width:300px; height:250px; margin:0 auto 18px;
   border-radius:150px 150px 18px 18px;   /* قنطرة — صدى الباب */
-  background-color:#e7dcc0;              /* وإلا بانت قنطرة مثقوبة ريثما تُحمّل */
+  background-color:#dbe7e2;              /* وإلا بانت قنطرة مثقوبة ريثما تُحمّل */
   background-size:cover; background-position:center;
   border:1px solid rgba(var(--gold-rgb, 194, 153, 79), 0.34);
   box-shadow:0 14px 34px rgba(var(--mocha-rgb, 109, 81, 56), 0.16);
@@ -610,12 +610,12 @@ img,video{max-width:100%}
   display:inline-flex; align-items:center; gap:9px;
   padding:12px 30px; border-radius:999px;
   /* ذهبٌ مُضاء لا معدنٌ مصقول: كل ذهب الصورة ضوء، ولا انعكاس معدني فيها */
-  background:linear-gradient(180deg, #dcb877 0%, var(--gold) 100%);
-  border:1px solid rgba(255,241,205,.40);
-  color:#3a2a16; text-decoration:none; font-weight:700; font-size:.94rem;
+  background:linear-gradient(180deg, #dcbd77 0%, var(--gold) 100%);
+  border:1px solid rgba(240, 255, 248,.40);
+  color:#4a3c1e; text-decoration:none; font-weight:700; font-size:.94rem;
   box-shadow:0 10px 26px rgba(var(--gold-rgb, 194, 153, 79), 0.28),
              0 0 26px rgba(var(--gold-hi-rgb, 236, 215, 162), 0.45),
-             inset 0 1px 0 rgba(255,250,235,.65);
+             inset 0 1px 0 rgba(255, 250, 235,.65);
   transition:transform .16s cubic-bezier(.3,.8,.4,1), box-shadow .25s ease;
   -webkit-tap-highlight-color:transparent;
 }
@@ -626,14 +626,14 @@ img,video{max-width:100%}
     transform:translateY(-2px);
     box-shadow:0 14px 32px rgba(var(--gold-rgb, 194, 153, 79), 0.34),
                0 0 30px rgba(var(--gold-hi-rgb, 236, 215, 162), 0.55),
-               inset 0 1px 0 rgba(255,250,235,.7);
+               inset 0 1px 0 rgba(255, 250, 235,.7);
   }
 }
 .venue__map:active{
   transform:translateY(0) scale(.965);
   box-shadow:0 6px 16px rgba(var(--gold-rgb, 194, 153, 79), 0.3),
              0 0 18px rgba(var(--gold-hi-rgb, 236, 215, 162), 0.4),
-             inset 0 1px 0 rgba(255,250,235,.65);
+             inset 0 1px 0 rgba(255, 250, 235,.65);
 }
 
 /* ===== التنويهات ===== */
@@ -647,7 +647,7 @@ img,video{max-width:100%}
 .notes__mark{
   flex:0 0 auto; margin-top:.55em;
   width:6px; height:6px; border-radius:50%;
-  background:radial-gradient(circle at 40% 35%, #fff8e6, #d9b878 55%, #96702c 100%);
+  background:radial-gradient(circle at 40% 35%, #fff8e6, #d9bb78 55%, #967c41 100%);
   box-shadow:0 0 9px rgba(var(--gold-hi-rgb, 236, 215, 162), 0.7);
 }
 
@@ -662,8 +662,8 @@ img,video{max-width:100%}
   border:1px solid rgba(var(--gold-rgb, 194, 153, 79), 0.34);
   /* نفس مادّة بطاقة العدّاد — كريميٌّ منقوش لكل فعلٍ عدا الخريطة.
      هدوءه مقصود: ذهبٌ ممتلئ لفعلٍ واحد فقط. */
-  background:linear-gradient(180deg, rgba(255,253,248,.95) 0%, rgba(250,242,229,.78) 100%);
-  box-shadow:0 8px 20px rgba(var(--mocha-rgb, 109, 81, 56), 0.1), inset 0 1px 0 rgba(255,255,255,.9);
+  background:linear-gradient(180deg, rgba(255, 253, 248,.95) 0%, rgba(250, 242, 229,.78) 100%);
+  box-shadow:0 8px 20px rgba(var(--mocha-rgb, 109, 81, 56), 0.1), inset 0 1px 0 rgba(255, 255, 255,.9);
   color:var(--mocha); text-decoration:none;
   font-family:var(--serif); font-weight:400; font-size:1.05rem;
   transition:transform .16s cubic-bezier(.3,.8,.4,1), background-color .2s ease, border-color .2s ease;
@@ -700,14 +700,14 @@ img,video{max-width:100%}
   background:url("./assets/floor.jpg") 50% 0/cover;
   opacity:.2;
   /* يثبت حتى القاع: الصفحة تنتهي هنا، فتلاشيه قبلها يُظهر الرخام مقطوعاً */
-  -webkit-mask-image:linear-gradient(180deg, transparent 0%, #000 20%, #000 100%);
-  mask-image:linear-gradient(180deg, transparent 0%, #000 20%, #000 100%);
+  -webkit-mask-image:linear-gradient(180deg, transparent 0%, #16362d 20%, #16362d 100%);
+  mask-image:linear-gradient(180deg, transparent 0%, #16362d 20%, #16362d 100%);
 }
 /* خطّ الأفق: وميضٌ ناعم حيث تلتقي الستائر بالأرضية بدل حافّة قاطعة.
    z-index صريح على الاثنين: ::after يُرسم فوقه بترتيب المصدر فيطمسه. */
 .hall__floor::before{
   content:""; position:absolute; inset:0 0 auto 0; height:26px; z-index:1;
-  background:linear-gradient(180deg, rgba(var(--champ-rgb, 236, 220, 196), 0.9) 0%, rgba(255,250,240,.55) 45%, transparent 100%);
+  background:linear-gradient(180deg, rgba(var(--champ-rgb, 236, 220, 196), 0.9) 0%, rgba(255, 250, 240,.55) 45%, transparent 100%);
 }
 
 /* ============================================================
@@ -755,19 +755,19 @@ img,video{max-width:100%}
   padding:46px 40px 34px;
   border-radius:26px 26px 18px 18px;
   background:
-    radial-gradient(120% 60% at 50% 0%, rgba(255,252,244,.96) 0%, rgba(250,242,228,.9) 70%, rgba(244,232,212,.9) 100%);
+    radial-gradient(120% 60% at 50% 0%, rgba(255, 252, 244,.96) 0%, rgba(250, 242, 228,.9) 70%, rgba(234, 244, 240,.9) 100%);
   border:1px solid rgba(var(--gold-rgb, 194, 153, 79), 0.4);
   box-shadow:
     0 18px 40px rgba(var(--mocha-rgb, 109, 81, 56), 0.14),
-    inset 0 0 0 6px rgba(255,255,255,.55),
+    inset 0 0 0 6px rgba(255, 255, 255,.55),
     inset 0 0 0 7px rgba(var(--gold-rgb, 194, 153, 79), 0.22);
 }
 /* الحاشية العلوية: أطرافٌ مخملية مقوّسة بحدٍّ ذهبي */
 .inv-card__valance{
   position:absolute; inset:0 0 auto 0; height:22px; z-index:4; pointer-events:none;
   background:
-    radial-gradient(circle at 50% -6px, #8d1424 0 15px, transparent 15.5px) 0 0/30px 22px repeat-x,
-    linear-gradient(180deg, #5d0a17, #8d1424) 0 0/100% 7px no-repeat;
+    radial-gradient(circle at 50% -6px, #3e8d6c 0 15px, transparent 15.5px) 0 0/30px 22px repeat-x,
+    linear-gradient(180deg, #285d47, #3e8d6c) 0 0/100% 7px no-repeat;
 }
 /* حدٌّ ذهبي يلي حافّة الأطراف: حلقةٌ بالمركز نفسه خلف نصف القطر */
 .inv-card__valance::after{
@@ -778,9 +778,9 @@ img,video{max-width:100%}
 .drape{
   position:absolute; top:0; bottom:0; width:51%; z-index:3; pointer-events:none;
   background:
-    linear-gradient(180deg, rgba(255,190,190,.16) 0%, transparent 28%, rgba(20,0,5,.28) 100%),
+    linear-gradient(180deg, rgba(235, 255, 246,.16) 0%, transparent 28%, rgba(22, 54, 45,.28) 100%),
     repeating-linear-gradient(90deg,
-      #4e0812 0px, #7a1020 7px, #b01d31 12px, #c8283c 14px, #941628 19px, #5e0a17 26px);
+      #1b4338 0px, #357a5d 7px, #4db087 12px, #57c89a 14px, #419471 19px, #295e48 26px);
   transition:transform 1.9s cubic-bezier(.66,0,.22,1) .45s;
 }
 .drape--r{right:0; transform-origin:100% 50%}
@@ -788,8 +788,8 @@ img,video{max-width:100%}
 /* حبل الربط الذهبي */
 .drape i{
   position:absolute; inset:58% 0 auto 0; height:9px;
-  background:linear-gradient(180deg, #f3dfa6, var(--gold, #c2994f) 55%, var(--gold-ink, #8e692f));
-  box-shadow:0 1px 3px rgba(40,6,10,.45);
+  background:linear-gradient(180deg, #f3dfa6, var(--gold, #c2a155) 55%, var(--gold-ink, #8e763e));
+  box-shadow:0 1px 3px rgba(22, 54, 45,.45);
   opacity:0; transition:opacity .6s ease 1.9s;
 }
 .invitation.is-visible .drape--r, .invitation.is-visible .drape--l{transform:scaleX(.075)}
@@ -809,9 +809,9 @@ img,video{max-width:100%}
   border-radius:50% 50% 16px 16px / 35.7% 35.7% 16px 16px;
   box-shadow:
     0 0 0 1px rgba(var(--gold-rgb, 194, 153, 79), 0.75),
-    0 0 0 5px rgba(255,251,242,.95),
+    0 0 0 5px rgba(255, 251, 242,.95),
     0 0 0 6.5px rgba(var(--gold-rgb, 194, 153, 79), 0.6),
-    0 22px 46px rgba(70,10,18,.28);
+    0 22px 46px rgba(27, 67, 56,.28);
   touch-action:none;
 }
 .vscratch__card{
@@ -819,7 +819,7 @@ img,video{max-width:100%}
   display:flex; flex-direction:column; align-items:center; justify-content:center;
   padding:30% 16px 12%;
   background:
-    radial-gradient(90% 55% at 50% 30%, rgba(255,250,236,.98) 0%, rgba(248,236,214,.94) 62%, #efdcbd 100%);
+    radial-gradient(90% 55% at 50% 30%, rgba(255, 250, 236,.98) 0%, rgba(237, 248, 243,.94) 62%, #efdcbd 100%);
   text-align:center;
 }
 /* قوسٌ ذهبي داخلي يكرّر إطار الباب، ونجمةٌ في قمّته */
@@ -837,7 +837,7 @@ img,video{max-width:100%}
   display:block; padding:.06em .1em 0;
   font-family:var(--serif); font-weight:700;
   font-size:clamp(4.4rem, 23vw, 5.8rem); line-height:1;
-  background:linear-gradient(100deg, #7d5a24 0%, #b78a3f 28%, #f3dfa6 46%, #b78a3f 64%, #7d5a24 100%);
+  background:linear-gradient(100deg, #7d6736 0%, #b79850 28%, #f3dfa6 46%, #b79850 64%, #7d6736 100%);
   background-size:240% 100%; background-position:0% 0;
   -webkit-background-clip:text; background-clip:text;
   -webkit-text-fill-color:transparent; color:transparent;
@@ -865,7 +865,7 @@ img,video{max-width:100%}
 /* بريقٌ يمرّ على المخمل يدعو للّمس — يتوقّف عند أول مسحة */
 .vscratch__sheen{
   position:absolute; inset:0; z-index:3; pointer-events:none;
-  background:linear-gradient(105deg, transparent 38%, rgba(255,214,214,.22) 50%, transparent 62%) 0 0/260% 100% no-repeat;
+  background:linear-gradient(105deg, transparent 38%, rgba(242, 255, 249,.22) 50%, transparent 62%) 0 0/260% 100% no-repeat;
   animation:mkSheen 3.6s ease-in-out 1s infinite;
 }
 .vscratch.is-started .vscratch__sheen, .vscratch.is-revealed .vscratch__sheen{animation:none; opacity:0}
@@ -892,17 +892,17 @@ img,video{max-width:100%}
   font:700 1rem/1.2 var(--disp); color:#fff6e6;
   border:1px solid rgba(var(--gold-hi-rgb, 236, 215, 162), 0.85); border-radius:999px;
   background:
-    linear-gradient(180deg, rgba(255,200,200,.18), transparent 46%),
-    repeating-linear-gradient(90deg, #6a0c19 0px, #8f1426 8px, #b41f33 12px, #7c1020 18px);
-  box-shadow:0 10px 24px rgba(90,10,22,.3), inset 0 0 0 3px rgba(255,236,200,.12);
-  text-shadow:0 1px 2px rgba(30,4,8,.6);
+    linear-gradient(180deg, rgba(238, 255, 248,.18), transparent 46%),
+    repeating-linear-gradient(90deg, #2e6a51 0px, #3e8f6e 8px, #4fb48a 12px, #367c5f 18px);
+  box-shadow:0 10px 24px rgba(39, 90, 69,.3), inset 0 0 0 3px rgba(255, 236, 200,.12);
+  text-shadow:0 1px 2px rgba(22, 54, 45,.6);
   cursor:pointer; -webkit-tap-highlight-color:transparent;
   animation:mkGlow 2.8s ease-in-out infinite;
   transition:transform .18s ease;
 }
 .roses:active{transform:scale(.95)}
 .roses__ic{width:20px; height:20px; fill:none; stroke:#f3dfa6; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round}
-@keyframes mkGlow{0%,100%{box-shadow:0 10px 24px rgba(90,10,22,.3), 0 0 0 0 rgba(194,40,60,.0)}50%{box-shadow:0 10px 24px rgba(90,10,22,.3), 0 0 0 8px rgba(194,40,60,.12)}}
+@keyframes mkGlow{0%,100%{box-shadow:0 10px 24px rgba(39, 90, 69,.3), 0 0 0 0 rgba(85, 194, 149,.0)}50%{box-shadow:0 10px 24px rgba(39, 90, 69,.3), 0 0 0 8px rgba(85, 194, 149,.12)}}
 
 @media (max-width:380px){
   .inv-card{padding-inline:34px}
@@ -988,7 +988,7 @@ img,video{max-width:100%}
 .venue__map{position:relative; overflow:hidden; isolation:isolate}
 .venue__map::after{
   content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
-  background:linear-gradient(105deg, transparent 35%, rgba(255,250,232,.65) 50%, transparent 65%) 0 0/260% 100% no-repeat;
+  background:linear-gradient(105deg, transparent 35%, rgba(255, 250, 232,.65) 50%, transparent 65%) 0 0/260% 100% no-repeat;
   animation:mkSheen 4.2s ease-in-out 1.5s infinite;
 }
 
@@ -1022,10 +1022,10 @@ img,video{max-width:100%}
    الآية أوّل الكلام. حبرٌ عاجي بظلّ سطر الواجهة نفسه، والاسمان أصغر قليلاً فيبقى الوجهان تحت الكتابة. */
 html.da3wa-intro-on .stage__kicker{display:none}
 html.da3wa-intro-on .stage__orn{margin:0 auto 6px}
-html.da3wa-intro-on .stage__intro{max-width:400px;margin:0 auto 8px;color:#f6ecd8;
+html.da3wa-intro-on .stage__intro{max-width:400px;margin:0 auto 8px;color:#edf6f2;
   --di-accent:var(--gold-hi);--di-verse-color:var(--gold-hi);--di-font:var(--serif);
   --di-verse-size:clamp(15px,4.4vw,18.5px);--di-text-size:clamp(16px,4.6vw,19.5px);--di-fam-size:clamp(14.5px,4.1vw,17px);
-  text-shadow:0 1px 3px rgba(22,14,6,.9), 0 2px 12px rgba(24,15,7,.7)}
+  text-shadow:0 1px 3px rgba(22, 54, 45,.9), 0 2px 12px rgba(22, 54, 45,.7)}
 html.da3wa-intro-on .stage__intro .da3wa-intro__verse{line-height:1.85}
 html.da3wa-intro-on .stage__intro .da3wa-intro__verse::after{margin-top:8px}
 html.da3wa-intro-on .stage__intro .da3wa-intro__lead{margin-top:12px!important}
