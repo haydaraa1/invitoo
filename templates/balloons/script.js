@@ -14,7 +14,7 @@ const WEDDING_CONFIG = (typeof window!=="undefined" && window.__INVITE__ && wind
   // تاريخ ووقت الحفل: YYYY-MM-DDTHH:MM:SS (نظام 24 ساعة) — لازم مستقبلي
   date: "2026-09-12T17:00:00",
   dateText: "يوم السبت، ١٢ أيلول ٢٠٢٦",
-  timeText: "الساعة الخامسة عصراً",
+  timeText: "الساعة السابعة مساءً",
 
   heroSub: "نحتفل بعيد ميلاد",
 
@@ -26,21 +26,21 @@ const WEDDING_CONFIG = (typeof window!=="undefined" && window.__INVITE__ && wind
 
   // ===== القاعة =====
   venueName: "حديقة الزوراء",
-  venueAddr: "بغداد — المنصور",
+  venueAddr: "بغداد — اليرموك",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=Baghdad",
 
   // ===== برنامج الحفل =====
   program: [
-    { time: "٥:٠٠ عصراً", title: "استقبال الضيوف والأطفال" },
-    { time: "٦:٠٠ مساءً", title: "الألعاب والفقرات الترفيهية" },
-    { time: "٧:٠٠ مساءً", title: "قصّ الكيكة وإطفاء الشموع" },
-    { time: "٨:٠٠ مساءً", title: "العشاء والحلويات" },
+    { time: "٥:٠٠ عصراً", title: "وصول الضيوف والأطفال" },
+    { time: "٦:٠٠ مساءً", title: "الضيافة الترفيهية" },
+    { time: "٧:٠٠ مساءً", title: "إتمام المراسم وإطفاء الشموع" },
+    { time: "٨:٠٠ مساءً", title: "السهرة الختامية والحلويات" },
   ],
 
   // ===== ملاحظات =====
   notes: [
     "الدعوة موجّهة للعائلة والأطفال",
-    "يُرجى الحضور في الموعد لمشاركتنا قصّ الكيكة",
+    "يُرجى الحضور في الموعد لمشاركتنا إتمام المراسم",
     "التصوير مسموح، شاركونا أجمل اللحظات",
   ],
 
@@ -159,7 +159,7 @@ function buildNotes(items) {
   items.forEach((txt) => {
     const li = document.createElement("li");
     li.className = "notes__item";
-    li.innerHTML = `<span class="notes__mark" aria-hidden="true">&#127880;</span><span>${txt}</span>`;
+    li.innerHTML = `<span class="notes__mark" aria-hidden="true">&#388066;</span><span>${txt}</span>`;
     ul.appendChild(li);
   });
   /* قسم بلا تنويهات لا يُترك بعنوانه — والملاحظة البارزة المحقونة تُنقل خارجه قبل إخفائه */
@@ -210,13 +210,13 @@ function buildSparkles(count) {
 }
 
 /* ---------------- بالونات صاعدة ---------------- */
-const BALLOON_COLORS = ["#ffe0a8", "#f2a93b", "#ffe4d4", "#ffd0bd", "#ff9d8a", "#ffe6b4"];
+const BALLOON_COLORS = ["#d3e6de", "#e9fff5", "#e2f0ea", "#e6fff4", "#ecfff7", "#daeae3"];
 function balloonSVG(color) {
   return `<svg width="100%" height="100%" viewBox="0 0 60 86" xmlns="http://www.w3.org/2000/svg">
-    <path d="M30 70 Q26 78 30 86" fill="none" stroke="rgb(122,114,151,0.4)" stroke-width="1.2"/>
+    <path d="M30 70 Q26 78 30 86" fill="none" stroke="rgba(108, 150, 136,0.4)" stroke-width="1.2"/>
     <ellipse cx="30" cy="34" rx="24" ry="30" fill="${color}"/>
     <path d="M30 64 l-5 7 h10 z" fill="${color}"/>
-    <ellipse cx="22" cy="24" rx="6" ry="9" fill="rgb(249,249,249,0.5)"/>
+    <ellipse cx="22" cy="24" rx="6" ry="9" fill="rgba(255, 255, 255,0.5)"/>
   </svg>`;
 }
 function launchBalloons(count, opts) {

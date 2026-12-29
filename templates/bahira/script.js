@@ -11,11 +11,11 @@ const WEDDING_CONFIG = (typeof window !== "undefined" && window.__INVITE__ && wi
   bride: "اسم العروس",
 
   date: "2026-12-18T19:00:00",
-  dateText: "يوم الجمعة، ١٨ كانون الأول ٢٠٢٦",
+  dateText: "السبت، 08 حزيران ٢٠٢٧",
   timeText: "الساعة السابعة مساءً",
 
-  heroSub: "يتشرّفان بدعوتكم لمشاركتهما فرحة العمر",
-  verse: "وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً",
+  heroSub: "يتشرّفان بدعوتكم لحضور احتفالهما ببداية حكايتهما",
+  verse: "اللّهُمَّ هنيّئهما وبارِكْ عليهما، واكتبْ لهما أياماً مليئةً بالخير",
   invitationText: "بقلوبٍ مفعمةٍ بالفرح، نتشرّف بدعوتكم لحضور حفل زفافنا.",
 
   groomParents: "",
@@ -26,17 +26,17 @@ const WEDDING_CONFIG = (typeof window !== "undefined" && window.__INVITE__ && wi
   mapUrl: "",
 
   program: [
-    { time: "٧:٠٠ مساءً", title: "استقبال الضيوف" },
+    { time: "٧:٠٠ مساءً", title: "استقبال الأحبة" },
     { time: "٨:٠٠ مساءً", title: "بدء الحفل" },
-    { time: "٩:٠٠ مساءً", title: "العشاء" },
+    { time: "٩:٠٠ مساءً", title: "وليمة العشاء" },
   ],
 
   notes: [
-    "يُرجى الحضور قبل الموعد بنصف ساعة",
+    "الدعوة تشمل العائلة الكريمة",
     "نتشرّف بحضوركم",
   ],
 
-  closingNote: "حضوركم يزيّن فرحتنا",
+  closingNote: "نعتزّ بوجودكم بيننا في هذا اليوم",
   hashtag: "",
   contactLabel: "",
   contactName: "",
@@ -305,19 +305,19 @@ const WEDDING_CONFIG = (typeof window !== "undefined" && window.__INVITE__ && wi
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.globalCompositeOperation = "source-over";
         var g = ctx.createLinearGradient(0, 0, w, h);
-        g.addColorStop(0, "#bbc8a6");
-        g.addColorStop(.5, "#a8b894");
-        g.addColorStop(1, "#6a8a5d");
+        g.addColorStop(0, "#a0dfcd");
+        g.addColorStop(.5, "#94d0bf");
+        g.addColorStop(1, "#6fb8a3");
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, w, h);
         /* لمعةٌ مائلة كالتي على الماء */
         var sh = ctx.createLinearGradient(0, h, w, 0);
-        sh.addColorStop(.38, "rgb(255,255,255,0)");
-        sh.addColorStop(.5, "rgb(255,255,255,.3)");
-        sh.addColorStop(.62, "rgb(255,255,255,0)");
+        sh.addColorStop(.38, "rgba(255, 255, 255,0)");
+        sh.addColorStop(.5, "rgba(255, 255, 255,.3)");
+        sh.addColorStop(.62, "rgba(255, 255, 255,0)");
         ctx.fillStyle = sh;
         ctx.fillRect(0, 0, w, h);
-        ctx.fillStyle = "rgb(255,255,255,.72)";
+        ctx.fillStyle = "rgba(255, 255, 255,.72)";
         ctx.font = "600 " + Math.round(Math.min(w, h) * .3) + "px system-ui, sans-serif";
         ctx.textAlign = "center"; ctx.textBaseline = "middle";
         ctx.fillText("؟", w / 2, h / 2 + 1);
