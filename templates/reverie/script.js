@@ -4,28 +4,28 @@
    → كشف الهيرو (فيديو البجع على البحيرة)
    ============================================================ */
 const WEDDING_CONFIG = (typeof window !== "undefined" && window.__INVITE__ && window.__INVITE__.config) || {
-  groom: "محمد", bride: "زينب",
+  groom: "أمير", bride: "نور",
   date: "2026-11-20T19:00:00",
-  dateText: "يوم الجمعة، ٢٠ تشرين الثاني ٢٠٢٦",
+  dateText: "السبت، 15 تموز ٢٠٢٧",
   timeText: "الساعة السابعة مساءً",
-  heroSub: "يتشرّفان بدعوتكم لمشاركتهما فرحة العمر",
-  verse: "اللّهُمَّ بارِكْ لهُما وبارِكْ عليهِما واجمَعْ بينهُما في خير",
-  invitationText: "بقلوبٍ مفعمةٍ بالفرح والسرور، نتشرّف بدعوتكم لمشاركتنا أجمل لحظات حياتنا في حفل زفافنا. حضوركم شرفٌ لنا وبهجةٌ تكتمل بها فرحتنا.",
-  groomParents: "نجل السيّد كريم عبد الله و السيّدة هدى",
-  brideParents: "كريمة السيّد سامي حسن و السيّدة رنا",
-  venueName: "قاعة بابل الكبرى", venueAddr: "بغداد — المنصور",
+  heroSub: "يرجوان حضوركم لتكتمل بهما فرحة هذا اليوم المبارك",
+  verse: "اللّهُمَّ اجعلْ بينهما أُلفةً لا تزول، وارزقْهما ذرّيةً صالحةً",
+  invitationText: "نتشرّف بدعوتكم لمشاركتنا هذه المناسبة السعيدة، حيث تبدأ حكايةٌ جديدة بوجود أحبّائنا من حولنا.",
+  groomParents: "نجل السيّد عبد الله والسيّدة أمل",
+  brideParents: "كريمة السيّد علي والسيّدة فاطمة",
+  venueName: "قاعة النور للاحتفالات", venueAddr: "بغداد — الجادرية",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=Baghdad",
   program: [
-    { time: "٧:٠٠ مساءً", title: "استقبال الضيوف" },
-    { time: "٧:٣٠ مساءً", title: "عقد القران" },
-    { time: "٩:٠٠ مساءً", title: "العشاء" },
+    { time: "٧:٠٠ مساءً", title: "الترحيب بالضيوف" },
+    { time: "٧:٣٠ مساءً", title: "مراسم الزفاف" },
+    { time: "٩:٠٠ مساءً", title: "الأفراح والسمر" },
     { time: "١٠:٠٠ مساءً", title: "السهرة" },
   ],
-  notes: ["يُرجى الحضور قبل الموعد بنصف ساعة", "الدعوة تشمل حاملها والعائلة الكريمة"],
-  closingNote: "حضوركم يزيّن فرحتنا",
-  hashtag: "#محمد_وزينب",
-  contactLabel: "للتواصل والتأكيد", contactName: "أبو محمد", contactPhone: "+9647700000000",
-  closingFamilies: "عائلة عبد الله  &  عائلة حسن",
+  notes: ["يسعدنا التقاط الصور معكم، شاركونا الذكريات", "يسعدنا التقاط الصور معكم، شاركونا الذكريات"],
+  closingNote: "امتنانٌ لكم على مشاركتنا هذه الفرحة",
+  hashtag: "#أمير_ونور",
+  contactLabel: "للتواصل والتأكيد", contactName: "أبو أمير", contactPhone: "+9647700000000",
+  closingFamilies: "عائلة كريم  &  عائلة حسن",
   images: {},
 };
 
@@ -68,27 +68,27 @@ function fillContent() {
 /* وردة الجدول الزمني — SVG ثابتة (لا بيانات مستخدم) */
 const ROSE_SVG = `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <g transform="rotate(-8 32 32)">
-<ellipse cx="14" cy="46" rx="8" ry="3.4" fill="#a9b895" opacity=".85" transform="rotate(-32 14 46)"/>
-<ellipse cx="50" cy="46" rx="8" ry="3.4" fill="#9caf8f" opacity=".85" transform="rotate(32 50 46)"/>
-<g stroke="rgba(146,84,90,.35)" stroke-width=".7">
-<g fill="#ecc6bb">
+<ellipse cx="14" cy="46" rx="8" ry="3.4" fill="#84b8aa" opacity=".85" transform="rotate(-32 14 46)"/>
+<ellipse cx="50" cy="46" rx="8" ry="3.4" fill="#7daf97" opacity=".85" transform="rotate(32 50 46)"/>
+<g stroke="rgba(84, 146, 121,.35)" stroke-width=".7">
+<g fill="#ddece5">
 <ellipse cx="32" cy="15" rx="8.5" ry="11.5"/><ellipse cx="32" cy="15" rx="8.5" ry="11.5" transform="rotate(45 32 32)"/>
 <ellipse cx="32" cy="15" rx="8.5" ry="11.5" transform="rotate(90 32 32)"/><ellipse cx="32" cy="15" rx="8.5" ry="11.5" transform="rotate(135 32 32)"/>
 <ellipse cx="32" cy="15" rx="8.5" ry="11.5" transform="rotate(180 32 32)"/><ellipse cx="32" cy="15" rx="8.5" ry="11.5" transform="rotate(225 32 32)"/>
 <ellipse cx="32" cy="15" rx="8.5" ry="11.5" transform="rotate(270 32 32)"/><ellipse cx="32" cy="15" rx="8.5" ry="11.5" transform="rotate(315 32 32)"/>
 </g>
-<g fill="#e2b3a6">
+<g fill="#a2e2cd">
 <ellipse cx="32" cy="20.5" rx="6.5" ry="9" transform="rotate(30 32 32)"/><ellipse cx="32" cy="20.5" rx="6.5" ry="9" transform="rotate(90 32 32)"/>
 <ellipse cx="32" cy="20.5" rx="6.5" ry="9" transform="rotate(150 32 32)"/><ellipse cx="32" cy="20.5" rx="6.5" ry="9" transform="rotate(210 32 32)"/>
 <ellipse cx="32" cy="20.5" rx="6.5" ry="9" transform="rotate(270 32 32)"/><ellipse cx="32" cy="20.5" rx="6.5" ry="9" transform="rotate(330 32 32)"/>
 </g>
-<g fill="#d69c92">
+<g fill="#92d6bf">
 <ellipse cx="32" cy="25" rx="5" ry="7" transform="rotate(60 32 32)"/><ellipse cx="32" cy="25" rx="5" ry="7" transform="rotate(150 32 32)"/>
 <ellipse cx="32" cy="25" rx="5" ry="7" transform="rotate(240 32 32)"/><ellipse cx="32" cy="25" rx="5" ry="7" transform="rotate(330 32 32)"/>
 </g>
 </g>
-<circle cx="32" cy="32" r="7.2" fill="#c9878b"/>
-<path d="M32 26.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5 4.2 4.2 0 0 1-4.2-4.2 3.2 3.2 0 0 1 3.2-3.2 2.4 2.4 0 0 1 2.4 2.4 1.7 1.7 0 0 1-1.7 1.7" fill="none" stroke="#a96b70" stroke-width="1.1" stroke-linecap="round"/>
+<circle cx="32" cy="32" r="7.2" fill="#87c9af"/>
+<path d="M32 26.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5 4.2 4.2 0 0 1-4.2-4.2 3.2 3.2 0 0 1 3.2-3.2 2.4 2.4 0 0 1 2.4 2.4 1.7 1.7 0 0 1-1.7 1.7" fill="none" stroke="#6ba990" stroke-width="1.1" stroke-linecap="round"/>
 </g></svg>`;
 
 function buildTimeline(items) {
@@ -188,7 +188,7 @@ function startFx() {
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const pl = document.getElementById("petals");
   if (pl && !pl.dataset.on) { pl.dataset.on = "1";
-    const glyphs = ["❀", "✿", "❁", "🌸", "❀"]; const colors = ["#e9c3ba", "#dcae9f", "#d8b878", "#c9a24b", "#eccfc6"];
+    const glyphs = ["❀", "✿", "❁", "🌸", "❀"]; const colors = ["#dae9e3", "#9edcc8", "#d8bb78", "#c9a758", "#e0ece7"];
     for (let i = 0; i < 18; i++) { const s = document.createElement("span"); s.className = "petal"; s.textContent = glyphs[i % glyphs.length];
       s.style.left = Math.random() * 100 + "%"; s.style.color = colors[i % colors.length]; s.style.fontSize = (10 + Math.random() * 16) + "px";
       s.style.animationDuration = (8 + Math.random() * 7) + "s"; s.style.animationDelay = (Math.random() * 8) + "s"; pl.appendChild(s); } }

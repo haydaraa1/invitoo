@@ -382,7 +382,7 @@ window.__da3waMusicManualStart = true;
     shade = document.createElement("canvas"); shade.width = 64; shade.height = 32;
     /* ظلّ بيضوي 2:1: التدرّج يُرسم في فضاء التحويل نفسه، فمركزه (16,16) يصير وسط اللوحة */
     const g = shade.getContext("2d"), grad = g.createRadialGradient(16, 16, 0, 16, 16, 16);
-    grad.addColorStop(0, "rgba(74,56,30,.6)"); grad.addColorStop(1, "rgba(74,56,30,0)");
+    grad.addColorStop(0, "rgba(74, 60, 30,.6)"); grad.addColorStop(1, "rgba(74, 60, 30,0)");
     g.setTransform(2, 0, 0, 1, 0, 0); g.fillStyle = grad; g.fillRect(0, 0, 32, 32);
     /* الأرضية لا تبدأ خالية: ورد راقدٌ من قبل، وآخر في الهواء، ونثرةٌ من فوق ساعة يُفتح الباب */
     if (floor) for (let i = 0; i < 36; i++) { const it = bloom(i % 3 ? "petal" : "rose"); it.st = rand(SETTLE, it.life * 0.8); it.y = it.land * ch; resting.push(it); }
