@@ -7,25 +7,25 @@
 :root {
   --bg:       #fbf6f2;   /* كريمي دافئ هادئ */
   --cream:    #fffaf6;
-  --mint:     #7bcfb6;   /* نعناعي ناعم — اللون الأساسي */
-  --mint-dp:  #4fae93;   /* نعناعي غامق */
-  --mint-sf:  #d8f1e8;
-  --peach:    #ffc59a;   /* خوخي */
-  --peach-sf: #ffe6d3;
-  --blush:    #ffb0c4;   /* وردي */
-  --blush-sf: #ffe1e9;
+  --mint:     #7bcfa9;   /* نعناعي ناعم — اللون الأساسي */
+  --mint-dp:  #4fae83;   /* نعناعي غامق */
+  --mint-sf:  #e9f1ed;
+  --peach:    #e0fff2;   /* خوخي */
+  --peach-sf: #f1fff9;
+  --blush:    #e7fff5;   /* وردي */
+  --blush-sf: #f6fffb;
 
   /* المتغيّرات القابلة للتبديل حسب الجنس (الافتراضي = محايد نعناعي/خوخي) */
   --accent:    var(--mint);    /* اللون المميّز للنصوص والأزرار */
   --accent-dp: var(--mint-dp);
   --accent-sf: var(--mint-sf);
-  --grad-a:    #4fae93;        /* تدرّج الاسم: من */
-  --grad-b:    #ffc59a;        /* وسط */
-  --grad-c:    #ffb0c4;        /* إلى */
+  --grad-a:    #4fae83;        /* تدرّج الاسم: من */
+  --grad-b:    #e0fff2;        /* وسط */
+  --grad-c:    #e7fff5;        /* إلى */
   --ring:      var(--blush-sf);/* حلقة حول صورة المولود */
 
-  --ink:      #51514f;   /* نص رمادي دافئ ناعم */
-  --ink-sf:   #9a9794;
+  --ink:      #1b4338;   /* نص رمادي دافئ ناعم */
+  --ink-sf:   #7a998c;
   --line:     rgba(var(--mint-rgb, 123, 207, 182), 0.3);
 
   --font-display: "Lalezar", system-ui, sans-serif;
@@ -34,24 +34,24 @@
 
 /* لمسة لون البنت: ميل نحو الوردي الناعم */
 body.g-girl {
-  --accent:    #f49bb6;
-  --accent-dp: #e57a9b;
-  --accent-sf: #ffe1ea;
-  --grad-a:    #e57a9b;
-  --grad-b:    #ffb0c4;
-  --grad-c:    #ffc8a6;
-  --ring:      #ffd4e0;
+  --accent:    #d9f4e8;
+  --accent-dp: #7ae5b4;
+  --accent-sf: #f6fffb;
+  --grad-a:    #7ae5b4;
+  --grad-b:    #e7fff5;
+  --grad-c:    #e4fff3;
+  --ring:      #f2fff9;
 }
 
 /* لمسة لون الولد: ميل نحو الأزرق الناعم */
 body.g-boy {
-  --accent:    #7eb6e6;
-  --accent-dp: #4f90d1;
-  --accent-sf: #d8eafb;
-  --grad-a:    #4f90d1;
-  --grad-b:    #8fd0c2;
-  --grad-c:    #ffc59a;
-  --ring:      #d8eafb;
+  --accent:    #c6e6d9;
+  --accent-dp: #5bd196;
+  --accent-sf: #f0fbf6;
+  --grad-a:    #5bd196;
+  --grad-b:    #8fd0b4;
+  --grad-c:    #e0fff2;
+  --ring:      #f0fbf6;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -91,8 +91,8 @@ body {
   position: absolute; inset: 0; z-index: 0;
   background-size: cover; background-position: center;
   opacity: 0; transition: opacity 0.9s ease; pointer-events: none;
-  -webkit-mask-image: radial-gradient(ellipse 80% 74% at 50% 42%, #000 48%, transparent 100%);
-  mask-image: radial-gradient(ellipse 80% 74% at 50% 42%, #000 48%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 74% at 50% 42%, #16362d 48%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 74% at 50% 42%, #16362d 48%, transparent 100%);
 }
 .bg-photo.is-shown { opacity: 0.62; }
 /* خلفية الترويسة تحت نصوصها — بلا هذا السطر تحجب صورةُ الزبون الاسمَ والتحية والتاريخ */
@@ -149,7 +149,7 @@ body {
 }
 .cover__btn {
   font-family: var(--font-body); font-size: 16px; font-weight: 800;
-  color: #fff;
+  color: #ffffff;
   background: linear-gradient(180deg, var(--accent), var(--accent-dp));
   border: none; border-radius: 999px; padding: 13px 32px; cursor: pointer;
   letter-spacing: normal; box-shadow: 0 12px 26px rgba(var(--mint-dp-rgb, 79, 174, 147), 0.34);
@@ -180,8 +180,8 @@ body {
 .hero { padding-top: clamp(54px, 13vw, 100px); overflow: hidden; }
 .hero__kicker {
   display: inline-block; color: var(--accent-dp); letter-spacing: normal; font-size: 15px; font-weight: 700;
-  background: linear-gradient(180deg, #fff, var(--accent-sf));
-  border: 2px solid #fff; border-radius: 999px; padding: 5px 18px; margin-bottom: 12px;
+  background: linear-gradient(180deg, #ffffff, var(--accent-sf));
+  border: 2px solid #ffffff; border-radius: 999px; padding: 5px 18px; margin-bottom: 12px;
   box-shadow: 0 8px 18px rgba(var(--mint-rgb, 123, 207, 182), 0.18);
 }
 .celebrant { padding: .16em .1em;
@@ -193,8 +193,8 @@ body {
 }
 .weightwrap {
   display: inline-flex; align-items: center; gap: 8px;
-  background: linear-gradient(180deg, #fff, var(--peach-sf));
-  border: 2px solid #fff; border-radius: 999px; padding: 7px 20px;
+  background: linear-gradient(180deg, #ffffff, var(--peach-sf));
+  border: 2px solid #ffffff; border-radius: 999px; padding: 7px 20px;
   box-shadow: 0 10px 24px rgba(var(--blush-rgb, 255, 176, 196), 0.26); margin: 2px 0 14px;
 }
 .weight__icon { font-size: 19px; }
@@ -212,8 +212,8 @@ body {
   margin: 6px auto 16px;
   padding: 6px;
   border-radius: 50%;
-  background: linear-gradient(180deg, #fff, var(--accent-sf));
-  border: 3px solid #fff;
+  background: linear-gradient(180deg, #ffffff, var(--accent-sf));
+  border: 3px solid #ffffff;
   box-shadow: 0 14px 30px rgba(var(--mint-rgb, 123, 207, 182), 0.3), 0 0 0 4px var(--ring);
 }
 #heroPhoto.is-shown { display: block; animation: heroPhotoIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
@@ -240,7 +240,7 @@ body {
   display: flex; flex-direction: column; align-items: center; gap: 3px;
   margin-top: clamp(22px, 5vw, 34px);
   color: var(--accent-dp);
-  text-shadow: 0 1px 8px rgba(0,0,0,0.14);
+  text-shadow: 0 1px 8px rgba(22, 54, 45,0.14);
 }
 .hero__scroll-txt {
   font-family: var(--font-body); font-weight: 700;
@@ -260,8 +260,8 @@ body {
 .when__time { color: var(--ink-sf); margin-top: 2px; font-size: 15px; }
 .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(8px, 2vw, 14px); max-width: 430px; margin: 26px auto 0; }
 .cd__cell {
-  border: 2px solid #fff; border-radius: 18px; padding: 15px 4px;
-  background: linear-gradient(180deg, #fff, var(--accent-sf));
+  border: 2px solid #ffffff; border-radius: 18px; padding: 15px 4px;
+  background: linear-gradient(180deg, #ffffff, var(--accent-sf));
   box-shadow: 0 8px 18px rgba(var(--mint-rgb, 123, 207, 182), 0.16);
 }
 .cd__num { display: block; font-family: var(--font-display); font-size: clamp(28px, 8vw, 42px); color: var(--accent-dp); font-variant-numeric: tabular-nums; line-height: 1.1; letter-spacing: normal; }
@@ -295,14 +295,14 @@ body {
 }
 .venue__photo.has-img {
   height: 190px; max-width: 420px; margin: 0 auto 16px;
-  border: 3px solid #fff;
+  border: 3px solid #ffffff;
   box-shadow: 0 14px 30px rgba(var(--mint-rgb, 123, 207, 182), 0.26), 0 0 0 4px var(--ring);
 }
 .venue__name { font-family: var(--font-display); font-size: clamp(24px, 6.5vw, 34px); color: var(--ink); letter-spacing: normal; }
 .venue__addr { color: var(--ink-sf); margin-top: 4px; font-size: 15px; }
 .venue__btn {
   display: inline-flex; align-items: center; gap: 9px; margin-top: 22px;
-  font-weight: 800; font-size: 15px; color: #fff; letter-spacing: normal;
+  font-weight: 800; font-size: 15px; color: #ffffff; letter-spacing: normal;
   background: linear-gradient(180deg, var(--accent), var(--accent-dp));
   border-radius: 999px; padding: 12px 28px; text-decoration: none;
   box-shadow: 0 8px 20px rgba(var(--mint-dp-rgb, 79, 174, 147), 0.3); transition: transform 0.25s ease, filter 0.25s ease;
@@ -312,7 +312,7 @@ body {
 /* الخاتمة */
 .closing__note { font-family: var(--font-display); font-size: clamp(22px, 6vw, 30px); color: var(--ink); margin-bottom: 8px; letter-spacing: normal; }
 .closing__hashtag { color: var(--accent-dp); font-weight: 700; font-size: 15px; letter-spacing: normal; margin-bottom: 18px; }
-.contact { margin: 0 auto 18px; padding: 14px 18px; border: 2px solid #fff; border-radius: 18px; max-width: 280px; background: linear-gradient(180deg, #fff, var(--blush-sf)); box-shadow: 0 8px 18px rgba(var(--mint-rgb, 123, 207, 182), 0.14); }
+.contact { margin: 0 auto 18px; padding: 14px 18px; border: 2px solid #ffffff; border-radius: 18px; max-width: 280px; background: linear-gradient(180deg, #ffffff, var(--blush-sf)); box-shadow: 0 8px 18px rgba(var(--mint-rgb, 123, 207, 182), 0.14); }
 .contact__label { display: block; color: var(--ink-sf); font-size: 13px; margin-bottom: 4px; }
 .contact__link { display: inline-flex; align-items: center; gap: 7px; color: var(--accent-dp); font-weight: 800; font-size: 17px; text-decoration: none; }
 .contact__link:hover { text-decoration: underline; }
