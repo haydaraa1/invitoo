@@ -12,14 +12,14 @@
 
   /* ملفّ القالب الخام (بلا منصّة) يُعرض بهذه البيانات */
   const SAMPLE = {
-    celebrant: "سارة", age: 25, host: "عائلة الكاظمي", heroSub: "يا هلا فيكم",
+    celebrant: "رهف", age: 25, host: "عائلة الكاظمي", heroSub: "ندعوكم لمشاركتنا ليلةً من الفرح والضحكات",
     verse: "عامٌ جديد من الفرح — منتظرين نحتفل بيه سوية 🎂",
-    invitationText: "بكل حبّ وفرح، يسعدنا دعوتكم لمشاركتنا أمسيةً دافئة نحتفل فيها بعيد ميلاد سارة. حضوركم أجمل هديّة.",
-    date: "2026-12-18T19:00:00", dateText: "يوم الجمعة، ١٨ كانون الأول ٢٠٢٦", timeText: "الساعة السابعة مساءً",
-    venueName: "حديقة الياسمين", venueAddr: "بغداد — المنصور", mapUrl: "",
-    program: [{ time: "٧:٠٠ مساءً", title: "استقبال الضيوف" }, { time: "٨:٠٠ مساءً", title: "لحظة الكيك والأمنيات" }, { time: "٩:٠٠ مساءً", title: "العشاء" }],
-    notes: ["نتشرّف بحضوركم في الموعد", "حضوركم أجمل هديّة"],
-    closingNote: "بوجودكم تكتمل الفرحة", hashtag: "#عيد_ميلاد_سارة",
+    invitationText: "بكل حبّ وفرح، يسعدنا دعوتكم لمشاركتنا أمسيةً دافئة نحتفل فيها بعيد ميلاد رهف. يسعدنا التقاط الصور معكم، شاركونا الذكريات.",
+    date: "2026-12-18T19:00:00", dateText: "السبت، 27 تموز ٢٠٢٧", timeText: "الساعة السابعة مساءً",
+    venueName: "قاعة النور للاحتفالات", venueAddr: "بغداد — الكرادة الشرقية", mapUrl: "",
+    program: [{ time: "٧:٠٠ مساءً", title: "الترحيب بالضيوف" }, { time: "٨:٠٠ مساءً", title: "مراسم الزفاف" }, { time: "٩:٠٠ مساءً", title: "تقديم العشاء" }],
+    notes: ["حضوركم أثمن من أي هدية", "يسعدنا التقاط الصور معكم، شاركونا الذكريات"],
+    closingNote: "امتنانٌ لكم على مشاركتنا هذه الفرحة", hashtag: "#عيد_ميلاد_رهف",
     contactLabel: "للاستفسار", contactName: "", contactPhone: "", images: {},
   };
   const C = (window.__INVITE__ && window.__INVITE__.config) || SAMPLE;
@@ -116,7 +116,7 @@
     link.textContent = clean(C.contactName) || clean(C.contactPhone);
   } else $("contactBox").hidden = true;
 
-  setText("closingNote", clean(C.closingNote) || "بوجودكم تكتمل الفرحة");
+  setText("closingNote", clean(C.closingNote) || "امتنانٌ لكم على مشاركتنا هذه الفرحة");
   setText("closingHashtag", clean(C.hashtag));
   const host = clean(C.host);
   setText("closingHost", host ? `بدعوة من ${host}` : "");
@@ -132,7 +132,7 @@
 
   /* ==================== قصاصات الأمنية ==================== */
   const canvas = $("confettiCanvas"), ctx = canvas.getContext("2d");
-  const colors = ["#e9c49f", "#d9a77f", "#f3dcc0", "#c9a06a", "#fff1dc", "#e6b9a6"];
+  const colors = ["#e9c49f", "#d9be7f", "#f3dcc0", "#c9ac6a", "#f4fffa", "#d2e6de"];
   let bits = [], confettiFrame = 0, cw = 0, ch = 0;
   function sizeConfetti() {
     const dpr = Math.min(devicePixelRatio || 1, 2); cw = innerWidth; ch = innerHeight;

@@ -6,46 +6,46 @@
    ============================================================ */
 
 const WEDDING_CONFIG = (typeof window !== "undefined" && window.__INVITE__ && window.__INVITE__.config) || {
-  groom: "محمد",
-  bride: "لينا",
+  groom: "طلال",
+  bride: "رنا",
 
   date: "2026-12-11T19:00:00",
-  dateText: "يوم الجمعة، ١١ كانون الأول ٢٠٢٦",
+  dateText: "السبت، 28 تموز ٢٠٢٧",
   timeText: "الساعة السابعة مساءً",
 
-  heroSub: "يتشرّفان بدعوتكم لمشاركتهما فرحة العمر",
+  heroSub: "بانتظاركم ليكون حضوركم أجمل ما في هذه الليلة",
 
-  verse: "وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا",
+  verse: "اللّهُمَّ اجعلْ هذا القرانَ مباركاً، وارزقْهما السعادةَ والطمأنينة",
 
-  invitationText: "تحت سماءٍ ترسمها النجوم، وبقلوبٍ تفيض بالمحبة، نتشرّف بدعوتكم لمشاركتنا أجمل لوحات العمر — حفل زفافنا. حضوركم لمسة الذهب في لوحتنا.",
+  invitationText: "في يومٍ يجمعُ المحبةَ والفرحة، ندعوكم لتكونوا معنا في بداية فصلٍ جديد من حياتنا.",
 
-  groomParents: "نجل السيّد كريم عبد الله و السيّدة هدى",
-  brideParents: "كريمة السيّد سامي حسن و السيّدة رنا",
+  groomParents: "نجل السيّد كريم والسيّدة نادية",
+  brideParents: "كريمة السيّد حسن والسيّدة زينب",
 
-  venueName: "قاعة النجوم الكبرى",
-  venueAddr: "بغداد — المنصور",
+  venueName: "قاعة المجد",
+  venueAddr: "بغداد — حي البنوك",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=Baghdad",
 
   program: [
-    { time: "٧:٠٠ مساءً", title: "استقبال الضيوف" },
-    { time: "٧:٣٠ مساءً", title: "عقد القران" },
+    { time: "٧:٠٠ مساءً", title: "وصول الضيوف" },
+    { time: "٧:٣٠ مساءً", title: "إتمام المراسم" },
     { time: "٨:٣٠ مساءً", title: "الكوكتيل" },
-    { time: "٩:٣٠ مساءً", title: "العشاء" },
-    { time: "١٠:٣٠ مساءً", title: "الرقص والسهرة" },
+    { time: "٩:٣٠ مساءً", title: "الضيافة" },
+    { time: "١٠:٣٠ مساءً", title: "السهرة الختامية" },
   ],
 
   notes: [
-    "يُرجى الحضور قبل الموعد بنصف ساعة",
-    "نتشرّف بحضوركم بأبهى حلّة",
-    "الدعوة تشمل حاملها والعائلة الكريمة",
+    "الالتزام بالموعد يضفي على الحفل بهاءً",
+    "الدعوة تشمل العائلة الكريمة",
+    "الالتزام بالموعد يضفي على الحفل بهاءً",
   ],
 
-  closingNote: "حضوركم نجمةٌ في سمائنا",
-  hashtag: "#ليلة_النجوم",
+  closingNote: "نرجو أن تبقى هذه الليلة ذكرى جميلة لدينا جميعاً",
+  hashtag: "#طلال_رنا",
   contactLabel: "",
-  contactName: "أبو محمد",
+  contactName: "أبو طلال",
   contactPhone: "+9647700000000",
-  closingFamilies: "عائلة عبد الله  &  عائلة حسن",
+  closingFamilies: "عائلة سعيد  &  عائلة جبار",
 
   images: { venue: "" },
 };
@@ -56,15 +56,15 @@ const WEDDING_CONFIG = (typeof window !== "undefined" && window.__INVITE__ && wi
 
 /* لوحة الألوان — ليلة النجوم */
 const VG = {
-  skyDeep: ["#0b1533", "#101f4a", "#16295e"],
-  skyMid: ["#1f3a7a", "#28468c", "#31549e"],
-  skyLight: ["#3e6db5", "#5b8ecb", "#7aa5d6"],
-  cream: ["#cfd9e8", "#e4e0c0", "#d9cf9e"],
-  star: ["#f2e6b8", "#e8d18a", "#d9b95c"],
+  skyDeep: ["#16362d", "#1b4338", "#295e46"],
+  skyMid: ["#357a5b", "#3d8c68", "#459e75"],
+  skyLight: ["#4fb584", "#5bcb94", "#79d6a8"],
+  cream: ["#e0e8e4", "#a4e4ca", "#d9c28f"],
+  star: ["#f2e6b8", "#e8d18a", "#d9b45f"],
   moon: "#f0d878",
-  hills: ["#101d42", "#15284f", "#1b3055"],
-  cypress: ["#0c1810", "#122217", "#182d1e"],
-  sun: { petals: ["#e8b830", "#f2ca4a", "#d99a26", "#f5d76e"], heart: ["#5a3a1a", "#3d2812"], leaf: "#4a6e2a" },
+  hills: ["#1b4338", "#1b4338", "#1b4338"],
+  cypress: ["#16362d", "#16362d", "#16362d"],
+  sun: { petals: ["#e8b830", "#f2ca4a", "#d9b45f", "#f5d76e"], heart: ["#5a4a27", "#4a3c1e"], leaf: "#306e4f" },
 };
 
 const rand = (a, b) => a + Math.random() * (b - a);
@@ -135,9 +135,9 @@ function paintStar(ctx, x, y, r) {
     }
   }
   const g = ctx.createRadialGradient(x, y, 0, x, y, r * 0.55);
-  g.addColorStop(0, "rgba(255,248,214,0.95)");
-  g.addColorStop(0.45, "rgba(242,222,150,0.55)");
-  g.addColorStop(1, "rgba(242,222,150,0)");
+  g.addColorStop(0, "rgba(242, 255, 249,0.95)");
+  g.addColorStop(0.45, "rgba(242, 222, 150,0.55)");
+  g.addColorStop(1, "rgba(242, 222, 150,0)");
   ctx.globalAlpha = 1;
   ctx.fillStyle = g;
   ctx.beginPath(); ctx.arc(x, y, r * 0.55, 0, TAU); ctx.fill();
@@ -158,7 +158,7 @@ function paintMoon(ctx, x, y, r) {
   ctx.globalAlpha = 1;
   ctx.fillStyle = VG.moon;
   ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
-  ctx.fillStyle = "#e3c85e";
+  ctx.fillStyle = "#e3bc63";
   ctx.beginPath(); ctx.arc(x, y, r * 0.82, 0, TAU); ctx.fill();
   /* القضمة الهلالية */
   ctx.fillStyle = "#f6edc4";
@@ -224,7 +224,7 @@ function paintSky(canvas) {
 
   /* الأساس المتدرّج */
   const g = ctx.createLinearGradient(0, 0, 0, h);
-  g.addColorStop(0, "#0b1533"); g.addColorStop(0.55, "#152a5c"); g.addColorStop(1, "#1d3766");
+  g.addColorStop(0, "#16362d"); g.addColorStop(0.55, "#285c44"); g.addColorStop(1, "#2c664b");
   ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
 
   const field = makeField(w, h);
@@ -336,7 +336,7 @@ function paintMiniSky(canvas) {
   if (!w || !h) return;
   const ctx = prep(canvas, w, h);
   const g = ctx.createLinearGradient(0, 0, 0, h);
-  g.addColorStop(0, "#101f4a"); g.addColorStop(1, "#1d3766");
+  g.addColorStop(0, "#1b4338"); g.addColorStop(1, "#2c664b");
   ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
   const field = makeField(w, h);
   for (let i = 0; i < 70; i++) {

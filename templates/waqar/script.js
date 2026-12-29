@@ -184,7 +184,7 @@ window.__da3waMusicManualStart = true;
     var list = $("wqProgram");
     if (!list) return;
     var items = LIVE ? (Array.isArray(CFG.program) ? CFG.program : [])
-      : [{ time: "8:00 مساءً", title: "استقبال المدعوين" }, { time: "9:30 مساءً", title: "العشاء" }, { time: "11:00 مساءً", title: "الزفّة" }];
+      : [{ time: "8:00 مساءً", title: "استقبال المدعوين" }, { time: "9:30 مساءً", title: "وليمة العشاء" }, { time: "11:00 مساءً", title: "الزفّة" }];
     list.innerHTML = "";
     for (var i = 0; i < items.length; i++) {
       var it = items[i] || {};
