@@ -14,8 +14,8 @@ html, body { background: #fdf4eb; }
   aspect-ratio: auto; flex-shrink: 0; object-fit: cover; object-position: center;
 }
 #allrecords #weiTapWrap { bottom: max(32px, calc(10% + env(safe-area-inset-bottom, 0px))); pointer-events: none; }
-#allrecords #weiTapLabel { color: #8c744b; text-shadow: 0 1px 5px #fff; }
-#allrecords .wei-chevron { border-color: #a38b5f; }
+#allrecords #weiTapLabel { color: #8c784b; text-shadow: 0 1px 5px #ffffff; }
+#allrecords .wei-chevron { border-color: #a38e5f; }
 /* Keep intrinsic media dimensions out of Tilda's table layout, including Safari. */
 .ivory-hero-media {
   position: relative; width: 100%; height: 0;
@@ -32,8 +32,8 @@ html, body { background: #fdf4eb; }
 #ivoryHeroPlay {
   position: absolute; left: 50%; top: 76%; transform: translate(-50%, -50%);
   z-index: 3; display: grid; place-items: center; width: 46px; height: 46px;
-  padding: 0; border: 1px solid #f8edcf; border-radius: 50%;
-  background: #a88d59; color: #fffdf7; cursor: pointer;
+  padding: 0; border: 1px solid #ebf8f2; border-radius: 50%;
+  background: #a89059; color: #fffdf7; cursor: pointer;
 }
 #ivoryHeroPlay svg { width: 22px; height: 22px; fill: currentColor; }
 #ivoryHeroPoster[hidden], #ivoryHeroPlay[hidden] { display: none; }
@@ -43,9 +43,9 @@ html, body { background: #fdf4eb; }
    نجاح تحميل الصورة، فبلا صورة أو مع رابط معطوب يبقى المشهد كما هو. */
 body.da3wa-hero-photo-on .ivory-hero-media { background: #fdf4eb; }
 #rec2684632103 .tn-elem:not([data-elem-type="html"]) { pointer-events: none; }
-#weiOverlay:focus-visible { outline: 2px solid #a88d59; outline-offset: -8px; }
-#weiAudioBtn:focus-visible, #ivoryHeroPlay:focus-visible { outline: 2px solid #a88d59; outline-offset: 4px; }
-.tdr-tile:focus-visible { outline: 2px solid #a88d59; outline-offset: 4px; }
+#weiOverlay:focus-visible { outline: 2px solid #a89059; outline-offset: -8px; }
+#weiAudioBtn:focus-visible, #ivoryHeroPlay:focus-visible { outline: 2px solid #a89059; outline-offset: 4px; }
+.tdr-tile:focus-visible { outline: 2px solid #a89059; outline-offset: 4px; }
 /* ===== الأقسام التي تحقنها المنصّة (تأكيد الحضور، التقويم، التوقيع) =====
    القالب لا يحمّل خطوط Google، فنعطي هذه الأقسام خطوط القالب نفسها باسم صريح
    بدل الاعتماد على Tajawal/Aref Ruqaa غير الموجودَين هنا. */
@@ -62,20 +62,20 @@ main > *:not(#allrecords) { background: #fdf4eb; }
 #ipLangGate[hidden] { display: none; }
 #ipLangGate.is-gone { opacity: 0; pointer-events: none; }
 .ip-gate__card { text-align: center; padding: 30px 26px; }
-.ip-gate__kicker { margin: 0 0 6px; color: #806b43; font-family: 'Webgency', serif; font-weight: 600; font-size: 14px; letter-spacing: .4px; }
+.ip-gate__kicker { margin: 0 0 6px; color: #806d43; font-family: 'Webgency', serif; font-weight: 600; font-size: 14px; letter-spacing: .4px; }
 .ip-gate__kicker--ar { font-family: 'NewFonts', serif; font-weight: 200; font-size: 19px; }
 .ip-gate__choices { display: flex; flex-direction: column; gap: 12px; align-items: center; margin-top: 22px; }
-.ip-gate__btn { min-width: 200px; padding: 13px 26px; border: 1px solid rgba(166,133,71,.55); border-radius: 999px;
-  background: #fffdf8; color: #806b43; font-size: 17px; cursor: pointer; }
+.ip-gate__btn { min-width: 200px; padding: 13px 26px; border: 1px solid rgba(166, 138, 73,.55); border-radius: 999px;
+  background: #fffdf8; color: #806d43; font-size: 17px; cursor: pointer; }
 .ip-gate__btn[lang="ar"] { font-family: 'NewFonts', serif; font-weight: 200; }
 .ip-gate__btn[lang="en"] { font-family: 'Webgency', serif; font-weight: 600; }
-.ip-gate__btn:focus-visible { outline: 2px solid #a88d59; outline-offset: 3px; }
+.ip-gate__btn:focus-visible { outline: 2px solid #a89059; outline-offset: 3px; }
 #ipLangSwitch { position: fixed; left: 14px;
   bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 60;
-  padding: 8px 16px; border: 1px solid rgba(166,133,71,.45); border-radius: 999px;
-  background: rgba(255,253,248,.94); color: #806b43; font-size: 13px; cursor: pointer; }
+  padding: 8px 16px; border: 1px solid rgba(166, 138, 73,.45); border-radius: 999px;
+  background: rgba(255, 253, 248,.94); color: #806d43; font-size: 13px; cursor: pointer; }
 #ipLangSwitch[hidden] { display: none; }
-#ipLangSwitch:focus-visible { outline: 2px solid #a88d59; outline-offset: 3px; }
+#ipLangSwitch:focus-visible { outline: 2px solid #a89059; outline-offset: 3px; }
 
 /* ===== النصوص التي حلّت محل صورتي الحروف =====
    الصورتان كانتا تعطيان عنصريهما ارتفاعاً، فنعيده صراحةً بقياس التصميم.
@@ -87,17 +87,17 @@ main > *:not(#allrecords) { background: #fdf4eb; }
 .ip-letters {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   width: 100%; gap: 3px; text-align: center; line-height: 1.24;
-  color: #806b43;
+  color: #806d43;
 }
 .ip-letters--hero { height: 214px; }
 .ip-letters--venue { height: 164px; }
 .ip-letters span { display: block; max-width: 100%; }
 .ip-letters span:empty { display: none; }
 .ip-letters--hero .ip-letters__kicker { font-family: 'Webgency', serif; font-weight: 600; font-size: 17px; letter-spacing: .4px; }
-.ip-letters--hero .ip-letters__occasion { font-family: 'NewFonts', serif; font-weight: 300; font-size: 36px; color: #a68547; }
+.ip-letters--hero .ip-letters__occasion { font-family: 'NewFonts', serif; font-weight: 300; font-size: 36px; color: #a68a49; }
 .ip-letters--hero .ip-letters__join { font-family: 'Webgency', serif; font-weight: 600; font-size: 15px; letter-spacing: .4px; }
-.ip-letters--hero .ip-letters__names { font-family: 'NewFonts', serif; font-weight: 300; font-size: 58px; color: #a68547; }
-.ip-letters--venue .ip-letters__city { font-family: 'Webgency', serif; font-weight: 600; font-size: 19px; letter-spacing: 3px; text-transform: uppercase; color: #a68547; }
+.ip-letters--hero .ip-letters__names { font-family: 'NewFonts', serif; font-weight: 300; font-size: 58px; color: #a68a49; }
+.ip-letters--venue .ip-letters__city { font-family: 'Webgency', serif; font-weight: 600; font-size: 19px; letter-spacing: 3px; text-transform: uppercase; color: #a68a49; }
 .ip-letters--venue .ip-letters__venue { font-family: 'NewFonts', serif; font-weight: 700; font-size: 20px; }
 .ip-letters--venue .ip-letters__addr { font-family: 'NewFonts', serif; font-weight: 700; font-size: 18px; opacity: .85; }
 /* على الشاشات ≥480 كان Tilda يضع كتلة نصّ الواجهة خارج اللوحة (top:-403) ويُظهر مكانها
@@ -241,7 +241,7 @@ html, body, main > *:not(#allrecords),
 /* تلاشي أعلى القسم: التدرّج اللوني يُقلب، فنرسم العاجي صورةً ونصنع التلاشي بقناع. */
 [data-elem-id="1783416192571000001"] .tn-atom {
   background: url('assets/paper-fdf4eb.png') !important;
-  -webkit-mask-image: linear-gradient(0turn, transparent, #000); mask-image: linear-gradient(0turn, transparent, #000);
+  -webkit-mask-image: linear-gradient(0turn, transparent, #16362d); mask-image: linear-gradient(0turn, transparent, #16362d);
 }
 
 /* الاسمان مكدّسان (محمد / و / رنا): خط الرقعة طويل الصعود والنزول، فيحتاج تباعداً
@@ -258,18 +258,18 @@ body.ip-ar #ip-groom-parents, body.ip-ar #ip-bride-parents,
 body.ip-ar #ip-son-of, body.ip-ar #ip-daughter-of { text-align: center !important; }
 
 /* ===== خريطة القاعة ===== */
-#ip-map { padding: 26px 22px 40px; text-align: center; color: #806b43; }
+#ip-map { padding: 26px 22px 40px; text-align: center; color: #806d43; }
 #ip-map[hidden] { display: none; }
-#ip-map .ip-map__title { margin: 0; font-family: 'NewFonts', serif; font-weight: 300; font-size: 40px; line-height: 1.2; color: #a68547; }
+#ip-map .ip-map__title { margin: 0; font-family: 'NewFonts', serif; font-weight: 300; font-size: 40px; line-height: 1.2; color: #a68a49; }
 body.ip-ar #ip-map .ip-map__title { font-family: 'IvoryRuqaa', serif; font-weight: 400; font-size: 34px; }
 #ip-map .ip-map__rule { display: block; width: 150px; height: 1px; margin: 10px auto 20px;
-  background: linear-gradient(90deg, transparent, #c9ad74, transparent); }
+  background: linear-gradient(90deg, transparent, #c9af74, transparent); }
 #ip-map .ip-map__frame { max-width: 420px; margin: 0 auto; aspect-ratio: 4 / 3; overflow: hidden;
-  border: 1px solid rgba(166,133,71,.5); border-radius: 14px; padding: 5px;
-  background: #fffdf8 url('assets/paper-fffdf8.png'); box-shadow: 0 10px 24px rgba(128,107,67,.14); }
+  border: 1px solid rgba(166, 138, 73,.5); border-radius: 14px; padding: 5px;
+  background: #fffdf8 url('assets/paper-fffdf8.png'); box-shadow: 0 10px 24px rgba(128, 109, 67,.14); }
 #ip-map iframe { display: block; width: 100%; height: 100%; border: 0; border-radius: 10px; }
 #ip-map .ip-map__open { display: inline-block; margin-top: 18px; padding: 11px 24px;
-  border: 1px solid rgba(166,133,71,.55); border-radius: 999px; color: #806b43; text-decoration: none;
+  border: 1px solid rgba(166, 138, 73,.55); border-radius: 999px; color: #806d43; text-decoration: none;
   font-family: 'Webgency', serif; font-weight: 600; font-size: 15px;
   background: #fffdf8 url('assets/paper-fffdf8.png'); }
 body.ip-ar #ip-map .ip-map__open { font-family: 'IvoryNaskh', serif; font-weight: 400; font-size: 16px; }
@@ -286,21 +286,21 @@ html.da3wa-intro-on .ip-letters--hero .ip-letters__kicker,
 html.da3wa-intro-on .ip-letters--hero .ip-letters__occasion,
 html.da3wa-intro-on .ip-letters--hero .ip-letters__join { display: none; }
 html.da3wa-intro-on .ip-letters--hero [data-da3wa-intro] {
-  --di-accent: #b89a5e;
-  --di-verse-color: #8a6d3b;
+  --di-accent: #b89d5e;
+  --di-verse-color: #8a723c;
   --di-font: 'IvoryNaskh', serif;
   --di-verse-size: 17px;
   --di-text-size: 17px;
   --di-fam-size: 15px;
   width: 100%; max-width: none; margin: -14px 0 0;
-  color: #6f5934; line-height: 1.4;
-  text-shadow: 0 0 8px rgba(255,250,240,.95), 0 0 3px rgba(255,250,240,.9);
+  color: #6f5d34; line-height: 1.4;
+  text-shadow: 0 0 8px rgba(255, 250, 240,.95), 0 0 3px rgba(255, 250, 240,.9);
 }
 html.da3wa-intro-on .ip-letters--hero [data-da3wa-intro] .da3wa-intro__verse { line-height: 1.75; }
 html.da3wa-intro-on .ip-letters--hero [data-da3wa-intro] .da3wa-intro__verse::after { margin-top: 6px; width: 80px; }
 html.da3wa-intro-on .ip-letters--hero [data-da3wa-intro] .da3wa-intro__lead { margin-top: 8px !important; line-height: 1.4; }
 html.da3wa-intro-on .ip-letters--hero [data-da3wa-intro] .da3wa-intro__fams { margin: 6px 0 0; column-gap: 8px; }
-html.da3wa-intro-on .ip-letters--hero [data-da3wa-intro] .da3wa-intro__fams p { line-height: 1.4; color: #6a5230; }
+html.da3wa-intro-on .ip-letters--hero [data-da3wa-intro] .da3wa-intro__fams p { line-height: 1.4; color: #6a5830; }
 html.da3wa-intro-on .ip-letters--hero [data-da3wa-intro] .da3wa-intro__fams + .da3wa-intro__lead { margin-top: 6px !important; }
 /* سطرٌ واحد: مصغّر نصوص القالب (fitBoundText) يصغّر الاسمين الطويلين حتى يتّسعا لعرض الكتلة
    بدل سطرٍ ثانٍ ينزل على القبّة والعروسين */
