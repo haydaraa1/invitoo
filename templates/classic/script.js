@@ -6,45 +6,45 @@
 
 const WEDDING_CONFIG = (typeof window !== "undefined" && window.__INVITE__ && window.__INVITE__.config) || {
   groom: "آدم",
-  bride: "ميرا",
+  bride: "جنى",
 
   date: "2026-11-20T19:00:00",
-  dateText: "يوم الجمعة، ٢٠ تشرين الثاني ٢٠٢٦",
+  dateText: "السبت، 14 حزيران ٢٠٢٧",
   timeText: "الساعة السابعة مساءً",
 
-  heroSub: "يتشرّفان بدعوتكم لمشاركتهما فرحة العمر",
+  heroSub: "يتشرّفان بدعوتكم لحضور احتفالهما ببداية حكايتهما",
 
-  verse: "اللّهُمَّ بارِكْ لهُما وبارِكْ عليهِما واجمَعْ بينهُما في خير",
+  verse: "اللّهُمَّ اجعلْ بينهما أُلفةً لا تزول، وارزقْهما ذرّيةً صالحةً",
 
-  invitationText: "بقلوبٍ مفعمةٍ بالفرح والسرور، نتشرّف بدعوتكم لمشاركتنا أجمل لحظات حياتنا في حفل زفافنا. حضوركم شرفٌ لنا وبهجةٌ تكتمل بها فرحتنا.",
+  invitationText: "يسرّنا أن ندعوكم إلى حفل زفافنا، لنشارككم أجمل لحظات العمر. حضوركم الكريم شرفٌ لنا وزينةٌ لفرحتنا.",
 
-  groomParents: "نجل السيّد كريم عبد الله و السيّدة هدى",
-  brideParents: "كريمة السيّد سامي حسن و السيّدة رنا",
+  groomParents: "نجل السيّد عبد الله والسيّدة أمل",
+  brideParents: "كريمة السيّد علي والسيّدة فاطمة",
 
-  venueName: "قاعة بابل الكبرى",
-  venueAddr: "بغداد — المنصور",
+  venueName: "قاعة الوردة البيضاء",
+  venueAddr: "بغداد — شارع الكرادة",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=Babylon+Hotel+Baghdad",
 
   program: [
-    { time: "٧:٠٠ مساءً", title: "استقبال الضيوف" },
+    { time: "٧:٠٠ مساءً", title: "استقبال الأحبة" },
     { time: "٧:٣٠ مساءً", title: "عقد القران" },
-    { time: "٨:٣٠ مساءً", title: "الكوكتيل" },
-    { time: "٩:٣٠ مساءً", title: "العشاء" },
-    { time: "١٠:٣٠ مساءً", title: "الرقص والسهرة" },
+    { time: "٨:٣٠ مساءً", title: "وليمة استقبال الأحبة" },
+    { time: "٩:٣٠ مساءً", title: "استقبال الأحبة" },
+    { time: "١٠:٣٠ مساءً", title: "استقبال الأحبة" },
   ],
 
   notes: [
-    "يُرجى الحضور قبل الموعد بنصف ساعة",
-    "نتشرّف بحضوركم بأبهى حلّة",
-    "الدعوة تشمل حاملها والعائلة الكريمة",
+    "أبهى الحلل تليق بهذه المناسبة",
+    "نرجو إبلاغنا في حال تعذّر الحضور",
+    "أبهى الحلل تليق بهذه المناسبة",
   ],
 
-  closingNote: "حضوركم يزيّن فرحتنا",
-  hashtag: "#آدم_وميرا",
+  closingNote: "نعتزّ بوجودكم بيننا في هذا اليوم",
+  hashtag: "#آدم_وجنى",
   contactLabel: "",
   contactName: "أبو آدم",
   contactPhone: "+9647700000000",
-  closingFamilies: "عائلة عبد الله  &  عائلة حسن",
+  closingFamilies: "عائلة فارس  &  عائلة رشيد",
 
   images: { venue: "./assets/venue.jpg", background: "" },
 };
@@ -328,7 +328,7 @@ function startPetals(count) {
   if (!layer || layer.dataset.on) return;
   layer.dataset.on = "1";
   const glyphs = ["❀", "✿", "❁", "·"];
-  const colors = ["#c9a87c", "#b8924f", "#cdab6a", "#8a7a64"];
+  const colors = ["#c9b17c", "#b89950", "#cdaf6a", "#8a7b5b"];
   for (let i = 0; i < count; i++) {
     const s = document.createElement("span");
     s.className = "petal";
@@ -897,7 +897,7 @@ setupCountdown();
 if (/[?&]debug=1/.test(location.search)) {
   const b = document.getElementById("heroVideo");
   const d = document.createElement("div");
-  d.style.cssText = "position:fixed;top:0;left:0;right:0;z-index:9999;background:rgba(0,0,0,.85);color:#0f0;font:13px monospace;padding:6px;text-align:center";
+  d.style.cssText = "position:fixed;top:0;left:0;right:0;z-index:9999;background:rgba(22, 54, 45,.85);color:#dbfff0;font:13px monospace;padding:6px;text-align:center";
   document.body.appendChild(d);
   setInterval(() => {
     if (!b) { d.textContent = "no hero el"; return; }

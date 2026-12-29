@@ -14,13 +14,13 @@ const WEDDING_CONFIG = (typeof window!=="undefined" && window.__INVITE__ && wind
   // تاريخ ووقت الحفل: YYYY-MM-DDTHH:MM:SS (نظام 24 ساعة) — لازم مستقبلي
   date: "2026-09-12T17:00:00",
   dateText: "يوم السبت، ١٢ أيلول ٢٠٢٦",
-  timeText: "الساعة الخامسة عصراً",
+  timeText: "الساعة السابعة مساءً",
 
   heroSub: "يا هلا بيكم بحفلة عيد الميلاد 🎂",
   verse: "الحلاوة تكتمل بلمّتكم — منتظرينكم نطفي الشموع سوية 🎂",
 
   // ===== نص الدعوة =====
-  invitationText: "بفرحٍ كبير ندعوكم لمشاركتنا الاحتفال بعيد ميلاد غاليتنا لين. تعالوا نُطفئ الشموع، ونقصّ الكيكة، ونصنع معاً ذكرياتٍ حلوة لا تُنسى. حضوركم هو أجمل هديّة.",
+  invitationText: "بفرحٍ كبير ندعوكم لمشاركتنا الاحتفال بعيد ميلاد غاليتنا لين. تعالوا نُطفئ الشموع، ونمراسم الزفاف، ونصنع معاً ذكرياتٍ حلوة لا تُنسى. حضوركم هو أجمل هديّة.",
 
   // ===== القاعة =====
   venueName: "قاعة بهجة للمناسبات",
@@ -29,10 +29,10 @@ const WEDDING_CONFIG = (typeof window!=="undefined" && window.__INVITE__ && wind
 
   // ===== برنامج الحفل =====
   program: [
-    { time: "٥:٠٠ عصراً", title: "استقبال الضيوف والأطفال" },
-    { time: "٥:٤٥ عصراً", title: "الألعاب والفقرات" },
-    { time: "٦:٣٠ مساءً", title: "إطفاء الشموع وقصّ الكيكة" },
-    { time: "٧:٠٠ مساءً", title: "العشاء والحلويات" },
+    { time: "٥:٠٠ عصراً", title: "الترحيب بالضيوف والأطفال" },
+    { time: "٥:٤٥ عصراً", title: "تقديم الأفراح والسمر" },
+    { time: "٦:٣٠ مساءً", title: "إطفاء الشموع ومراسم الزفاف" },
+    { time: "٧:٠٠ مساءً", title: "الأفراح والسمر والحلويات" },
   ],
 
   // ===== ملاحظات =====
@@ -201,7 +201,7 @@ function buildCoverSprinkles(count) {
   if (reduced()) return;
   const layer = document.getElementById("coverSprinkles");
   if (!layer) return;
-  const colors = ["#ff5d8f", "#4cc4d6", "#ffb22e", "#8a6cff", "#ff7aa6"];
+  const colors = ["#dbfff0", "#5ed6ac", "#ffb22e", "#dbfff0", "#dbfff0"];
   for (let i = 0; i < count; i++) {
     const s = document.createElement("span");
     s.style.left = Math.random() * 100 + "%";
@@ -235,7 +235,7 @@ function blowCandles() {
   document.querySelectorAll(".puff").forEach((g) => {
     g.innerHTML = "";
     if (reduced()) return;
-    const cols = ["#fff", "#ffd24d", "#ff7aa6", "#cfeffb"];
+    const cols = ["#ffffff", "#ffd24d", "#dbfff0", "#edfbf5"];
     for (let i = 0; i < 5; i++) {
       const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
       c.setAttribute("r", (1.2 + Math.random() * 1.8).toFixed(1));
@@ -312,7 +312,7 @@ function startConfetti(count) {
   if (reduced()) return;
   const layer = document.getElementById("confetti");
   if (!layer) return;
-  const colors = ["#ff5d8f", "#4cc4d6", "#ffb22e", "#8a6cff", "#ff7aa6", "#7ee3a0"];
+  const colors = ["#dbfff0", "#5ed6ac", "#ffb22e", "#dbfff0", "#dbfff0", "#7ee3c5"];
   for (let i = 0; i < count; i++) {
     const s = document.createElement("span");
     s.className = "conf";

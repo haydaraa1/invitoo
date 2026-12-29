@@ -6,34 +6,34 @@
 
 const WEDDING_CONFIG = (typeof window !== "undefined" && window.__INVITE__ && window.__INVITE__.config) || {
   groom: "آدم",
-  bride: "ميرا",
+  bride: "آية",
   date: "2026-11-20T19:00:00",
-  dateText: "يوم الجمعة، ٢٠ تشرين الثاني ٢٠٢٦",
+  dateText: "السبت، 11 حزيران ٢٠٢٧",
   timeText: "الساعة السابعة مساءً",
-  heroSub: "يتشرّفان بدعوتكم لمشاركتهما فرحة العمر",
-  verse: "اللّهُمَّ بارِكْ لهُما وبارِكْ عليهِما واجمَعْ بينهُما في خير",
-  invitationText: "بقلوبٍ مفعمةٍ بالفرح والسرور، نتشرّف بدعوتكم لمشاركتنا أجمل لحظات حياتنا في حفل زفافنا. حضوركم شرفٌ لنا وبهجةٌ تكتمل بها فرحتنا.",
-  groomParents: "نجل السيّد كريم عبد الله و السيّدة هدى",
-  brideParents: "كريمة السيّد سامي حسن و السيّدة رنا",
-  venueName: "قاعة الوردة الكبرى",
-  venueAddr: "بغداد — المنصور",
+  heroSub: "يسعدهما دعوتكم ليكونوا جزءاً من أجمل يوم في حياتهما",
+  verse: "اللّهُمَّ بارِكْ لهما في عهدِهما، واجعلْ بينهما مودةً ورحمةً",
+  invitationText: "نتشرّف بدعوتكم لمشاركتنا هذه المناسبة السعيدة، حيث تبدأ حكايةٌ جديدة بوجود أحبّائنا من حولنا.",
+  groomParents: "نجل السيّد منصور والسيّدة ليلى",
+  brideParents: "كريمة السيّد عزيز والسيّدة رنا",
+  venueName: "قاعة الأفق الذهبي",
+  venueAddr: "بغداد — الكرادة الشرقية",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=Baghdad",
   program: [
-    { time: "٧:٠٠ مساءً", title: "استقبال الضيوف" },
-    { time: "٨:٠٠ مساءً", title: "بدء الحفل" },
-    { time: "٩:٣٠ مساءً", title: "العشاء" },
+    { time: "٧:٠٠ مساءً", title: "استقبال الأحبة" },
+    { time: "٨:٠٠ مساءً", title: "عقد القران" },
+    { time: "٩:٣٠ مساءً", title: "وليمة العشاء" },
     { time: "١٠:٣٠ مساءً", title: "الرقص والسهرة" },
   ],
   notes: [
-    "يُرجى الحضور قبل الموعد بنصف ساعة",
-    "نتشرّف بحضوركم بأبهى حلّة",
+    "حضوركم أثمن من أي هدية",
+    "يسعدنا التقاط الصور معكم، شاركونا الذكريات",
   ],
-  closingNote: "حضوركم يزيّن فرحتنا",
-  hashtag: "#آدم_وميرا",
+  closingNote: "بوجودكم تكتمل فرحتنا",
+  hashtag: "#آدم_وآية",
   contactLabel: "",
   contactName: "أبو آدم",
   contactPhone: "+9647700000000",
-  closingFamilies: "عائلة عبد الله  &  عائلة حسن",
+  closingFamilies: "عائلة كريم  &  عائلة حسن",
   images: {},
 };
 
@@ -187,7 +187,7 @@ function startPetals(count) {
   if (!layer || layer.dataset.on) return;
   layer.dataset.on = "1";
   const glyphs = ["❀", "✿", "❁", "🌸", "·"];
-  const colors = ["#e9aeb9", "#d98a9a", "#f3c9d1", "#c56b7e"];
+  const colors = ["#d7e9e1", "#89d9b7", "#e6f3ed", "#6bc59e"];
   for (let i = 0; i < count; i++) {
     const s = document.createElement("span");
     s.className = "petal";

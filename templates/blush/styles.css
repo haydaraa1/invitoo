@@ -2,9 +2,9 @@
    قالب blush «وردة» — الحديقة خلفية حيّة، والظرف الشفاف ينزلق للأسفل
    ============================================================ */
 :root{
-  --blush:#f7e3e6; --blush-deep:#efc9cf; --rose:#d1889a; --rose-ink:#a85668;
-  --wine:#7a4450; --ink:#5c3a44; --ink-soft:#8f6b74; --cream:#fdf6f3;
-  --gold:#cba15f; --line:rgba(var(--rose-ink-rgb, 168, 86, 104), 0.24);
+  --blush:#f7e3e6; --blush-deep:#e3efea; --rose:#88d1b1; --rose-ink:#56a884;
+  --wine:#447a62; --ink:#3a5c4c; --ink-soft:#668f7d; --cream:#fdf6f3;
+  --gold:#cbaa5f; --line:rgba(var(--rose-ink-rgb, 168, 86, 104), 0.24);
   --font-disp:"Aref Ruqaa", serif;
   --font-lat:"Cormorant Garamond", serif;
   --font-ui:"Tajawal", system-ui, sans-serif;
@@ -25,12 +25,12 @@ img{max-width:100%;display:block}
 .env__img{
   position:absolute; inset:0;
   background:url("./assets/envelope.png") center/cover no-repeat;
-  filter:drop-shadow(0 -8px 26px rgba(120,60,72,.18));
+  filter:drop-shadow(0 -8px 26px rgba(60, 120, 94,.18));
 }
 /* الفيونكة/الختم عند فتحة الظرف */
 .env__seal{
   position:absolute; top:39%; left:50%; transform:translate(-50%,-50%);
-  font-size:2.4rem; z-index:2; filter:drop-shadow(0 6px 14px rgba(120,60,72,.4));
+  font-size:2.4rem; z-index:2; filter:drop-shadow(0 6px 14px rgba(60, 120, 94,.4));
   transition:transform .5s ease, opacity .4s ease;
 }
 .env__foot{
@@ -39,11 +39,11 @@ img{max-width:100%;display:block}
   padding:0 1.5rem 3rem; text-align:center;
 }
 .env__kicker{
-  font-family:var(--font-ui); font-weight:700; font-size:.94rem; color:#fff;
-  background:rgba(var(--rose-ink-rgb, 168, 86, 104), 0.6); border:1px solid rgba(255,255,255,.45);
+  font-family:var(--font-ui); font-weight:700; font-size:.94rem; color:#ffffff;
+  background:rgba(var(--rose-ink-rgb, 168, 86, 104), 0.6); border:1px solid rgba(255, 255, 255,.45);
   border-radius:999px; padding:.28rem 1.1rem; letter-spacing:normal;
 }
-.env__names{font-family:var(--font-disp); font-size:clamp(1.9rem,8vw,2.6rem); color:var(--wine); line-height:1.3; text-shadow:0 2px 12px rgba(255,235,240,.6)}
+.env__names{font-family:var(--font-disp); font-size:clamp(1.9rem,8vw,2.6rem); color:var(--wine); line-height:1.3; text-shadow:0 2px 12px rgba(255, 235, 240,.6)}
 .env__hint{font-family:var(--font-ui); font-size:.88rem; color:var(--wine); opacity:.9; display:inline-flex; align-items:center; gap:.4rem; animation:hintPulse 2.4s ease-in-out infinite}
 .env__hint::before{content:"👆"; font-size:1rem}
 @keyframes hintPulse{0%,100%{opacity:.7;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
@@ -63,22 +63,22 @@ img{max-width:100%;display:block}
 .hero{position:relative; min-height:100dvh; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding:clamp(3rem,16vh,8rem) 1.3rem 2rem; overflow:hidden}
 .hero__photo{position:absolute; inset:0; background:url("./assets/garden.jpg") center/cover no-repeat; transform:scale(1.04); animation:heroBreath 18s ease-in-out infinite alternate}
 @keyframes heroBreath{from{transform:scale(1.02)}to{transform:scale(1.1)}}
-.hero__wash{position:absolute; inset:0; background:radial-gradient(circle at 50% 34%, rgba(255,250,251,.15), rgba(210,150,168,.08) 55%, rgba(120,60,72,.16))}
+.hero__wash{position:absolute; inset:0; background:radial-gradient(circle at 50% 34%, rgba(255, 250, 251,.15), rgba(150, 210, 183,.08) 55%, rgba(60, 120, 94,.16))}
 .hero__fade{position:absolute; left:0; right:0; bottom:0; height:24%; background:linear-gradient(180deg, transparent, var(--cream))}
 
 .hero__poem{position:relative; z-index:3; width:min(92%,360px); text-align:center; padding:1.4rem 1rem}
-.hero__poem::before{content:""; position:absolute; inset:-8% -6%; z-index:-1; background:radial-gradient(ellipse at center, rgba(255,248,249,.72) 0%, rgba(255,248,249,.42) 42%, rgba(255,248,249,0) 72%); pointer-events:none}
-.hero__eyebrow{font-family:var(--font-ui); font-size:.96rem; color:var(--rose-ink); margin-bottom:.3rem; text-shadow:0 1px 8px rgba(255,255,255,.8)}
+.hero__poem::before{content:""; position:absolute; inset:-8% -6%; z-index:-1; background:radial-gradient(ellipse at center, rgba(255, 248, 249,.72) 0%, rgba(255, 248, 249,.42) 42%, rgba(255, 248, 249,0) 72%); pointer-events:none}
+.hero__eyebrow{font-family:var(--font-ui); font-size:.96rem; color:var(--rose-ink); margin-bottom:.3rem; text-shadow:0 1px 8px rgba(255, 255, 255,.8)}
 .hero__orn{display:block; color:var(--rose); font-size:1.4rem; margin:.1rem 0 .3rem}
-.hero__name{font-family:var(--font-disp); font-size:clamp(2.4rem,11vw,3.4rem); font-weight:700; color:var(--wine); line-height:1.15; text-shadow:0 2px 22px rgba(255,248,249,.9), 0 1px 3px rgba(120,60,72,.25)}
-.hero__amp{font-family:var(--font-lat); font-size:2rem; color:var(--rose); margin:-.1rem 0; text-shadow:0 1px 10px rgba(255,255,255,.8)}
-.hero__invite{font-family:var(--font-ui); font-size:.94rem; color:var(--ink); line-height:1.95; margin:.7rem auto 0; max-width:25rem; text-shadow:0 1px 10px rgba(255,255,255,.85)}
+.hero__name{font-family:var(--font-disp); font-size:clamp(2.4rem,11vw,3.4rem); font-weight:700; color:var(--wine); line-height:1.15; text-shadow:0 2px 22px rgba(255, 248, 249,.9), 0 1px 3px rgba(60, 120, 94,.25)}
+.hero__amp{font-family:var(--font-lat); font-size:2rem; color:var(--rose); margin:-.1rem 0; text-shadow:0 1px 10px rgba(255, 255, 255,.8)}
+.hero__invite{font-family:var(--font-ui); font-size:.94rem; color:var(--ink); line-height:1.95; margin:.7rem auto 0; max-width:25rem; text-shadow:0 1px 10px rgba(255, 255, 255,.85)}
 .hero__rule{display:flex; align-items:center; justify-content:center; gap:.7rem; margin:1rem 0 .3rem; color:var(--rose)}
 .hero__rule span{height:1px; width:46px; background:linear-gradient(90deg,transparent,var(--rose))}
 .hero__rule span:last-child{transform:scaleX(-1)}
-.hero__date{font-family:var(--font-ui); font-weight:700; font-size:1rem; color:var(--wine); text-shadow:0 1px 10px rgba(255,255,255,.85)}
-.hero__caption{font-family:var(--font-disp); font-size:1.4rem; color:var(--rose-ink); margin-top:.35rem; text-shadow:0 1px 12px rgba(255,255,255,.85)}
-.hero__scroll{position:absolute; bottom:1.4rem; left:50%; transform:translateX(-50%); z-index:3; display:inline-flex; flex-direction:column; align-items:center; gap:.3rem; color:var(--wine); font-family:var(--font-ui); font-weight:500; text-decoration:none; text-shadow:0 1px 8px rgba(255,255,255,.8), 0 1px 8px rgba(120,60,72,.28)}
+.hero__date{font-family:var(--font-ui); font-weight:700; font-size:1rem; color:var(--wine); text-shadow:0 1px 10px rgba(255, 255, 255,.85)}
+.hero__caption{font-family:var(--font-disp); font-size:1.4rem; color:var(--rose-ink); margin-top:.35rem; text-shadow:0 1px 12px rgba(255, 255, 255,.85)}
+.hero__scroll{position:absolute; bottom:1.4rem; left:50%; transform:translateX(-50%); z-index:3; display:inline-flex; flex-direction:column; align-items:center; gap:.3rem; color:var(--wine); font-family:var(--font-ui); font-weight:500; text-decoration:none; text-shadow:0 1px 8px rgba(255, 255, 255,.8), 0 1px 8px rgba(60, 120, 94,.28)}
 .hero__scroll-txt{font-size:.86rem; letter-spacing:.01em}
 .hero__scroll-arrow{width:1.2rem; height:1.2rem; fill:none; stroke:currentColor; stroke-width:1.8; animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(.4rem)}}
@@ -118,7 +118,7 @@ img{max-width:100%;display:block}
 @media (max-width: 380px){ .families .families__heart{flex-basis:100%} }
 
 .countdown{display:flex; justify-content:center; gap:.6rem}
-.cd__cell{background:var(--blush); border:1px solid var(--line); border-radius:14px; padding:.7rem .5rem; min-width:62px; box-shadow:0 8px 20px rgba(120,60,72,.1)}
+.cd__cell{background:var(--blush); border:1px solid var(--line); border-radius:14px; padding:.7rem .5rem; min-width:62px; box-shadow:0 8px 20px rgba(60, 120, 94,.1)}
 .cd__num{display:block; font-family:var(--font-disp); font-size:1.8rem; color:var(--wine); line-height:1}
 .cd__lbl{display:block; font-size:.72rem; color:var(--ink-soft); margin-top:.25rem}
 .when__arrived{font-family:var(--font-disp); font-size:1.4rem; color:var(--rose-ink)}
@@ -136,10 +136,10 @@ img{max-width:100%;display:block}
    ملاحظة: overflow:hidden لا يوضع إلا مع .has-img — فهو يصنع سياق تنسيق جديداً يمنع اندماج هوامش
    «الوقت» و«اسم القاعة» ويزيح البطاقة ٣٫٢px في كل دعوة بلا صورة. */
 .venue__photo{height:0; box-sizing:border-box; border-radius:14px; background:center/cover no-repeat; transition:height .55s ease}
-.venue__photo.has-img{height:190px; overflow:hidden; border:1px solid var(--line); box-shadow:0 8px 20px rgba(120,60,72,.1); margin-bottom:.9rem}
+.venue__photo.has-img{height:190px; overflow:hidden; border:1px solid var(--line); box-shadow:0 8px 20px rgba(60, 120, 94,.1); margin-bottom:.9rem}
 .venue__name{font-family:var(--font-disp); font-size:1.3rem; color:var(--rose-ink); margin-top:.2rem}
 .venue__addr{color:var(--ink-soft); font-size:.9rem; margin-bottom:1rem}
-.venue__btn{display:inline-flex; align-items:center; gap:.4rem; background:var(--rose); color:#fff; text-decoration:none; font-weight:700; font-size:.9rem; padding:.6rem 1.5rem; border-radius:999px; box-shadow:0 10px 22px -8px var(--rose-ink)}
+.venue__btn{display:inline-flex; align-items:center; gap:.4rem; background:var(--rose); color:#ffffff; text-decoration:none; font-weight:700; font-size:.9rem; padding:.6rem 1.5rem; border-radius:999px; box-shadow:0 10px 22px -8px var(--rose-ink)}
 
 .notes__list{list-style:none; max-width:26rem; margin:0 auto; text-align:right}
 .notes__item{display:flex; align-items:flex-start; gap:.6rem; padding:.4rem 0; color:var(--ink); font-size:.92rem}
@@ -177,7 +177,7 @@ html.da3wa-intro-on .hero__poem > * { flex: 0 0 100%; }
 html.da3wa-intro-on .hero__poem > .mask-reveal,
 html.da3wa-intro-on .hero__poem > .hero__amp { flex: 0 0 auto; }
 html.da3wa-intro-on .hero__poem::before {
-  background: radial-gradient(ellipse at center, rgba(255,248,249,.86) 0%, rgba(255,248,249,.62) 46%, rgba(255,248,249,0) 74%);
+  background: radial-gradient(ellipse at center, rgba(255, 248, 249,.86) 0%, rgba(255, 248, 249,.62) 46%, rgba(255, 248, 249,0) 74%);
 }
 html.da3wa-intro-on .hero__eyebrow,
 html.da3wa-intro-on .hero__orn { display: none; }
@@ -190,7 +190,7 @@ html.da3wa-intro-on .hero__poem [data-da3wa-intro] {
   --di-fam-size: clamp(14.5px, 4.1vw, 17px);
   margin: 0 auto 4px;
   color: var(--ink);
-  text-shadow: 0 1px 10px rgba(255,255,255,.95), 0 0 3px rgba(255,255,255,.9);
+  text-shadow: 0 1px 10px rgba(255, 255, 255,.95), 0 0 3px rgba(255, 255, 255,.9);
 }
 html.da3wa-intro-on .hero__poem [data-da3wa-intro] .da3wa-intro__fams p { font-weight: 700; color: var(--wine); }
 html.da3wa-intro-on .hero__poem .mask-reveal { padding: .1rem .15rem; }

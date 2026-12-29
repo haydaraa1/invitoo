@@ -5,16 +5,16 @@
 
 const WEDDING_CONFIG = (typeof window!=="undefined" && window.__INVITE__ && window.__INVITE__.config) || {
   // ===== الأساسيات (عيد ميلاد) =====
-  groom: "لمار",            // اسم صاحب/صاحبة عيد الميلاد (الاسم الكبير)
+  groom: "رائد",            // اسم صاحب/صاحبة عيد الميلاد (الاسم الكبير)
   bride: "عائلة الجبوري",   // المضيف / العائلة
-  celebrant: "لمار",        // نفس groom
+  celebrant: "رائد",        // نفس groom
   age: 7,                    // العمر (رقم) — اختياري
   host: "عائلة الجبوري",
 
   // تاريخ ووقت الحفلة: YYYY-MM-DDTHH:MM:SS (نظام 24 ساعة) — لازم مستقبلي
   date: "2026-09-12T17:00:00",
   dateText: "يوم السبت، ١٢ أيلول ٢٠٢٦",
-  timeText: "الساعة الخامسة عصراً",
+  timeText: "الساعة السابعة مساءً",
 
   // ===== تحية افتتاحية =====
   verse: "عامٌ جديد من الضحكة والفرح — تعالوا نحتفل 🎉",
@@ -26,15 +26,15 @@ const WEDDING_CONFIG = (typeof window!=="undefined" && window.__INVITE__ && wind
 
   // ===== القاعة =====
   venueName: "قاعة فرح لاند للأطفال",
-  venueAddr: "بغداد — المنصور، شارع الأميرات",
+  venueAddr: "بغداد — الجادرية، شارع الأميرات",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=Baghdad",
 
   // ===== برنامج الحفلة =====
   program: [
-    { time: "٥:٠٠ عصراً", title: "استقبال الضيوف والأطفال" },
-    { time: "٦:٠٠ مساءً", title: "الألعاب والفقرات الترفيهية" },
-    { time: "٧:٠٠ مساءً", title: "قصّ الكيكة وإطفاء الشموع" },
-    { time: "٨:٠٠ مساءً", title: "العشاء وتوزيع الهدايا" },
+    { time: "٥:٠٠ عصراً", title: "وصول الضيوف والأطفال" },
+    { time: "٦:٠٠ مساءً", title: "الضيافة الترفيهية" },
+    { time: "٧:٠٠ مساءً", title: "إتمام المراسم وإطفاء الشموع" },
+    { time: "٨:٠٠ مساءً", title: "السهرة الختامية وتوزيع الهدايا" },
   ],
 
   // ===== ملاحظات =====
@@ -46,9 +46,9 @@ const WEDDING_CONFIG = (typeof window!=="undefined" && window.__INVITE__ && wind
 
   // ===== الخاتمة =====
   closingNote: "بوجودكم تكتمل فرحتنا",
-  hashtag: "#عيد_ميلاد_لمار",
+  hashtag: "#عيد_ميلاد_رائد",
   contactLabel: "",
-  contactName: "أبو لمار",
+  contactName: "أبو رائد",
   contactPhone: "+9647700000000",   // رقم التواصل (واتساب)
   host: "بدعوة من عائلة الجبوري",
 
@@ -199,7 +199,7 @@ function buildContact(c) {
 }
 
 /* ---------------- القصاصات الملوّنة ---------------- */
-const CONFETTI_COLORS = ["#ff5d73", "#ffd23f", "#2dd4bf", "#7b5cff", "#ff8aa0", "#f4a000"];
+const CONFETTI_COLORS = ["#dbfff0", "#ffd23f", "#5dd4a3", "#dbfff0", "#dbfff0", "#f4a000"];
 function reduced() { return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
 
 /* انفجار القصاصات من الجوانب/الأعلى عند الفتح */

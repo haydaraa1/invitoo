@@ -6,45 +6,45 @@
 
 const WEDDING_CONFIG = (typeof window !== "undefined" && window.__INVITE__ && window.__INVITE__.config) || {
   groom: "علي",
-  bride: "منار",
+  bride: "شهد",
 
   date: "2026-12-18T19:00:00",
-  dateText: "يوم الجمعة، ١٨ كانون الأول ٢٠٢٦",
+  dateText: "السبت، 17 حزيران ٢٠٢٧",
   timeText: "الساعة السابعة مساءً",
 
-  heroSub: "يتشرّفان بدعوتكم لمشاركتهما فرحة الخطوبة",
+  heroSub: "يسعدهما دعوتكم ليكونوا جزءاً من أجمل يوم في حياتهما",
 
-  verse: "على بركة الله وأطيب الأمنيات، تمّت خطوبتنا",
+  verse: "اللّهُمَّ اجعلْ هذا القرانَ مباركاً، وارزقْهما السعادةَ والطمأنينة",
 
-  invitationText: "بقلوبٍ مفعمةٍ بالفرح، نتشرّف بدعوتكم لحضور حفل خطوبتنا، لتكتمل فرحتنا بحضوركم الكريم.",
+  invitationText: "بقلوبٍ تفيض بالسعادة، ندعوكم لحضور ليلة زفافنا ومشاركتنا فرحةَ بدايةِ حياةٍ جديدة. وجودكم بيننا يضفي على هذه الليلة بهاءً لا يُنسى.",
 
-  groomParents: "نجل السيّد كريم عبد الله و السيّدة هدى",
-  brideParents: "كريمة السيّد سامي حسن و السيّدة رنا",
+  groomParents: "نجل السيّد كريم والسيّدة نادية",
+  brideParents: "كريمة السيّد حسن والسيّدة زينب",
 
-  venueName: "قاعة الأميرة الكبرى",
-  venueAddr: "بغداد — المنصور",
+  venueName: "قاعة النخيل الملكية",
+  venueAddr: "بغداد — شارع الأميرات",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=Baghdad",
 
   program: [
-    { time: "٧:٠٠ مساءً", title: "استقبال الضيوف" },
-    { time: "٧:٣٠ مساءً", title: "لحظة الخطوبة" },
-    { time: "٨:٣٠ مساءً", title: "الكوكتيل والتصوير" },
-    { time: "٩:٣٠ مساءً", title: "العشاء" },
-    { time: "١٠:٣٠ مساءً", title: "السهرة" },
+    { time: "٧:٠٠ مساءً", title: "استقبال الأحبة" },
+    { time: "٧:٣٠ مساءً", title: "عقد القران" },
+    { time: "٨:٣٠ مساءً", title: "وليمة الرقص واستقبال الأحبة" },
+    { time: "٩:٣٠ مساءً", title: "الرقص واستقبال الأحبة" },
+    { time: "١٠:٣٠ مساءً", title: "استقبال الأحبة" },
   ],
 
   notes: [
-    "يُرجى الحضور قبل الموعد بنصف ساعة",
-    "نتشرّف بحضوركم بأبهى حلّة",
-    "الدعوة تشمل حاملها والعائلة الكريمة",
+    "يُفضّل الوصول مبكراً لاستقبال الأحبة",
+    "نرجو الحضور قبل الموعد بربع ساعة",
+    "يُفضّل الوصول مبكراً لاستقبال الأحبة",
   ],
 
-  closingNote: "حضوركم يزيّن فرحتنا",
-  hashtag: "#علي_ومنار",
+  closingNote: "بوجودكم تكتمل فرحتنا",
+  hashtag: "#علي_وشهد",
   contactLabel: "",
   contactName: "أبو علي",
   contactPhone: "+9647700000000",
-  closingFamilies: "عائلة عبد الله  &  عائلة حسن",
+  closingFamilies: "عائلة منصور  &  عائلة عزيز",
 
   images: { venue: "", background: "" },
 };
@@ -238,8 +238,8 @@ function startButterflies(count) {
   if (!layer || layer.dataset.on) return;
   layer.dataset.on = "1";
   /* وردي كلّه بتدرّجاتٍ كفراشات المشهد — لا ليلكيّ بينها، وحبرُ كلٍّ أغمق درجةً من جناحها */
-  const wings = ["#ef9fc9", "#e489bd", "#f8c3db", "#f2b3d4"];
-  const inks  = ["#8a3f6b", "#7d3560", "#96547a", "#8f4a70"];
+  const wings = ["#d7efe5", "#89e4cb", "#e8f8f1", "#dff2ea"];
+  const inks  = ["#3f8a75", "#367d69", "#549684", "#4a8f7c"];
   for (let i = 0; i < count; i++) {
     const b = document.createElement("span");
     b.className = "bfly";
@@ -251,7 +251,7 @@ function startButterflies(count) {
     b.style.setProperty("--fx", (Math.random() * 40 - 20) + "vw");
     b.style.setProperty("--fl", (12 + Math.random() * 9).toFixed(1) + "s");
     b.style.animationDelay = (Math.random() * 8).toFixed(1) + "s";
-    b.style.filter = "drop-shadow(0 4px 6px rgba(150,80,140,.3))";
+    b.style.filter = "drop-shadow(0 4px 6px rgba(80, 150, 126,.3))";
     layer.appendChild(b);
   }
 }
@@ -262,7 +262,7 @@ function startPetals(count) {
   if (!layer || layer.dataset.on) return;
   layer.dataset.on = "1";
   const glyphs = ["❀", "✿", "❁", "🌸"];
-  const colors = ["#efb9d6", "#ded0f2", "#f7d9e8", "#e6bd74"];
+  const colors = ["#deefe8", "#e7f2ed", "#eef7f3", "#e6bd74"];
   for (let i = 0; i < count; i++) {
     const s = document.createElement("span");
     s.className = "petal";
@@ -683,7 +683,7 @@ setupCountdown();
 if (/[?&]debug=1/.test(location.search)) {
   const b = document.getElementById("heroVideo");
   const d = document.createElement("div");
-  d.style.cssText = "position:fixed;top:0;left:0;right:0;z-index:9999;background:rgba(0,0,0,.85);color:#0f0;font:13px monospace;padding:6px;text-align:center";
+  d.style.cssText = "position:fixed;top:0;left:0;right:0;z-index:9999;background:rgba(22, 54, 45,.85);color:#dbfff0;font:13px monospace;padding:6px;text-align:center";
   document.body.appendChild(d);
   setInterval(() => {
     if (!b) { d.textContent = "no hero el"; return; }

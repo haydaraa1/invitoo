@@ -18,7 +18,7 @@ const WEDDING_CONFIG = (typeof window!=="undefined" && window.__INVITE__ && wind
   dateText: "يوم السبت، ١٧ تشرين الأول ٢٠٢٦",
   timeText: "الساعة الخامسة عصراً",
 
-  heroSub: "بشرى سارة",
+  heroSub: "بقلبٍ يمتلئ حمداً وفرحاً، نشارككم بشارة قدوم صغيرنا",
   verse: "أهلاً بأحلى مولود 🍼",
 
   // ===== نص الدعوة =====
@@ -31,10 +31,10 @@ const WEDDING_CONFIG = (typeof window!=="undefined" && window.__INVITE__ && wind
 
   // ===== برنامج الاستقبال =====
   program: [
-    { time: "٥:٠٠ عصراً", title: "استقبال الضيوف" },
+    { time: "٥:٠٠ عصراً", title: "الترحيب بالضيوف" },
     { time: "٥:٤٥ عصراً", title: "التهنئة والتصوير" },
-    { time: "٦:٣٠ مساءً", title: "قصّ الكيكة" },
-    { time: "٧:٣٠ مساءً", title: "العشاء" },
+    { time: "٦:٣٠ مساءً", title: "تقديم الأفراح والسمر" },
+    { time: "٧:٣٠ مساءً", title: "الأفراح والسمر" },
   ],
 
   // ===== ملاحظات =====
@@ -104,7 +104,7 @@ function fillContent() {
     vp.src = _venue;
   }
 
-  setText("heroKicker", c.heroSub || "بشرى سارة");
+  setText("heroKicker", c.heroSub || "بقلبٍ يمتلئ حمداً وفرحاً، نشارككم بشارة قدوم صغيرنا");
   setText("heroGreet", `أهلاً بـ ${babyName}`);
   setText("heroVerse", c.verse);
   setText("heroDate", [c.dateText, c.timeText].filter(Boolean).join(" • "));

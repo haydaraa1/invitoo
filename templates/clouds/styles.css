@@ -5,20 +5,20 @@
 
 :root {
   --bg:        #eaf5ff;   /* سماء باستيلية فاتحة */
-  --sky:       #cfe8ff;
-  --sky-soft:  #e3f1ff;
+  --sky:       #f0fff9;
+  --sky-soft:  #f6fffb;
   --cream:     #fffaf0;
-  --cream-sf:  #fff4dc;
-  --blue:      #6db8ee;   /* أزرق سماوي */
-  --blue-dp:   #3f8fd1;   /* أزرق غامق */
-  --blue-sf:   #d4ebff;
+  --cream-sf:  #f4fffa;
+  --blue:      #cceee0;   /* أزرق سماوي */
+  --blue-dp:   #5bd1b2;   /* أزرق غامق */
+  --blue-sf:   #f2fff9;
   --sun:       #ffd877;   /* أصفر شمسي */
   --sun-sf:    #fff1c9;
-  --accent:    #6db8ee;   /* اللون المميّز (يتغيّر مع الجنس) */
-  --accent-dp: #3f8fd1;
-  --accent-sf: #d4ebff;
-  --ink:       #44607a;   /* نص أزرق رمادي دافئ */
-  --ink-sf:    #8aa3ba;
+  --accent:    #cceee0;   /* اللون المميّز (يتغيّر مع الجنس) */
+  --accent-dp: #5bd1b2;
+  --accent-sf: #f2fff9;
+  --ink:       #447a6c;   /* نص أزرق رمادي دافئ */
+  --ink-sf:    #85baac;
   --line:      rgba(var(--blue-rgb, 109, 184, 238), 0.3);
 
   --font-display: "Lalezar", system-ui, sans-serif;
@@ -27,15 +27,15 @@
 
 /* ===== لمسة الجنس: ولد (أزرق) — افتراضي قريب منه ===== */
 .is-boy {
-  --accent:    #6db8ee;
-  --accent-dp: #3f8fd1;
-  --accent-sf: #d4ebff;
+  --accent:    #cceee0;
+  --accent-dp: #5bd1b2;
+  --accent-sf: #f2fff9;
 }
 /* ===== لمسة الجنس: بنت (وردي ناعم) ===== */
 .is-girl {
-  --accent:    #f3a3c2;
-  --accent-dp: #de7aa3;
-  --accent-sf: #ffe1ed;
+  --accent:    #dbf3e8;
+  --accent-dp: #79deae;
+  --accent-sf: #f6fffb;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -64,7 +64,7 @@ body {
   text-align: center;
   padding: 24px;
   overflow: hidden;
-  background: linear-gradient(180deg, #d2ebff 0%, #e9f5ff 52%, #fff8ec 100%);
+  background: linear-gradient(180deg, #f1fff9 0%, #e9f5ff 52%, #fff8ec 100%);
   transition: opacity 1s ease, visibility 1s ease;
 }
 .cover.is-open { opacity: 0; visibility: hidden; pointer-events: none; }
@@ -80,8 +80,8 @@ body {
   opacity: 0;
   transition: opacity 0.9s ease;
   pointer-events: none;
-  -webkit-mask-image: radial-gradient(ellipse 80% 74% at 50% 42%, #000 48%, transparent 100%);
-          mask-image: radial-gradient(ellipse 80% 74% at 50% 42%, #000 48%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 74% at 50% 42%, #16362d 48%, transparent 100%);
+          mask-image: radial-gradient(ellipse 80% 74% at 50% 42%, #16362d 48%, transparent 100%);
 }
 .bg-photo.is-shown { opacity: 0.62; }
 
@@ -137,7 +137,7 @@ body {
 }
 .cover__btn {
   font-family: var(--font-body); font-size: 16px; font-weight: 800;
-  color: #fff;
+  color: #ffffff;
   background: linear-gradient(180deg, var(--accent), var(--accent-dp));
   border: none; border-radius: 999px; padding: 13px 32px; cursor: pointer;
   letter-spacing: normal; box-shadow: 0 12px 26px rgba(var(--blue-dp-rgb, 63, 143, 209), 0.34);
@@ -178,8 +178,8 @@ body {
 }
 .weightwrap {
   display: inline-flex; align-items: center; gap: 8px;
-  background: linear-gradient(180deg, #fff, var(--accent-sf));
-  border: 2px solid #fff; border-radius: 999px; padding: 7px 20px;
+  background: linear-gradient(180deg, #ffffff, var(--accent-sf));
+  border: 2px solid #ffffff; border-radius: 999px; padding: 7px 20px;
   box-shadow: 0 10px 24px rgba(var(--blue-dp-rgb, 63, 143, 209), 0.18); margin: 4px 0 14px;
 }
 .weight__icon { font-size: 18px; }
@@ -211,8 +211,8 @@ body {
   margin: 6px auto 14px;
   padding: 6px;
   border-radius: 50%;
-  background: linear-gradient(180deg, #fff, var(--accent-sf));
-  border: 3px solid #fff;
+  background: linear-gradient(180deg, #ffffff, var(--accent-sf));
+  border: 3px solid #ffffff;
   box-shadow: 0 14px 30px rgba(var(--blue-dp-rgb, 63, 143, 209), 0.26), 0 0 0 4px var(--sun-sf);
 }
 #heroPhoto.is-shown { display: block; animation: heroPhotoIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
@@ -239,8 +239,8 @@ body {
 .when__time { color: var(--ink-sf); margin-top: 2px; font-size: 15px; }
 .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(8px, 2vw, 14px); max-width: 430px; margin: 26px auto 0; }
 .cd__cell {
-  border: 2px solid #fff; border-radius: 18px; padding: 15px 4px;
-  background: linear-gradient(180deg, #fff, var(--accent-sf));
+  border: 2px solid #ffffff; border-radius: 18px; padding: 15px 4px;
+  background: linear-gradient(180deg, #ffffff, var(--accent-sf));
   box-shadow: 0 8px 18px rgba(var(--blue-dp-rgb, 63, 143, 209), 0.14);
 }
 .cd__num { display: block; font-family: var(--font-display); font-size: clamp(28px, 8vw, 42px); color: var(--accent-dp); font-variant-numeric: tabular-nums; line-height: 1.1; letter-spacing: normal; }
@@ -278,14 +278,14 @@ body {
   height: 190px;
   max-width: 420px;
   margin: 4px auto 16px;
-  border: 3px solid #fff;
+  border: 3px solid #ffffff;
   box-shadow: 0 14px 30px rgba(var(--blue-dp-rgb, 63, 143, 209), 0.22), 0 0 0 4px var(--sun-sf);
 }
 .venue__name { font-family: var(--font-display); font-size: clamp(24px, 6.5vw, 34px); color: var(--ink); letter-spacing: normal; }
 .venue__addr { color: var(--ink-sf); margin-top: 4px; font-size: 15px; }
 .venue__btn {
   display: inline-flex; align-items: center; gap: 9px; margin-top: 22px;
-  font-weight: 800; font-size: 15px; color: #fff; letter-spacing: normal;
+  font-weight: 800; font-size: 15px; color: #ffffff; letter-spacing: normal;
   background: linear-gradient(180deg, var(--accent), var(--accent-dp));
   border-radius: 999px; padding: 12px 28px; text-decoration: none;
   box-shadow: 0 8px 20px rgba(var(--blue-dp-rgb, 63, 143, 209), 0.28); transition: transform 0.25s ease, filter 0.25s ease;
@@ -295,7 +295,7 @@ body {
 /* الخاتمة */
 .closing__note { font-family: var(--font-display); font-size: clamp(22px, 6vw, 30px); color: var(--ink); margin-bottom: 8px; letter-spacing: normal; }
 .closing__hashtag { color: var(--accent-dp); font-weight: 700; font-size: 15px; letter-spacing: normal; margin-bottom: 18px; }
-.contact { margin: 0 auto 18px; padding: 14px 18px; border: 2px solid #fff; border-radius: 18px; max-width: 280px; background: linear-gradient(180deg, #fff, var(--accent-sf)); box-shadow: 0 8px 18px rgba(var(--blue-dp-rgb, 63, 143, 209), 0.14); }
+.contact { margin: 0 auto 18px; padding: 14px 18px; border: 2px solid #ffffff; border-radius: 18px; max-width: 280px; background: linear-gradient(180deg, #ffffff, var(--accent-sf)); box-shadow: 0 8px 18px rgba(var(--blue-dp-rgb, 63, 143, 209), 0.14); }
 .contact__label { display: block; color: var(--ink-sf); font-size: 13px; margin-bottom: 4px; }
 .contact__link { display: inline-flex; align-items: center; gap: 7px; color: var(--accent-dp); font-weight: 800; font-size: 17px; text-decoration: none; }
 .contact__link:hover { text-decoration: underline; }

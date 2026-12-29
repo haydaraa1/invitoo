@@ -5,29 +5,29 @@
 
 :root {
   /* enchanted twilight sky stops */
-  --sky-top: #3a1f6e;      /* deep violet (matches html+theme-color) */
-  --sky-mid: #7b3a8e;      /* magenta */
-  --sky-rose: #c85a9c;     /* rose */
-  --sky-turq: #4bb8c9;     /* turquoise */
+  --sky-top: #306e5c;      /* deep violet (matches html+theme-color) */
+  --sky-mid: #3e8e6b;      /* magenta */
+  --sky-rose: #5ac8a9;     /* rose */
+  --sky-turq: #58c9a2;     /* turquoise */
   --sky-gold: #ffcf8a;     /* warm gold horizon */
 
-  --violet: #3a1f6e;
-  --violet-2: #4a2a82;
-  --plum: #5c2f7a;
+  --violet: #306e5c;
+  --violet-2: #39826d;
+  --plum: #357a59;
 
   --gold: #ffd98a;
   --gold-deep: #f2b544;
-  --gold-soft: #fff1cf;
-  --rose: #ff9ecf;
-  --rose-deep: #e86fb0;
-  --turq: #7fe6da;
-  --turq-deep: #43cbc0;
+  --gold-soft: #f0fff9;
+  --rose: #e1fff2;
+  --rose-deep: #c7e8da;
+  --turq: #c7e6d9;
+  --turq-deep: #59cb9e;
 
   --cream: #fff4e6;
   --text: #fff2fb;
-  --text-dim: #e9d4f2;
-  --lilac: #d9c2ff;
-  --lilac-dim: #b79ae6;
+  --text-dim: #e9f2ee;
+  --lilac: #ecfff7;
+  --lilac-dim: #cfe6dc;
 
   --radius: 20px;
   --maxw: 640px;
@@ -59,14 +59,14 @@ img { max-width: 100%; display: block; }
 /* ---------- the enchanted twilight sky (shared) ---------- */
 .cover, .scene {
   background:
-    radial-gradient(120% 80% at 50% 108%, var(--sky-gold) 0%, rgba(255,207,138,0) 42%),
-    radial-gradient(130% 70% at 50% 96%, var(--sky-turq) 0%, rgba(75,184,201,0) 46%),
+    radial-gradient(120% 80% at 50% 108%, var(--sky-gold) 0%, rgba(255, 207, 138,0) 42%),
+    radial-gradient(130% 70% at 50% 96%, var(--sky-turq) 0%, rgba(88, 201, 162,0) 46%),
     linear-gradient(180deg,
       var(--sky-top) 0%,
-      var(--violet-2, #4a2a82) 26%,
+      var(--violet-2, #39826d) 26%,
       var(--sky-mid) 50%,
       var(--sky-rose) 72%,
-      #e88bb0 86%,
+      #cce8dc 86%,
       var(--sky-gold) 100%);
 }
 
@@ -108,11 +108,11 @@ img { max-width: 100%; display: block; }
 }
 .stars-far {
   background-image:
-    radial-gradient(1.2px 1.2px at 20% 30%, #fff 50%, transparent),
-    radial-gradient(1px 1px at 70% 20%, #ffd6ef 50%, transparent),
-    radial-gradient(1.4px 1.4px at 40% 66%, #fff 50%, transparent),
-    radial-gradient(1px 1px at 85% 54%, #c7fff6 50%, transparent),
-    radial-gradient(1.1px 1.1px at 15% 80%, #fff 50%, transparent),
+    radial-gradient(1.2px 1.2px at 20% 30%, #ffffff 50%, transparent),
+    radial-gradient(1px 1px at 70% 20%, #f2fff9 50%, transparent),
+    radial-gradient(1.4px 1.4px at 40% 66%, #ffffff 50%, transparent),
+    radial-gradient(1px 1px at 85% 54%, #eefff8 50%, transparent),
+    radial-gradient(1.1px 1.1px at 15% 80%, #ffffff 50%, transparent),
     radial-gradient(1px 1px at 55% 42%, #ffe9b8 50%, transparent);
   background-size: 320px 320px;
   animation: twinkle 5.5s ease-in-out infinite;
@@ -120,11 +120,11 @@ img { max-width: 100%; display: block; }
 }
 .stars-near {
   background-image:
-    radial-gradient(1.7px 1.7px at 33% 20%, #fff 50%, transparent),
+    radial-gradient(1.7px 1.7px at 33% 20%, #ffffff 50%, transparent),
     radial-gradient(1.9px 1.9px at 78% 36%, #ffe9b8 50%, transparent),
-    radial-gradient(1.6px 1.6px at 12% 54%, #ffd6ef 50%, transparent),
-    radial-gradient(2px 2px at 62% 70%, #fff 50%, transparent),
-    radial-gradient(1.7px 1.7px at 90% 82%, #c7fff6 50%, transparent);
+    radial-gradient(1.6px 1.6px at 12% 54%, #f2fff9 50%, transparent),
+    radial-gradient(2px 2px at 62% 70%, #ffffff 50%, transparent),
+    radial-gradient(1.7px 1.7px at 90% 82%, #eefff8 50%, transparent);
   background-size: 460px 460px;
   animation: twinkle 3.6s ease-in-out infinite alternate;
 }
@@ -139,27 +139,27 @@ img { max-width: 100%; display: block; }
   top: 8%; left: 15%;
   width: 82px; height: 82px;
   border-radius: 50%;
-  background: radial-gradient(circle at 38% 34%, #fffdf6, #fff0cf 55%, #ffdf9e);
+  background: radial-gradient(circle at 38% 34%, #fffdf6, #f0fff9 55%, #ffdf9e);
   box-shadow:
-    0 0 44px 16px rgba(255,232,180,.5),
-    0 0 90px 30px rgba(255,200,150,.25);
+    0 0 44px 16px rgba(255, 232, 180,.5),
+    0 0 90px 30px rgba(255, 200, 150,.25);
   animation: moonGlow 6s ease-in-out infinite;
 }
 .moon-sm { width: 60px; height: 60px; top: 6%; left: 79%; opacity: .95; }
 @keyframes moonGlow {
-  0%,100% { box-shadow: 0 0 44px 16px rgba(255,232,180,.5), 0 0 90px 30px rgba(255,200,150,.22); }
-  50% { box-shadow: 0 0 58px 22px rgba(255,232,180,.62), 0 0 120px 40px rgba(255,200,150,.3); }
+  0%,100% { box-shadow: 0 0 44px 16px rgba(255, 232, 180,.5), 0 0 90px 30px rgba(255, 200, 150,.22); }
+  50% { box-shadow: 0 0 58px 22px rgba(255, 232, 180,.62), 0 0 120px 40px rgba(255, 200, 150,.3); }
 }
 
 /* shooting stars */
 .shoot {
   position: absolute;
   width: 130px; height: 2px;
-  background: linear-gradient(90deg, rgba(255,255,255,0), #fff 60%, #ffe9b8);
+  background: linear-gradient(90deg, rgba(255, 255, 255,0), #ffffff 60%, #ffe9b8);
   border-radius: 2px;
   opacity: 0;
   transform: rotate(-24deg);
-  filter: drop-shadow(0 0 6px rgba(255,255,255,.8));
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255,.8));
 }
 .shoot-1 { top: 18%; left: 60%; animation: shoot 9s ease-in 2s infinite; }
 .shoot-2 { top: 30%; left: 30%; animation: shoot 11s ease-in 6s infinite; }
@@ -175,12 +175,12 @@ img { max-width: 100%; display: block; }
 .dust {
   position: absolute; inset: 0;
   background-image:
-    radial-gradient(2px 2px at 25% 88%, rgba(255,225,150,.95), transparent),
+    radial-gradient(2px 2px at 25% 88%, rgba(255, 225, 150,.95), transparent),
     radial-gradient(1.6px 1.6px at 60% 92%, rgba(var(--rose-rgb, 255, 158, 207), 0.9), transparent),
     radial-gradient(2.2px 2.2px at 80% 85%, rgba(var(--turq-rgb, 127, 230, 218), 0.9), transparent),
-    radial-gradient(1.4px 1.4px at 45% 95%, rgba(255,235,190,.9), transparent),
-    radial-gradient(1.8px 1.8px at 12% 90%, rgba(255,210,240,.9), transparent),
-    radial-gradient(1.6px 1.6px at 92% 93%, rgba(200,245,240,.85), transparent);
+    radial-gradient(1.4px 1.4px at 45% 95%, rgba(255, 235, 190,.9), transparent),
+    radial-gradient(1.8px 1.8px at 12% 90%, rgba(241, 255, 249,.9), transparent),
+    radial-gradient(1.6px 1.6px at 92% 93%, rgba(231, 245, 239,.85), transparent);
   background-size: 500px 500px;
   animation: rise 14s linear infinite;
   opacity: .7;
@@ -214,22 +214,22 @@ img { max-width: 100%; display: block; }
 .fw-2 {
   top: 22%; left: 63%;
   box-shadow:
-    0 0 0 0 #ffd9ee,
-    28px -6px 0 -1px var(--rose, #ff9ecf), -28px -6px 0 -1px #ff8ac6,
-    18px 22px 0 -1px #ffb3dd, -18px 22px 0 -1px var(--rose, #ff9ecf),
-    0 -32px 0 -1px #ffc2e2, 0 30px 0 -1px #ff8ac6,
-    32px 8px 0 -2px #ffd0e8, -32px 8px 0 -2px #ffd0e8;
+    0 0 0 0 #f3fffa,
+    28px -6px 0 -1px var(--rose, #e1fff2), -28px -6px 0 -1px #dbfff0,
+    18px 22px 0 -1px #e8fff5, -18px 22px 0 -1px var(--rose, #e1fff2),
+    0 -32px 0 -1px #ecfff7, 0 30px 0 -1px #dbfff0,
+    32px 8px 0 -2px #f0fff9, -32px 8px 0 -2px #f0fff9;
   animation: burst 7.5s ease-out 3.6s infinite;
 }
 /* turquoise burst */
 .fw-3 {
   top: 12%; left: 50%;
   box-shadow:
-    0 0 0 0 #d4fff9,
-    26px -8px 0 -1px var(--turq, #7fe6da), -26px -8px 0 -1px #63dccf,
-    16px 20px 0 -1px #9af3e9, -16px 20px 0 -1px var(--turq, #7fe6da),
-    0 -30px 0 -1px #a7f2ea, 0 28px 0 -1px #63dccf,
-    30px 6px 0 -2px #bafaf3, -30px 6px 0 -2px #bafaf3;
+    0 0 0 0 #f2fff9,
+    26px -8px 0 -1px var(--turq, #c7e6d9), -26px -8px 0 -1px #63dcab,
+    16px 20px 0 -1px #d8f3e7, -16px 20px 0 -1px var(--turq, #c7e6d9),
+    0 -30px 0 -1px #dbf2e8, 0 28px 0 -1px #63dcab,
+    30px 6px 0 -2px #e6faf2, -30px 6px 0 -2px #e6faf2;
   animation: burst 7.5s ease-out 5.6s infinite;
 }
 @keyframes burst {
@@ -290,7 +290,7 @@ img { max-width: 100%; display: block; }
   padding: 24px;
   margin-bottom: 30vh;
 }
-.cover-orn { margin: 0 auto 14px; opacity: .95; filter: drop-shadow(0 0 8px rgba(255,230,168,.5)); }
+.cover-orn { margin: 0 auto 14px; opacity: .95; filter: drop-shadow(0 0 8px rgba(255, 230, 168,.5)); }
 .cover-eyebrow {
   font-family: "El Messiri", serif;
   color: var(--gold-soft);
@@ -318,7 +318,7 @@ img { max-width: 100%; display: block; }
   margin-top: 26px;
   padding: 12px 26px;
   border-radius: 999px;
-  border: 1px solid rgba(255,230,168,.6);
+  border: 1px solid rgba(255, 230, 168,.6);
   color: var(--gold-soft);
   font-family: "Tajawal", sans-serif;
   font-size: 1rem;
@@ -332,7 +332,7 @@ img { max-width: 100%; display: block; }
 .cover-hint-ring {
   position: absolute; inset: -6px;
   border-radius: 999px;
-  border: 1px solid rgba(255,230,168,.45);
+  border: 1px solid rgba(255, 230, 168,.45);
   animation: pulseRing 2.4s ease-out infinite;
 }
 @keyframes pulseRing {
@@ -389,12 +389,12 @@ img { max-width: 100%; display: block; }
 .hero-frame {
   position: relative;
   padding: 40px 26px;
-  border: 1px solid rgba(255,230,168,.45);
+  border: 1px solid rgba(255, 230, 168,.45);
   border-radius: var(--radius);
   /* soft scrim so gold names stay legible over the bright sky */
   background: linear-gradient(180deg, rgba(var(--sky-top-rgb, 58, 31, 110), 0.5), rgba(var(--plum-rgb, 92, 47, 122), 0.34));
   backdrop-filter: blur(4px);
-  box-shadow: 0 20px 60px rgba(40,18,80,.5), inset 0 0 0 1px rgba(255,230,168,.1);
+  box-shadow: 0 20px 60px rgba(27, 67, 56,.5), inset 0 0 0 1px rgba(255, 230, 168,.1);
 }
 .hero-frame::before, .hero-frame::after {
   content: ""; position: absolute; width: 26px; height: 26px;
@@ -402,7 +402,7 @@ img { max-width: 100%; display: block; }
 }
 .hero-frame::before { top: 10px; inset-inline-start: 10px; border-inline-end: 0; border-bottom: 0; border-radius: 8px 0 0 0; }
 .hero-frame::after { bottom: 10px; inset-inline-end: 10px; border-inline-start: 0; border-top: 0; border-radius: 0 0 8px 0; }
-.hero-crown { margin: 0 auto 16px; filter: drop-shadow(0 0 12px rgba(255,230,168,.6)); }
+.hero-crown { margin: 0 auto 16px; filter: drop-shadow(0 0 12px rgba(255, 230, 168,.6)); }
 .hero-eyebrow {
   font-family: "Scheherazade New", "Amiri", serif; /* المشكول بشهرزاد: أميري يزيح الحركات عن حروفها (سفاري iOS 26) */
   color: var(--gold-soft);
@@ -469,7 +469,7 @@ img { max-width: 100%; display: block; }
   border-radius: 50%;
   padding: 5px;
   background: linear-gradient(135deg, var(--gold-soft), var(--rose) 50%, var(--turq));
-  box-shadow: 0 12px 34px rgba(40,18,80,.55);
+  box-shadow: 0 12px 34px rgba(27, 67, 56,.55);
 }
 .hero-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
 .hero-date {
@@ -512,7 +512,7 @@ img { max-width: 100%; display: block; }
   height: 1px; flex: 1;
   background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
-.divider svg { filter: drop-shadow(0 0 6px rgba(255,230,168,.6)); }
+.divider svg { filter: drop-shadow(0 0 6px rgba(255, 230, 168,.6)); }
 
 /* ---------- cards ---------- */
 .card {
@@ -521,8 +521,8 @@ img { max-width: 100%; display: block; }
   padding: 30px 24px;
   border-radius: var(--radius);
   background: linear-gradient(180deg, rgba(var(--violet-2-rgb, 74, 42, 130), 0.66), rgba(var(--sky-top-rgb, 58, 31, 110), 0.5));
-  border: 1px solid rgba(255,230,168,.16);
-  box-shadow: 0 16px 44px rgba(40,18,80,.42), inset 0 1px 0 rgba(255,240,220,.08);
+  border: 1px solid rgba(255, 230, 168,.16);
+  box-shadow: 0 16px 44px rgba(27, 67, 56,.42), inset 0 1px 0 rgba(244, 255, 250,.08);
   backdrop-filter: blur(4px);
 }
 .section-title {
@@ -598,10 +598,10 @@ img { max-width: 100%; display: block; }
   padding: 18px 12px;
   border-radius: 14px;
   background: rgba(var(--sky-top-rgb, 58, 31, 110), 0.42);
-  border: 1px solid rgba(255,230,168,.12);
+  border: 1px solid rgba(255, 230, 168,.12);
 }
 .detail-venue { grid-column: 1 / -1; }
-.detail-ico { margin-bottom: 10px; filter: drop-shadow(0 0 6px rgba(255,230,168,.45)); }
+.detail-ico { margin-bottom: 10px; filter: drop-shadow(0 0 6px rgba(255, 230, 168,.45)); }
 .detail-label {
   display: block; font-family: "Tajawal", sans-serif;
   font-size: .82rem; color: var(--lilac); margin-bottom: 4px;
@@ -621,7 +621,7 @@ img { max-width: 100%; display: block; }
   margin-top: 18px; height: 0;
   border-radius: 14px;
   background-size: cover; background-position: center;
-  border: 1px solid rgba(255,230,168,.28);
+  border: 1px solid rgba(255, 230, 168,.28);
   transition: height .5s var(--ease);
 }
 .venue-photo.has-img { height: 190px; }
@@ -640,14 +640,14 @@ img { max-width: 100%; display: block; }
   width: fit-content;
 }
 .btn-map {
-  color: #4a2410;
+  color: #1b4338;
   background: linear-gradient(135deg, var(--gold-soft), var(--gold) 55%, var(--gold-deep));
   box-shadow: 0 10px 26px rgba(var(--gold-rgb, 255, 217, 138), 0.35);
   display: flex;
 }
 .btn-wa {
   color: var(--gold-soft);
-  border: 1px solid rgba(255,230,168,.55);
+  border: 1px solid rgba(255, 230, 168,.55);
   background: rgba(var(--sky-top-rgb, 58, 31, 110), 0.5);
   display: flex;
 }
@@ -664,7 +664,7 @@ img { max-width: 100%; display: block; }
   padding: 16px 6px;
   border-radius: 14px;
   background: linear-gradient(180deg, rgba(var(--sky-rose-rgb, 200, 90, 156), 0.32), rgba(var(--sky-top-rgb, 58, 31, 110), 0.5));
-  border: 1px solid rgba(255,230,168,.26);
+  border: 1px solid rgba(255, 230, 168,.26);
 }
 .cd-num {
   display: block;
@@ -705,7 +705,7 @@ img { max-width: 100%; display: block; }
   content: ""; position: absolute; inset-inline-start: 8px; top: 20px;
   width: 11px; height: 11px; border-radius: 50%;
   background: radial-gradient(circle, var(--gold-soft), var(--rose-deep));
-  box-shadow: 0 0 10px rgba(255,230,168,.7);
+  box-shadow: 0 0 10px rgba(255, 230, 168,.7);
 }
 .tl-time {
   display: block;
