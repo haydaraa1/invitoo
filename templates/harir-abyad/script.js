@@ -269,7 +269,7 @@
   function makePearl() {
     const c = document.createElement("canvas"); c.width = c.height = 32;
     const g = c.getContext("2d"), body = g.createRadialGradient(12, 11, 1, 16, 16, 15);
-    body.addColorStop(0, "#ffffff"); body.addColorStop(0.35, "#f7f1e6"); body.addColorStop(0.78, "#d6c6a9"); body.addColorStop(1, "rgba(184,160,120,0)");
+    body.addColorStop(0, "#ffffff"); body.addColorStop(0.35, "#f7f1e6"); body.addColorStop(0.78, "#d6c08d"); body.addColorStop(1, "rgba(184, 164, 120,0)");
     g.fillStyle = body; g.beginPath(); g.arc(16, 16, 15, 0, Math.PI * 2); g.fill();
     return c;
   }
@@ -277,9 +277,9 @@
   function makeGlint() {
     const c = document.createElement("canvas"); c.width = c.height = 48;
     const g = c.getContext("2d"), halo = g.createRadialGradient(24, 24, 0, 24, 24, 22);
-    halo.addColorStop(0, "rgba(255,240,200,.9)"); halo.addColorStop(0.25, "rgba(232,205,140,.45)"); halo.addColorStop(1, "rgba(232,205,140,0)");
+    halo.addColorStop(0, "rgba(255, 240, 200,.9)"); halo.addColorStop(0.25, "rgba(232, 205, 140,.45)"); halo.addColorStop(1, "rgba(232, 205, 140,0)");
     g.fillStyle = halo; g.fillRect(0, 0, 48, 48);
-    g.fillStyle = "#fff4d6";
+    g.fillStyle = "#f2fff9";
     for (const [w, h] of [[2.2, 22], [22, 2.2]]) { g.beginPath(); g.moveTo(24, 24 - h); g.lineTo(24 + w, 24); g.lineTo(24, 24 + h); g.lineTo(24 - w, 24); g.closePath(); g.fill(); }
     return c;
   }

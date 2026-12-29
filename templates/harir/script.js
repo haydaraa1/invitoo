@@ -254,7 +254,7 @@
   function makePearl() {
     const c = document.createElement("canvas"); c.width = c.height = 32;
     const g = c.getContext("2d"), body = g.createRadialGradient(12, 11, 1, 16, 16, 15);
-    body.addColorStop(0, "#ffffff"); body.addColorStop(0.35, "#f6eef3"); body.addColorStop(0.8, "#d9c6d2"); body.addColorStop(1, "rgba(190,165,182,0)");
+    body.addColorStop(0, "#ffffff"); body.addColorStop(0.35, "#f6eef3"); body.addColorStop(0.8, "#7a998c"); body.addColorStop(1, "rgba(122, 153, 140,0)");
     g.fillStyle = body; g.beginPath(); g.arc(16, 16, 15, 0, Math.PI * 2); g.fill();
     return c;
   }

@@ -4,28 +4,28 @@
    تنبثق الأسماء وتبقى الحطّة حيّة (حلقة ذهاب-إياب لآخر لحظة)
    ============================================================ */
 const WEDDING_CONFIG = (typeof window !== "undefined" && window.__INVITE__ && window.__INVITE__.config) || {
-  groom: "محمد", bride: "زينب",
+  groom: "سعيد", bride: "أمل",
   date: "2026-11-20T19:00:00",
-  dateText: "يوم الجمعة، ٢٠ تشرين الثاني ٢٠٢٦",
+  dateText: "السبت، 22 حزيران ٢٠٢٧",
   timeText: "الساعة السابعة مساءً",
-  heroSub: "بكم يكتملُ الفرح… وبحضوركم تحلو الحكاية",
-  verse: "وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً",
-  invitationText: "أطلقنا هديلَنا الأبيض يزفُّ البشارة: في حديقةٍ يتعانق فيها الوردُ والرخام، وتحت سماءٍ صافيةٍ كقلوبنا، نحتفل بإذن الله بأجمل ليالي العمر. كونوا شهودَ فرحتنا — فبحضوركم تكتمل البهجة، وبدعائكم تدوم.",
-  groomParents: "السيّد كريم عبد الله والسيّدة هدى",
-  brideParents: "السيّد سامي حسن والسيّدة رنا",
-  venueName: "قاعة بابل الكبرى", venueAddr: "بغداد — المنصور",
+  heroSub: "بانتظاركم ليكون حضوركم أجمل ما في هذه الليلة",
+  verse: "اللّهُمَّ اجعلْ هذا القرانَ مباركاً، وارزقْهما السعادةَ والطمأنينة",
+  invitationText: "يسرّنا أن ندعوكم إلى حفل زفافنا، لنشارككم أجمل لحظات العمر. حضوركم الكريم شرفٌ لنا وزينةٌ لفرحتنا.",
+  groomParents: "نجل السيّد كريم والسيّدة نادية",
+  brideParents: "كريمة السيّد حسن والسيّدة زينب",
+  venueName: "قاعة الزمرد الملكية", venueAddr: "بغداد — شارع الكرادة",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=Babylon+Hotel+Baghdad",
   program: [
-    { time: "٧:٠٠ مساءً", title: "استقبال الضيوف" },
-    { time: "٧:٣٠ مساءً", title: "عقد القران" },
-    { time: "٩:٠٠ مساءً", title: "العشاء" },
-    { time: "١٠:٠٠ مساءً", title: "السهرة" },
+    { time: "٧:٠٠ مساءً", title: "وصول الضيوف" },
+    { time: "٧:٣٠ مساءً", title: "إتمام المراسم" },
+    { time: "٩:٠٠ مساءً", title: "الضيافة" },
+    { time: "١٠:٠٠ مساءً", title: "السهرة الختامية" },
   ],
-  notes: ["يُرجى الحضور قبل الموعد بنصف ساعة", "الدعوة تشمل حاملها والعائلة الكريمة"],
-  closingNote: "حضوركم هديلُ فرحتنا… وتمامُ بهجتنا",
-  hashtag: "#محمد_وزينب",
-  contactLabel: "للتواصل والتأكيد", contactName: "أبو محمد", contactPhone: "+9647700000000",
-  closingFamilies: "عائلة عبد الله  &  عائلة حسن",
+  notes: ["أبهى الحلل تليق بهذه المناسبة", "نرجو إبلاغنا في حال تعذّر الحضور"],
+  closingNote: "نرجو أن تبقى هذه الليلة ذكرى جميلة لدينا جميعاً",
+  hashtag: "#سعيد_وأمل",
+  contactLabel: "للتواصل والتأكيد", contactName: "أبو سعيد", contactPhone: "+9647700000000",
+  closingFamilies: "عائلة فارس  &  عائلة رشيد",
   images: {},
 };
 
@@ -65,14 +65,14 @@ function fillContent() {
 
 /* وردة الجدول الزمني — SVG ثابتة بألوان القالب (لا بيانات مستخدم) */
 const ROSE_SVG = `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<g stroke="rgba(183,110,131,.45)" stroke-width=".8">
-<ellipse cx="32" cy="17" rx="8" ry="12" fill="#eec3cd"/>
-<ellipse cx="32" cy="17" rx="8" ry="12" fill="#eec3cd" transform="rotate(72 32 32)"/>
-<ellipse cx="32" cy="17" rx="8" ry="12" fill="#dfa8b6" transform="rotate(144 32 32)"/>
-<ellipse cx="32" cy="17" rx="8" ry="12" fill="#eec3cd" transform="rotate(216 32 32)"/>
-<ellipse cx="32" cy="17" rx="8" ry="12" fill="#dfa8b6" transform="rotate(288 32 32)"/>
+<g stroke="rgba(110, 183, 150,.45)" stroke-width=".8">
+<ellipse cx="32" cy="17" rx="8" ry="12" fill="#e1eee8"/>
+<ellipse cx="32" cy="17" rx="8" ry="12" fill="#e1eee8" transform="rotate(72 32 32)"/>
+<ellipse cx="32" cy="17" rx="8" ry="12" fill="#a0dfc3" transform="rotate(144 32 32)"/>
+<ellipse cx="32" cy="17" rx="8" ry="12" fill="#e1eee8" transform="rotate(216 32 32)"/>
+<ellipse cx="32" cy="17" rx="8" ry="12" fill="#a0dfc3" transform="rotate(288 32 32)"/>
 </g>
-<circle cx="32" cy="32" r="6.5" fill="#f0e2bc" stroke="#c2a05e" stroke-width="1"/>
+<circle cx="32" cy="32" r="6.5" fill="#f0e2bc" stroke="#c2a35e" stroke-width="1"/>
 </svg>`;
 
 function buildTimeline(items) {
@@ -173,7 +173,7 @@ function startFx() {
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const pl = byId("petals");
   if (pl && !pl.dataset.on) { pl.dataset.on = "1";
-    const glyphs = ["❀", "✿", "❁", "✽", "❀"]; const colors = ["#eec3cd", "#dfa8b6", "#f3d9c9", "#f0e2bc", "#e8b4c2"];
+    const glyphs = ["❀", "✿", "❁", "✽", "❀"]; const colors = ["#e1eee8", "#a0dfc3", "#e6f3ed", "#f0e2bc", "#d8e8e1"];
     for (let i = 0; i < 16; i++) { const s = document.createElement("span"); s.className = "petal"; s.textContent = glyphs[i % glyphs.length];
       s.style.left = Math.random() * 100 + "%"; s.style.color = colors[i % colors.length]; s.style.fontSize = (10 + Math.random() * 15) + "px";
       s.style.animationDuration = (8 + Math.random() * 7) + "s"; s.style.animationDelay = (Math.random() * 8) + "s"; pl.appendChild(s); } }

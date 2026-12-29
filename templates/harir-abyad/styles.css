@@ -6,17 +6,17 @@
 @font-face { font-family: "Scheherazade New"; font-style: normal; font-weight: 700; font-display: swap; src: url("./assets/shared/fonts-scheherazade-new-scheherazade-new-arabic-700.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+FB50-FDFF, U+FE70-FEFC; }
 :root {
   --hr-paper: #e6ddda;
-  --hr-paper-deep: #cfc5c0;
+  --hr-paper-deep: #7a998c;
   --hr-paper-lt: #f8f5f1;
-  --hr-plum: #3d3833;
-  --hr-plum-soft: #6f675f;
-  --hr-wax: #b0905a;
-  --hr-band: #8d847a;
-  --hr-band-deep: #6f665d;
+  --hr-plum: #1b4338;
+  --hr-plum-soft: #4f6f5f;
+  --hr-wax: #b0965a;
+  --hr-band: #708d81;
+  --hr-band-deep: #4f6f5f;
   --hr-pearl: #fdfcfa;
-  --hr-gold: #a8874d;
+  --hr-gold: #a88c4c;
   --hr-gold-lt: #e8d3a0;
-  --hr-gold-dk: #7d6232;
+  --hr-gold-dk: #7d6736;
   --hr-names: "Aref Ruqaa", "Amiri", serif;
   --hr-text: "Amiri", "Noto Naskh Arabic", serif;
   --hr-w: min(100vw, 500px);
@@ -131,7 +131,7 @@ a { color: inherit; }
   color: #fffdf8;
   pointer-events: none;
   background: rgba(var(--hr-plum-rgb, 61, 56, 51), 0.82);
-  box-shadow: 0 0 0 1px rgba(240, 226, 196, .6), 0 8px 22px rgba(60, 52, 44, .3);
+  box-shadow: 0 0 0 1px rgba(226, 240, 234, .6), 0 8px 22px rgba(74, 60, 30, .3);
   transition: opacity .4s;
 }
 .hr-gate.is-opening .hr-hint, .hr-gate.is-opening .hr-seal { opacity: 0; animation: none; }
@@ -147,7 +147,7 @@ body.is-landed .hr-gate { opacity: 0; pointer-events: none; }
   overflow: hidden;
   overflow-wrap: anywhere;
   background: var(--hr-paper-lt);
-  box-shadow: 0 0 60px rgba(60, 52, 44, .35);
+  box-shadow: 0 0 60px rgba(74, 60, 30, .35);
 }
 
 /* ═══ ما يتساقط: طبقةٌ ثابتة بعرض الدعوة فوق أقسامها، لا تلتقط لمساً ═══ */
@@ -188,7 +188,7 @@ body.is-landed .hr-gate { opacity: 0; pointer-events: none; }
   position: absolute;
   inset: 0 auto 0 0;
   width: 60%;
-  background: linear-gradient(105deg, transparent, rgba(255, 251, 244, .2) 42%, rgba(255, 244, 214, .14) 58%, transparent);
+  background: linear-gradient(105deg, transparent, rgba(255, 251, 244, .2) 42%, rgba(242, 255, 249, .14) 58%, transparent);
   transform: translateX(-110%);
   will-change: transform;
   animation: hr-sheen 9s ease-in-out infinite;
@@ -230,12 +230,12 @@ body.is-landed .hr-gate { opacity: 0; pointer-events: none; }
 /* ورقُ ذهبٍ شمبانيا على الأسماء والبسملة: تدرّجٌ داخل الحروف تعبره لمعةٌ بطيئة، وضوءٌ رقيق تحتها كالضغط على الورق */
 .hr-name, .hr-kicker {
   color: var(--hr-gold-dk);
-  background: linear-gradient(100deg, var(--hr-gold-dk) 0%, var(--hr-gold) 28%, var(--hr-gold-lt) 45%, #fff6dc 50%, var(--hr-gold-lt) 55%, var(--hr-gold) 72%, var(--hr-gold-dk) 100%) 0 0 / 300% 100%;
+  background: linear-gradient(100deg, var(--hr-gold-dk) 0%, var(--hr-gold) 28%, var(--hr-gold-lt) 45%, #f4fffa 50%, var(--hr-gold-lt) 55%, var(--hr-gold) 72%, var(--hr-gold-dk) 100%) 0 0 / 300% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   text-shadow: none;
-  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .7)) drop-shadow(0 1px 1.5px rgba(110, 84, 40, .28));
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .7)) drop-shadow(0 1px 1.5px rgba(110, 91, 48, .28));
   animation: hr-foil 8s ease-in-out infinite;
 }
 @keyframes hr-foil {
@@ -272,7 +272,7 @@ body.is-landed .hr-sub { transition-delay: 1.9s; }
   color: #fffdf8;
   cursor: pointer;
   background: rgba(var(--hr-plum-rgb, 61, 56, 51), 0.72);
-  box-shadow: inset 0 0 0 1px rgba(240, 226, 196, .55);
+  box-shadow: inset 0 0 0 1px rgba(226, 240, 234, .55);
   transition: opacity .6s ease 2.4s;
   animation: hr-rise 1.9s ease-in-out infinite alternate;
 }
@@ -286,13 +286,13 @@ body:not(.is-landed) .hr-scroll { opacity: 0; }
 /* ═══ العناوين ═══ */
 .hr-title { font: 400 34px/1.8 var(--hr-names); color: var(--hr-plum); }
 .hr-title--light { color: #fffaf0; }
-.hr-script { font: 400 28px/1.6 var(--hr-names); color: #fbf3e1; }
+.hr-script { font: 400 28px/1.6 var(--hr-names); color: #f3fbf7; }
 
 /* ═══ العدّاد: شريطٌ رماديّ دافئ وتذكرةٌ ورقية بحوافٍ ممزّقة ═══ */
 .hr-band {
   padding: 30px 18px 26px;
   background: linear-gradient(176deg, var(--hr-band), var(--hr-band-deep));
-  box-shadow: inset 0 10px 18px -12px rgba(40, 34, 28, .45);
+  box-shadow: inset 0 10px 18px -12px rgba(22, 54, 45, .45);
 }
 .hr-ticket {
   display: grid;
@@ -302,7 +302,7 @@ body:not(.is-landed) .hr-scroll { opacity: 0; }
   padding: 20px 14px 22px;
   color: var(--hr-plum);
   background: linear-gradient(170deg, #fffefc, #f3eee6);
-  filter: drop-shadow(0 6px 10px rgba(48, 42, 36, .35));
+  filter: drop-shadow(0 6px 10px rgba(22, 54, 45, .35));
   clip-path: polygon(0 6%, 4% 0, 9% 5%, 15% 1%, 21% 4%, 27% 0, 33% 5%, 40% 2%, 46% 6%, 52% 1%, 58% 4%, 64% 0, 70% 5%, 76% 2%, 82% 6%, 88% 1%, 94% 4%, 100% 0, 99% 22%, 100% 45%, 98% 70%, 100% 100%, 95% 95%, 89% 100%, 83% 96%, 77% 100%, 71% 95%, 64% 99%, 58% 95%, 52% 100%, 46% 96%, 40% 100%, 34% 95%, 27% 99%, 21% 95%, 15% 100%, 9% 96%, 4% 100%, 0 95%, 1% 72%, 0 48%, 2% 24%);
 }
 .hr-cell { display: flex; flex-direction: column; align-items: center; }
@@ -321,7 +321,7 @@ body:not(.is-landed) .hr-scroll { opacity: 0; }
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse at 50% 55%, transparent 40%, rgba(90, 80, 66, .28));
+  background: radial-gradient(ellipse at 50% 55%, transparent 40%, rgba(90, 80, 59, .28));
 }
 .hr-oval {
   position: relative;
@@ -337,7 +337,7 @@ body:not(.is-landed) .hr-scroll { opacity: 0; }
   pointer-events: none;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'%3E%3Cellipse cx='151' cy='203' rx='136' ry='185' fill='none' stroke='%23614a60' stroke-opacity='.35' stroke-width='15' stroke-linecap='round' pathLength='56' stroke-dasharray='0 1'/%3E%3Cellipse cx='150' cy='200' rx='136' ry='185' fill='none' stroke='%23f4eef1' stroke-width='14' stroke-linecap='round' pathLength='56' stroke-dasharray='0 1'/%3E%3Cellipse cx='148' cy='197' rx='136' ry='185' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' pathLength='56' stroke-dasharray='0 1'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
-.hr-oval::after { inset: -2.5%; background: none; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(255, 250, 252, .8), 0 10px 26px rgba(60, 52, 44, .35); }
+.hr-oval::after { inset: -2.5%; background: none; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(255, 250, 252, .8), 0 10px 26px rgba(74, 60, 30, .35); }
 .hr-oval-in {
   position: absolute;
   inset: 0;
@@ -365,8 +365,8 @@ body:not(.is-landed) .hr-scroll { opacity: 0; }
   mix-blend-mode: multiply;
   /* الغصن نفسه في «حرير» على ورقٍ ليلكي: يُحيَّد هنا إلى أبيضٍ رماديّ */
   filter: grayscale(1) brightness(1.03);
-  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
-  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #16362d 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #16362d 55%, transparent 100%);
 }
 /* الآية في محرابٍ مقوّس يردّ قوس البطاقة: إطاران رفيعان، والبسملة أعلاه، وزخرفةٌ بينهما، والآية بشهرزاد
    (أميري يزيح الحركات عن حروفها على سفاري) بين قوسين مزخرفين بلون الشمع */
@@ -449,7 +449,7 @@ body:not(.is-landed) .hr-scroll { opacity: 0; }
   margin: 14px auto 0;
   object-fit: cover;
   border: 6px solid #fdfbf8;
-  box-shadow: 0 0 0 1px rgba(var(--hr-plum-rgb, 61, 56, 51), 0.25), 0 10px 22px rgba(60, 52, 44, .15);
+  box-shadow: 0 0 0 1px rgba(var(--hr-plum-rgb, 61, 56, 51), 0.25), 0 10px 22px rgba(74, 60, 30, .15);
 }
 .hr-venue-photo:not([hidden]) + .hr-etching { display: none; }
 .hr-mapframe {
@@ -486,7 +486,7 @@ body:not(.is-landed) .hr-scroll { opacity: 0; }
   position: relative;
   overflow: hidden;
   min-height: calc(var(--hr-w) * 2752 / 1536);
-  background: #e0d8d3 center top / calc(var(--hr-zoom) * 100%) auto no-repeat;
+  background: #7a998c center top / calc(var(--hr-zoom) * 100%) auto no-repeat;
 }
 /* صورتا الصدف والمسرح تُجلبان حين يقترب الضيف منهما لا مع الظرف (كرار «ثقيل») */
 .hr-nacre.is-near { background-image: url("assets/nacre.webp"); }
@@ -567,7 +567,7 @@ body:not(.is-landed) .hr-scroll { opacity: 0; }
   bottom: -26px;
   width: 78px;
   height: auto;
-  filter: drop-shadow(0 4px 6px rgba(60, 52, 44, .3));
+  filter: drop-shadow(0 4px 6px rgba(74, 60, 30, .3));
   transform: rotate(-12deg);
 }
 .hr-contact { font-size: 22px; line-height: 1.6; }
