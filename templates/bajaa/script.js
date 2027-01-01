@@ -257,7 +257,7 @@
     showIf(row, Boolean(phone)); anyContact = anyContact || Boolean(phone);
   });
   showIf("contact", anyContact);
-  const closing = own(config.closingNote) || "امتنانٌ لكم على مشاركتنا هذه الفرحة";
+  const closing = own(config.closingNote) || "بحضوركم تكتمل فرحتنا";
   set("closingNote", closing);
   /* بذرة المحرّر «عائلة ...  &  عائلة ...» لا تظهر للضيف قبل أن تُملأ */
   const fam = /\.{3}/.test(String(config.closingFamilies)) ? "" : text(config.closingFamilies);

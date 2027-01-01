@@ -10,28 +10,28 @@
 window.__da3waMusicManualStart = true;
 
 const WEDDING_CONFIG = (typeof window !== "undefined" && window.__INVITE__ && window.__INVITE__.config) || {
-  groom: "فارس", bride: "هند",
+  groom: "محمد", bride: "زينب",
   date: "2026-11-20T19:00:00",
-  dateText: "السبت، 07 حزيران ٢٠٢٧",
+  dateText: "يوم الجمعة، ٢٠ تشرين الثاني ٢٠٢٦",
   timeText: "الساعة السابعة مساءً",
-  heroSub: "بقلوبٍ تفيض محبةً، يدعوانكم إلى ليلةٍ لا تُنسى",
-  verse: "اللّهُمَّ اجعلْ هذا القرانَ مباركاً، وارزقْهما السعادةَ والطمأنينة",
-  invitationText: "نتشرّف بدعوتكم لمشاركتنا هذه المناسبة السعيدة، حيث تبدأ حكايةٌ جديدة بوجود أحبّائنا من حولنا.",
-  groomParents: "نجل السيّد كريم والسيّدة نادية",
-  brideParents: "كريمة السيّد حسن والسيّدة زينب",
-  venueName: "قاعة القصر الأبيض", venueAddr: "بغداد — الجادرية",
+  heroSub: "فتحنا باب فرحتنا… وطارت البشائر تدعوكم",
+  verse: "وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً",
+  invitationText: "بقلوبٍ مفعمةٍ بالفرح والسرور، نفتح لكم باب فرحتنا وندعوكم لمشاركتنا أجمل لحظات حياتنا في حفل زفافنا. حضوركم شرفٌ لنا وبهجةٌ تكتمل بها فرحتنا.",
+  groomParents: "نجل السيّد كريم عبد الله و السيّدة هدى",
+  brideParents: "كريمة السيّد سامي حسن و السيّدة رنا",
+  venueName: "قاعة بابل الكبرى", venueAddr: "بغداد — المنصور",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=Babylon+Hotel+Baghdad",
   program: [
-    { time: "٧:٠٠ مساءً", title: "وصول الضيوف" },
-    { time: "٧:٣٠ مساءً", title: "إتمام المراسم" },
-    { time: "٩:٠٠ مساءً", title: "الضيافة" },
-    { time: "١٠:٠٠ مساءً", title: "السهرة الختامية" },
+    { time: "٧:٠٠ مساءً", title: "استقبال الضيوف" },
+    { time: "٧:٣٠ مساءً", title: "عقد القران" },
+    { time: "٩:٠٠ مساءً", title: "العشاء" },
+    { time: "١٠:٠٠ مساءً", title: "السهرة" },
   ],
-  notes: ["يسعدنا التقاط الصور معكم، شاركونا الذكريات", "حضوركم أثمن من أي هدية"],
-  closingNote: "أجمل الذكريات تبدأ بحضوركم",
-  hashtag: "#فارس_وهند",
-  contactLabel: "للتواصل والتأكيد", contactName: "أبو فارس", contactPhone: "+9647700000000",
-  closingFamilies: "عائلة كريم  &  عائلة حسن",
+  notes: ["يُرجى الحضور قبل الموعد بنصف ساعة", "الدعوة تشمل حاملها والعائلة الكريمة"],
+  closingNote: "حضوركم يفتح أبواب سعادتنا",
+  hashtag: "#محمد_وزينب",
+  contactLabel: "للتواصل والتأكيد", contactName: "أبو محمد", contactPhone: "+9647700000000",
+  closingFamilies: "عائلة عبد الله  &  عائلة حسن",
   images: {},
 };
 
@@ -39,9 +39,9 @@ function setText(id, v) { const el = document.getElementById(id); if (el && v !=
 function toArabicDigits(s) { const ar = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"]; return String(s).replace(/[0-9]/g, (d) => ar[+d]); }
 function pad(n) { return toArabicDigits(String(n).padStart(2, "0")); }
 
-/* لقبٌ قبل الاسم («د.م. فارس»): الرقعة تكدّس الميم أو الياء فوق الحاء/الجيم/الخاء
-   (فارس، محمود، مجيد، مختار، يحيى) فيبقى أسفل بداية الاسم فارغاً وتبتعد نقطة اللقب عنه،
-   فيُسحب اللقب نحوه (.name-title). أسماء بلا هذا التكديس (هند، علي، بحر، لجين) تلتصق
+/* لقبٌ قبل الاسم («د.م. محمد»): الرقعة تكدّس الميم أو الياء فوق الحاء/الجيم/الخاء
+   (محمد، محمود، مجيد، مختار، يحيى) فيبقى أسفل بداية الاسم فارغاً وتبتعد نقطة اللقب عنه،
+   فيُسحب اللقب نحوه (.name-title). أسماء بلا هذا التكديس (زينب، علي، بحر، لجين) تلتصق
    نقطتها بالاسم لو سُحبت، فتبقى نصّاً كما هي. */
 const TITLED_NAME = /^((?:[^\s.&]{1,3}\.\s*)*[^\s.&]{1,3}\.)\s+([مي][حجخ].*)$/u;
 function nameNodes(name) {
@@ -89,7 +89,7 @@ function fillContent() {
   } else if (c.groom && c.bride) document.title = `دعوة زفاف ${c.groom} & ${c.bride}`;
 }
 
-/* اسما العروسين على الباب سطرٌ واحد: الالتفاف كان يشطر الاسم نفسه («فارس / الدوسري»)،
+/* اسما العروسين على الباب سطرٌ واحد: الالتفاف كان يشطر الاسم نفسه («محمد / الدوسري»)،
    فيصغر الخطّ حتى يتّسع السطر. إن بلغ نصف حجمه ولم يتّسع يعود للالتفاف بدل أن يُقصّ. */
 function fitCoverNames() {
   const el = document.getElementById("coverNames");
@@ -105,14 +105,14 @@ function fitCoverNames() {
 
 /* زهرة الجدول الزمني — SVG ثابتة (لا بيانات مستخدم) */
 const BLOOM_SVG = `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<g stroke="rgba(86, 148, 119,.45)" stroke-width=".8">
-<ellipse cx="32" cy="17" rx="8" ry="12" fill="#9ad6ba"/>
-<ellipse cx="32" cy="17" rx="8" ry="12" fill="#9ad6ba" transform="rotate(72 32 32)"/>
-<ellipse cx="32" cy="17" rx="8" ry="12" fill="#8fc9ae" transform="rotate(144 32 32)"/>
-<ellipse cx="32" cy="17" rx="8" ry="12" fill="#9ad6ba" transform="rotate(216 32 32)"/>
-<ellipse cx="32" cy="17" rx="8" ry="12" fill="#8fc9ae" transform="rotate(288 32 32)"/>
+<g stroke="rgba(125,86,148,.45)" stroke-width=".8">
+<ellipse cx="32" cy="17" rx="8" ry="12" fill="#c3a1d6"/>
+<ellipse cx="32" cy="17" rx="8" ry="12" fill="#c3a1d6" transform="rotate(72 32 32)"/>
+<ellipse cx="32" cy="17" rx="8" ry="12" fill="#b48fc9" transform="rotate(144 32 32)"/>
+<ellipse cx="32" cy="17" rx="8" ry="12" fill="#c3a1d6" transform="rotate(216 32 32)"/>
+<ellipse cx="32" cy="17" rx="8" ry="12" fill="#b48fc9" transform="rotate(288 32 32)"/>
 </g>
-<circle cx="32" cy="32" r="6.5" fill="#f0e0b4" stroke="#c9a85c" stroke-width="1"/>
+<circle cx="32" cy="32" r="6.5" fill="#f0e0b4" stroke="#c9a45c" stroke-width="1"/>
 </svg>`;
 
 function buildTimeline(items) {
@@ -213,7 +213,7 @@ function startFx() {
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const pl = document.getElementById("petals");
   if (pl && !pl.dataset.on) { pl.dataset.on = "1";
-    const glyphs = ["❀", "✿", "❁", "✽", "❀"]; const colors = ["#9ad6ba", "#8fc9ae", "#dbe6e1", "#f0e0b4", "#9ad6ba"];
+    const glyphs = ["❀", "✿", "❁", "✽", "❀"]; const colors = ["#c3a1d6", "#b48fc9", "#d8c2e6", "#f0e0b4", "#c3a1d6"];
     for (let i = 0; i < 16; i++) { const s = document.createElement("span"); s.className = "petal"; s.textContent = glyphs[i % glyphs.length];
       s.style.left = Math.random() * 100 + "%"; s.style.color = colors[i % colors.length]; s.style.fontSize = (10 + Math.random() * 15) + "px";
       s.style.animationDuration = (8 + Math.random() * 7) + "s"; s.style.animationDelay = (Math.random() * 8) + "s"; pl.appendChild(s); } }
@@ -254,7 +254,7 @@ function makeCtx() {
 /* التوليف يطلب فتح القناة ثم يجدول الصوت باللحظة نفسها — و`resume` غير
    فوري، فالصوت الأول يُجدوَل على قناة مقفلة ويضيع. هذا سبب ضياع الدقّة
    الأولى حين تسبق فكَّ ترميز ملف الطرقة. ننتظر الفتح ثم نصدر التوليف.
-   (نفس علاج playSfx بـPR #336657 — فاتني المسار المُولَّف.) */
+   (نفس علاج playSfx بـPR #364 — فاتني المسار المُولَّف.) */
 function whenLive(fn) {
   const c = makeCtx(); if (!c) return;
   if (c.state === "running") { fn(); return; }
@@ -411,7 +411,7 @@ function onKnock(e) {
   const dots = document.querySelectorAll(".knocks__dot");
   if (dots[knocks - 1]) dots[knocks - 1].classList.add("is-hit");
   if (knocks >= 3) {
-    /* ⚠️ الأغنية لا تُسلَّم هنا: نداؤها داخل الدقّة الثالثة (#3b8868) كان يُسمعها قبل
+    /* ⚠️ الأغنية لا تُسلَّم هنا: نداؤها داخل الدقّة الثالثة (#382) كان يُسمعها قبل
        صرير الباب بثانية ونصف وقبل أن تتحرّك دفّتاه — «الموسيقى تظهر مباشرة» (دعوة
        nwr-dt4h). تُسلَّم من swing عند انتهاء الصرير، والدقّات تكتفي بالتسليح الصامت. */
     setTimeout(openInvite, 280);
@@ -420,7 +420,7 @@ function onKnock(e) {
 
 /* ==================== الأغنية: بعد صرير الباب ====================
    الترتيب: دقّات ← الباب ينفتح بصريره ← الأغنية. تُسلَّم **مرة واحدة** لحظة انتهاء
-   الصرير — والباب ما زال ينفتح (طلب #34775e: مع الانفتاح لا بعد اكتماله) — وتُقاس من
+   الصرير — والباب ما زال ينفتح (طلب #377: مع الانفتاح لا بعد اكتماله) — وتُقاس من
    لحظة الصرير الفعلية، فتصمد إن رُفض الفيديو أو تعثّر timeupdate أو غاب الفيديو.
    آيفون: أغنية الملف تعزف على قناة القالب التي فتحتها الدقّات، فتنطلق وحدها بالمؤقّت.
    إطار يوتيوب يحتاج إذن لمسة حيّة، وWebKit يحمل إذن اللمسة عبر المؤقّتات ثانيةً واحدة

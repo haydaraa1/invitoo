@@ -9,7 +9,7 @@ const WEDDING_CONFIG = (typeof window !== "undefined" && window.__INVITE__ && wi
   date: "2026-11-20T19:00:00",
   dateText: "يوم الجمعة، ٢٠ تشرين الثاني ٢٠٢٦",
   timeText: "الساعة السابعة مساءً",
-  heroSub: "يتطلّعان إلى مشاركتكم فرحةَ بدايةِ حياةٍ جديدة",
+  heroSub: "يتشرّفان بدعوتكم لمشاركتهما فرحة العمر",
   verse: "اللّهُمَّ بارِكْ لهُما وبارِكْ عليهِما واجمَعْ بينهُما في خير",
   invitationText: "بقلوبٍ مفعمةٍ بالفرح والسرور، نتشرّف بدعوتكم لمشاركتنا أجمل لحظات حياتنا في حفل زفافنا. حضوركم شرفٌ لنا وبهجةٌ تكتمل بها فرحتنا.",
   groomParents: "نجل السيّد كريم عبد الله و السيّدة هدى",
@@ -17,13 +17,13 @@ const WEDDING_CONFIG = (typeof window !== "undefined" && window.__INVITE__ && wi
   venueName: "قاعة بابل الكبرى", venueAddr: "بغداد — المنصور",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=Baghdad",
   program: [
-    { time: "٧:٠٠ مساءً", title: "الترحيب بالضيوف" },
+    { time: "٧:٠٠ مساءً", title: "استقبال الضيوف" },
     { time: "٧:٣٠ مساءً", title: "عقد القران" },
-    { time: "٩:٠٠ مساءً", title: "تقديم العشاء" },
+    { time: "٩:٠٠ مساءً", title: "العشاء" },
     { time: "١٠:٠٠ مساءً", title: "السهرة" },
   ],
-  notes: ["أبهى الحلل تليق بهذه المناسبة", "الدعوة تشمل حاملها والعائلة الكريمة"],
-  closingNote: "شكراً لكونكم جزءاً من هذه الليلة",
+  notes: ["يُرجى الحضور قبل الموعد بنصف ساعة", "الدعوة تشمل حاملها والعائلة الكريمة"],
+  closingNote: "حضوركم يزيّن فرحتنا",
   hashtag: "#محمد_وزينب",
   contactLabel: "للتواصل والتأكيد", contactName: "أبو محمد", contactPhone: "+9647700000000",
   closingFamilies: "عائلة عبد الله  &  عائلة حسن",
@@ -82,27 +82,27 @@ function fillContent() {
 /* وردة الجدول الزمني — SVG ثابتة (لا بيانات مستخدم)، بألوان ورد الفيديو وأوراقه الزرقاء */
 const ROSE_SVG = `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <g transform="rotate(-8 32 32)">
-<ellipse cx="14" cy="46" rx="8" ry="3.4" fill="#7a998c" opacity=".85" transform="rotate(-32 14 46)"/>
-<ellipse cx="50" cy="46" rx="8" ry="3.4" fill="#6e8a7e" opacity=".85" transform="rotate(32 50 46)"/>
-<g stroke="rgba(102, 146, 131,.32)" stroke-width=".7">
-<g fill="#edf6f2">
+<ellipse cx="14" cy="46" rx="8" ry="3.4" fill="#8e9a86" opacity=".85" transform="rotate(-32 14 46)"/>
+<ellipse cx="50" cy="46" rx="8" ry="3.4" fill="#828a79" opacity=".85" transform="rotate(32 50 46)"/>
+<g stroke="rgba(146,110,102,.32)" stroke-width=".7">
+<g fill="#f6e0db">
 <ellipse cx="32" cy="15" rx="8.5" ry="11.5"/><ellipse cx="32" cy="15" rx="8.5" ry="11.5" transform="rotate(45 32 32)"/>
 <ellipse cx="32" cy="15" rx="8.5" ry="11.5" transform="rotate(90 32 32)"/><ellipse cx="32" cy="15" rx="8.5" ry="11.5" transform="rotate(135 32 32)"/>
 <ellipse cx="32" cy="15" rx="8.5" ry="11.5" transform="rotate(180 32 32)"/><ellipse cx="32" cy="15" rx="8.5" ry="11.5" transform="rotate(225 32 32)"/>
 <ellipse cx="32" cy="15" rx="8.5" ry="11.5" transform="rotate(270 32 32)"/><ellipse cx="32" cy="15" rx="8.5" ry="11.5" transform="rotate(315 32 32)"/>
 </g>
-<g fill="#a4e5d0">
+<g fill="#e5c5bc">
 <ellipse cx="32" cy="20.5" rx="6.5" ry="9" transform="rotate(30 32 32)"/><ellipse cx="32" cy="20.5" rx="6.5" ry="9" transform="rotate(90 32 32)"/>
 <ellipse cx="32" cy="20.5" rx="6.5" ry="9" transform="rotate(150 32 32)"/><ellipse cx="32" cy="20.5" rx="6.5" ry="9" transform="rotate(210 32 32)"/>
 <ellipse cx="32" cy="20.5" rx="6.5" ry="9" transform="rotate(270 32 32)"/><ellipse cx="32" cy="20.5" rx="6.5" ry="9" transform="rotate(330 32 32)"/>
 </g>
-<g fill="#9edcc7">
+<g fill="#dcb0a5">
 <ellipse cx="32" cy="25" rx="5" ry="7" transform="rotate(60 32 32)"/><ellipse cx="32" cy="25" rx="5" ry="7" transform="rotate(150 32 32)"/>
 <ellipse cx="32" cy="25" rx="5" ry="7" transform="rotate(240 32 32)"/><ellipse cx="32" cy="25" rx="5" ry="7" transform="rotate(330 32 32)"/>
 </g>
 </g>
-<circle cx="32" cy="32" r="7.2" fill="#93cfbb"/>
-<path d="M32 26.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5 4.2 4.2 0 0 1-4.2-4.2 3.2 3.2 0 0 1 3.2-3.2 2.4 2.4 0 0 1 2.4 2.4 1.7 1.7 0 0 1-1.7 1.7" fill="none" stroke="#7eb0a0" stroke-width="1.1" stroke-linecap="round"/>
+<circle cx="32" cy="32" r="7.2" fill="#cf9e93"/>
+<path d="M32 26.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5 4.2 4.2 0 0 1-4.2-4.2 3.2 3.2 0 0 1 3.2-3.2 2.4 2.4 0 0 1 2.4 2.4 1.7 1.7 0 0 1-1.7 1.7" fill="none" stroke="#b08a7e" stroke-width="1.1" stroke-linecap="round"/>
 </g></svg>`;
 
 function buildTimeline(items) {

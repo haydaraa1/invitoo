@@ -8,12 +8,12 @@
    والغصن والدرابزين ووهج الفانوس.
 
    كل لون هنا مقيسٌ من assets/painting.png بالبكسل لا محزوراً:
-     السماء        #eefdf6      البحيرة       #94d0bf
-     سماء الأسفل   #eefdf7      الجبال        #9fe1cf
-     ورق القنطرة   #5f8579      خضرة الأرض    #756748
-     ممرّ الحجر     #90c8b9      عاج الفستان   #e6f2ed
-     عاج البدلة    #e1ece7      نحاس الفانوس  #9d8b62
-     حجر الدرابزين #897b5a
+     السماء        #cce8fd      البحيرة       #94b9d0
+     سماء الأسفل   #cee9fd      الجبال        #9fc3e1
+     ورق القنطرة   #7e8568      خضرة الأرض    #737548
+     ممرّ الحجر     #c8b3a1      عاج الفستان   #f2e2cc
+     عاج البدلة    #ecdec9      نحاس الفانوس  #9d8d62
+     حجر الدرابزين #89866a
    وما زاد فهو تفتيحٌ أو تغميقٌ لأحدها لا لونٌ جديد.
 
    الخطوط: لا خطّ خارج ما تحمّله المنصّة أصلاً — «أميري» و«رقعة عارف»
@@ -36,36 +36,36 @@
 
 :root {
   /* ---- ألوان اللوحة ---- */
-  --sky:        #eefdf6;
-  --sky-art:    #eefdf6;   /* بند الواجهة يجب أن يساوي سماء اللوحة بالضبط */
-  --sky-low:    #eefdf7;
-  --haze:       #f1f9f5;   /* ضباب ما بين السماء والماء */
-  --lake:       #94d0bf;
-  --lake-mid:   #5fa490;
-  --lake-deep:  #387a67;   /* غامق الماء — حبر العناوين والأزرار */
-  --mountain:   #9fe1cf;
-  --leaf:       #5f8579;   /* ورق القنطرة */
-  --leaf-low:   #756748;   /* خضرة الأرض */
-  --stone:      #90c8b9;   /* ممرّ الحجر */
+  --sky:        #cce8fd;
+  --sky-art:    #cce8fd;   /* بند الواجهة يجب أن يساوي سماء اللوحة بالضبط */
+  --sky-low:    #cee9fd;
+  --haze:       #dfeef9;   /* ضباب ما بين السماء والماء */
+  --lake:       #94b9d0;
+  --lake-mid:   #5f8ba4;
+  --lake-deep:  #38607a;   /* غامق الماء — حبر العناوين والأزرار */
+  --mountain:   #9fc3e1;
+  --leaf:       #7e8568;   /* ورق القنطرة */
+  --leaf-low:   #737548;   /* خضرة الأرض */
+  --stone:      #c8b3a1;   /* ممرّ الحجر */
   --stone-pale: #ece1d5;
   --stone-warm: #f5efe6;
-  --ivory:      #e6f2ed;
-  --ivory-cool: #e1ece7;
-  --brass:      #9d8b62;   /* نحاس الفانوس */
-  --brass-deep: #7a6943;   /* نفسه مغمَّقاً حتى يصلح للقراءة لا للزينة فقط */
-  --balus:      #897b5a;   /* حجر الدرابزين */
+  --ivory:      #f2e2cc;
+  --ivory-cool: #ecdec9;
+  --brass:      #9d8d62;   /* نحاس الفانوس */
+  --brass-deep: #7a6c43;   /* نفسه مغمَّقاً حتى يصلح للقراءة لا للزينة فقط */
+  --balus:      #89866a;   /* حجر الدرابزين */
 
-  --ink:        #1b4338;
-  --ink-soft:   #4f7b6e;
+  --ink:        #263c49;
+  --ink-soft:   #4f6b7b;
   --hair:       rgba(var(--balus-rgb, 137, 134, 106), 0.24);   /* شعرة بلون حجر الدرابزين */
   --hair-cool:  rgba(var(--lake-mid-rgb, 95, 139, 164), 0.22);
 
   /* لوح الشرفة: مضيءٌ لا ورقيّ — تدرّجٌ شفيف يمرّر زرقة الخلفية من تحته */
-  --plate:      linear-gradient(180deg, rgba(255, 255, 255,.93), rgba(253, 250, 245,.82));
-  --plate-flat: rgba(255, 255, 255,.62);
-  --shadow:     0 30px 54px -38px rgba(48, 110, 93,.55);
-  --shadow-sm:  0 16px 30px -24px rgba(48, 110, 93,.55);
-  --lit:        inset 0 1px 0 rgba(255, 255, 255,.85);
+  --plate:      linear-gradient(180deg, rgba(255,255,255,.93), rgba(253,250,245,.82));
+  --plate-flat: rgba(255,255,255,.62);
+  --shadow:     0 30px 54px -38px rgba(45,84,110,.55);
+  --shadow-sm:  0 16px 30px -24px rgba(45,84,110,.55);
+  --lit:        inset 0 1px 0 rgba(255,255,255,.85);
 
   --f-name:     "Aref Ruqaa", "Amiri", serif;
   --f-title:    "Amiri", "Aref Ruqaa", serif;
@@ -158,7 +158,7 @@ img, svg, video { max-width: 100%; }
    فتصفو الألوان لحظة انفتاح الدفّتين. */
 /* 🚨 pointer-events: none شرطُ عمل البوّابة لا زينة. هذه الطبقة تملأ الشاشة،
    و`z-index: 2` يرفعها داخل سياق .gate فوق زرّ اللمس (z تلقائي) — فتبتلع كل
-   لمسةٍ ولا تنفتح الدعوة أبداً. وقع هذا فعلاً بـ#449970 حين رُفعت فوق الجناحين،
+   لمسةٍ ولا تنفتح الدعوة أبداً. وقع هذا فعلاً بـ#749 حين رُفعت فوق الجناحين،
    ولم تكشفه الاختبارات لأنّها تنادي btn.click() وهو يتخطّى اختبار الإصابة. */
 .gate-veil {
   position: absolute; inset: 0; z-index: 2;   /* فوق المقطع */
@@ -186,7 +186,7 @@ img, svg, video { max-width: 100%; }
   /* عمقٌ عند الحواف يدفع الجانبين إلى الخلف ويُبقي العين على الدفّتين */
   .gate::after {
     content: ""; position: absolute; inset: 0;
-    background: radial-gradient(104% 66% at 50% 46%, rgba(41, 94, 79,0) 50%, rgba(41, 94, 79,.2) 100%);
+    background: radial-gradient(104% 66% at 50% 46%, rgba(38,70,94,0) 50%, rgba(38,70,94,.2) 100%);
     pointer-events: none;
   }
   .gate-stage { padding: min(4vh, 30px) 0; }
@@ -196,7 +196,7 @@ img, svg, video { max-width: 100%; }
     max-width: 100%;
     aspect-ratio: 9 / 16;
     border-radius: 7px;
-    box-shadow: 0 52px 92px -54px rgba(27, 67, 56,.78);
+    box-shadow: 0 52px 92px -54px rgba(30,62,86,.78);
   }
 }
 
@@ -214,10 +214,10 @@ img, svg, video { max-width: 100%; }
      «الانتقال … اجمل وابيض»). شعلةٌ دافئة رقيقة بقلبه وحده كي لا يُقرأ
      ومضةَ شاشةٍ باردة. */
   background: radial-gradient(circle at 50% 50%,
-              rgba(255, 255, 255,1) 0%,
-              rgba(255, 254, 251,.96) 20%,
-              rgba(255, 255, 255,.62) 34%,
-              rgba(255, 255, 255,0) 50%);
+              rgba(255,255,255,1) 0%,
+              rgba(255,254,251,.96) 20%,
+              rgba(255,255,255,.62) 34%,
+              rgba(255,255,255,0) 50%);
   opacity: 0; transform: scale(.18);
   pointer-events: none;
 }
@@ -232,7 +232,7 @@ img, svg, video { max-width: 100%; }
 
 /* البياض الكامل: لحظةَ التسليم تصير البوّابة صفحةً بيضاء (البلوم بلغ حوافّها
    أصلاً فلا يُرى قطع)، ثم تذوب هي نفسها فتظهر الدعوة من داخل البياض. */
-.gate.is-white { background: #ffffff; }
+.gate.is-white { background: #fff; }
 .gate.is-white .gate-stage { opacity: 0; transition: opacity .34s ease; }
 .gate.is-white .gate-bloom { opacity: 0; transition: opacity .5s ease .12s; }
 .gate.is-gone { transition: opacity 1s cubic-bezier(.4,0,.2,1); }
@@ -264,8 +264,8 @@ img, svg, video { max-width: 100%; }
   padding: 11px 22px;
   border-radius: 999px;
   border: 1px solid rgba(var(--brass-rgb, 157, 141, 98), 0.5);
-  background: linear-gradient(180deg, rgba(255, 253, 247,.96), rgba(247, 239, 227,.9));
-  box-shadow: 0 20px 36px -24px rgba(43, 98, 83,.85), inset 0 1px 0 rgba(255, 255, 255,.92);
+  background: linear-gradient(180deg, rgba(255,253,247,.96), rgba(247,239,227,.9));
+  box-shadow: 0 20px 36px -24px rgba(35,72,98,.85), inset 0 1px 0 rgba(255,255,255,.92);
   transition: transform .14s ease;
 }
 /* ردّ فعلٍ فوريّ تحت الإصبع: الضغطة تُرى قبل أن يبدأ أي شيءٍ آخر */
@@ -282,7 +282,7 @@ img, svg, video { max-width: 100%; }
 .gate-bar i {
   display: block; width: 100%; height: 100%;
   transform-origin: right center; transform: scaleX(0);
-  background: linear-gradient(to left, var(--brass-deep), #c9b484);
+  background: linear-gradient(to left, var(--brass-deep), #c9b587);
   transition: transform .3s cubic-bezier(.3,.7,.4,1);
 }
 /* اكتمل: يذوب الشريط وتبدأ النبضة تدعو للمس */
@@ -337,10 +337,10 @@ img, svg, video { max-width: 100%; }
       var(--sky-art) 0 calc(var(--vh) - var(--hero-foot) - 48px),
       var(--stone-pale) calc(var(--vh) - var(--hero-foot)),
       var(--stone-pale) calc(var(--vh) + 40px),
-      rgba(236, 225, 213,0) calc(var(--vh) + 560px)) no-repeat,
+      rgba(236,225,213,0) calc(var(--vh) + 560px)) no-repeat,
     linear-gradient(to bottom,
     var(--sky-art) 0%,
-    #effbf6 8%,
+    #d6ecfb 8%,
     var(--haze) 20%,
     #e4eff4 34%,
     #e6f1ec 50%,
@@ -358,14 +358,14 @@ img, svg, video { max-width: 100%; }
 @media (min-width: 900px) {
   .scene-photo {
     background: linear-gradient(90deg,
-      rgba(96, 168, 147,.13), rgba(96, 168, 147,0) 22%,
-      rgba(96, 168, 147,0) 78%, rgba(96, 168, 147,.13));
+      rgba(96,140,168,.13), rgba(96,140,168,0) 22%,
+      rgba(96,140,168,0) 78%, rgba(96,140,168,.13));
   }
 }
 /* دفء حجر الشرفة أسفل الشاشة — نفس ضوء الفانوسين على الممرّ */
 .scene-veil {
   position: absolute; inset: 0;
-  background: radial-gradient(120% 44% at 50% 118%, rgba(var(--ivory-rgb, 242, 226, 204), 0.42), rgba(230, 242, 237,0) 68%);
+  background: radial-gradient(120% 44% at 50% 118%, rgba(var(--ivory-rgb, 242, 226, 204), 0.42), rgba(242,226,204,0) 68%);
 }
 
 /* .scene موضَّعة فتُطلى فوق النص غير الموضَّع — نرفع العمود كله فوقها مرّة واحدة */
@@ -441,7 +441,7 @@ img, svg, video { max-width: 100%; }
        (--sky-bite) يدخله في السماء، ومقاساته كلّها مشتقّة من عرض اللوحة نفسها
        (--fw) فيكبر ويصغر معها.
      • ما بقي من الشاشة فوق اللوحة ليس بنداً: خلفية .invite هناك هي سماء
-       اللوحة بلونها المقيس من صفّها الأعلى (#eefdf6 ثابتٌ حتى ١٨٪ من ارتفاعها)
+       اللوحة بلونها المقيس من صفّها الأعلى (#cce8fd ثابتٌ حتى ١٨٪ من ارتفاعها)
        فالوصل بين الاثنتين لا يُرى أصلاً.
    ============================================================ */
 .hero {
@@ -491,7 +491,7 @@ img, svg, video { max-width: 100%; }
 .hero-frame::after {
   content: ""; position: absolute; inset-inline: 0; bottom: -1px; height: 7%;
   background: linear-gradient(to bottom,
-              rgba(236, 225, 213,0), rgba(var(--stone-pale-rgb, 236, 225, 213), 0.42) 64%, var(--stone-pale) 100%);
+              rgba(236,225,213,0), rgba(var(--stone-pale-rgb, 236, 225, 213), 0.42) 64%, var(--stone-pale) 100%);
   pointer-events: none;
 }
 
@@ -556,15 +556,15 @@ img, svg, video { max-width: 100%; }
   background:
     linear-gradient(to bottom,
       var(--sky-art) 0 calc(var(--hero-head) + 4px),
-      rgba(238, 253, 246,0) calc(var(--hero-head) + 104px)),
+      rgba(204,232,253,0) calc(var(--hero-head) + 104px)),
     linear-gradient(to bottom,
-      rgba(236, 225, 213,0) calc(100% - 104px),
+      rgba(236,225,213,0) calc(100% - 104px),
       rgba(var(--stone-pale-rgb, 236, 225, 213), 0.6) calc(100% - 34px),
       var(--stone-pale) 100%),
     /* ظلٌّ باردٌ خفيف عند الحواف البعيدة يعطي المشهد عمقاً ويُبقي العين على
        اللوحة. كان هنا ضياءٌ أبيض بـ٠٫٧٨ فكان يبيّض ما حول اللوحة حتى يصير
        هالةً شاحبة حولها — وهي التي جعلتها تبدو غير كاملة. */
-    radial-gradient(102% 64% at 50% 46%, rgba(41, 94, 79,0) 54%, rgba(41, 94, 79,.13) 100%);
+    radial-gradient(102% 64% at 50% 46%, rgba(38,70,94,0) 54%, rgba(38,70,94,.13) 100%);
   pointer-events: none;
 }
 
@@ -583,8 +583,8 @@ img, svg, video { max-width: 100%; }
   .hero::after { display: block; }
   .hero-wings { display: block; }
   .hero-art {
-    -webkit-mask-image: linear-gradient(to right, transparent, #16362d 28px, #16362d calc(100% - 28px), transparent);
-    mask-image: linear-gradient(to right, transparent, #16362d 28px, #16362d calc(100% - 28px), transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent);
   }
 }
 
@@ -660,14 +660,14 @@ img, svg, video { max-width: 100%; }
       var(--sky-art) 0 16%,
       rgba(var(--sky-rgb, 204, 232, 253), 0.93) 44%,
       rgba(var(--sky-rgb, 204, 232, 253), 0.62) 70%,
-      rgba(238, 253, 246,0) 100%);
+      rgba(204,232,253,0) 100%);
     pointer-events: none;
   }
   .hero-inner { position: relative; z-index: 2; }
   /* هالةُ سماءٍ حول الحروف: الاسمان قد يقعان حيث بدأت قنطرة الورد، فتبقى
      حوافّهما مقروءةً على الورق الأخضر بلا أن يُرى تحتهما صندوق */
   .hero .hero-kicker, .hero .couple-name {
-    text-shadow: 0 0 14px rgba(240, 252, 247,.92), 0 0 5px rgba(240, 252, 247,.85);
+    text-shadow: 0 0 14px rgba(213,236,252,.92), 0 0 5px rgba(213,236,252,.85);
   }
 }
 
@@ -687,8 +687,8 @@ img, svg, video { max-width: 100%; }
   .hero:has(#da3wa-initials-logo:not([hidden]))::after { display: block; }
   .hero:has(#da3wa-initials-logo:not([hidden])) .hero-wings { display: block; }
   .hero:has(#da3wa-initials-logo:not([hidden])) .hero-art {
-    -webkit-mask-image: linear-gradient(to right, transparent, #16362d 28px, #16362d calc(100% - 28px), transparent);
-    mask-image: linear-gradient(to right, transparent, #16362d 28px, #16362d calc(100% - 28px), transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent);
   }
 }
 /* ١٢٨ بكسل من الشعار تأكل خُمس سماء اللوحة — هنا يجلس أصغر وأقرب للأسماء */
@@ -722,7 +722,7 @@ img, svg, video { max-width: 100%; }
 
 /* كل مقاس هنا مشتقٌّ من عرض اللوحة (--fw) لا من عرض الشاشة: النصّ يجلس داخل
    سماء اللوحة، فلا بدّ أن يكبر ويصغر معها بالضبط. وسماء اللوحة الصافية ١٨٪
-   من ارتفاعها (مقيسةٌ بالبكسل: صفوفها حتى y=300 لونٌ واحد #eefdf6)، فمجموع
+   من ارتفاعها (مقيسةٌ بالبكسل: صفوفها حتى y=300 لونٌ واحد #cce8fd)، فمجموع
    هذا البند لا يتجاوزها بعد إضافة ما فوق اللوحة من سماءٍ ممدودة. */
 .sprig {
   display: flex; align-items: center; justify-content: center;
@@ -777,16 +777,16 @@ img, svg, video { max-width: 100%; }
 .couple-sep::before, .couple-sep::after {
   content: ""; height: 1px; width: 2em; border-radius: 1px;
 }
-.couple-sep::before { background: linear-gradient(to right, rgba(157, 139, 98,0), rgba(var(--brass-rgb, 157, 141, 98), 0.52)); }
-.couple-sep::after  { background: linear-gradient(to left,  rgba(157, 139, 98,0), rgba(var(--brass-rgb, 157, 141, 98), 0.52)); }
+.couple-sep::before { background: linear-gradient(to right, rgba(157,141,98,0), rgba(var(--brass-rgb, 157, 141, 98), 0.52)); }
+.couple-sep::after  { background: linear-gradient(to left,  rgba(157,141,98,0), rgba(var(--brass-rgb, 157, 141, 98), 0.52)); }
 /* آخر سطرين من البند يلامسان أعلى قنطرة الورد على الهواتف الأقصر — نَفَسُ
    ضبابٍ بلون السماء تحتهما يُبقيهما مقروءين هناك بلا أن يُرى فوق السماء نفسها */
 .hero-sub {
   margin: 0 auto 5px; max-width: 33ch;
   font-family: var(--f-serif);
   font-size: clamp(12.5px, calc(var(--fw) * .0372), 16.5px);
-  line-height: 1.72; color: #3f6e60;
-  text-shadow: 0 0 10px rgba(240, 252, 247,.95), 0 0 3px rgba(240, 252, 247,.85);
+  line-height: 1.72; color: #3f5d6e;
+  text-shadow: 0 0 10px rgba(213,236,252,.95), 0 0 3px rgba(213,236,252,.85);
   white-space: pre-line;
 }
 
@@ -802,8 +802,8 @@ img, svg, video { max-width: 100%; }
   padding: 8px 15px;
   border-radius: 999px;
   border: 1px solid rgba(var(--brass-rgb, 157, 141, 98), 0.46);
-  background: linear-gradient(180deg, rgba(255, 253, 247,.94), rgba(247, 239, 227,.86));
-  box-shadow: 0 16px 28px -20px rgba(43, 98, 83,.9), inset 0 1px 0 rgba(255, 255, 255,.92);
+  background: linear-gradient(180deg, rgba(255,253,247,.94), rgba(247,239,227,.86));
+  box-shadow: 0 16px 28px -20px rgba(35,72,98,.9), inset 0 1px 0 rgba(255,255,255,.92);
   font-family: var(--f-ui); font-weight: 500; font-size: 11.5px; color: var(--brass-deep);
   white-space: nowrap;
 }
@@ -873,13 +873,13 @@ img, svg, video { max-width: 100%; }
 .verse-card {
   border-radius: 50% 50% 22px 22px / 118px 118px 22px 22px;
   padding: 44px 32px 34px;
-  background: linear-gradient(180deg, rgba(255, 255, 255,.95), rgba(252, 248, 241,.84));
+  background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(252,248,241,.84));
   overflow: hidden;
 }
 /* وهجٌ خفيف تحت قمّة القنطرة — ضوء النهار نازلاً من فتحتها */
 .verse-card::before {
   content: ""; position: absolute; inset-inline: 0; top: 0; height: 120px;
-  background: radial-gradient(70% 100% at 50% 0%, rgba(var(--ivory-rgb, 242, 226, 204), 0.5), rgba(230, 242, 237,0) 72%);
+  background: radial-gradient(70% 100% at 50% 0%, rgba(var(--ivory-rgb, 242, 226, 204), 0.5), rgba(242,226,204,0) 72%);
   pointer-events: none;
 }
 .verse-card .card-leaf { position: relative; margin-bottom: 20px; color: var(--leaf); }
@@ -938,9 +938,9 @@ img, svg, video { max-width: 100%; }
   flex: 1 1 0; min-width: 0; max-width: 92px;
   padding: 20px 6px 16px;
   border-radius: 50% 50% 9px 9px / 22px 22px 9px 9px;
-  background: linear-gradient(180deg, rgba(255, 255, 255,.94), rgba(249, 241, 228,.9));
+  background: linear-gradient(180deg, rgba(255,255,255,.94), rgba(249,241,228,.9));
   border: 1px solid rgba(var(--brass-rgb, 157, 141, 98), 0.38);
-  box-shadow: 0 18px 28px -22px rgba(48, 110, 93,.7), var(--lit);
+  box-shadow: 0 18px 28px -22px rgba(45,84,110,.7), var(--lit);
   text-align: center;
 }
 /* حلقة التعليق النحاسية */
@@ -948,13 +948,13 @@ img, svg, video { max-width: 100%; }
   content: ""; position: absolute; top: -7px; left: 50%;
   width: 12px; height: 12px; margin-left: -6px;
   border: 1.5px solid var(--brass); border-radius: 50%;
-  background: rgba(252, 249, 243,.9);
+  background: rgba(252,249,243,.9);
 }
 /* ضوء الشمعة داخل الفانوس */
 .cd-unit::after {
   content: ""; position: absolute; inset-inline: 14%; bottom: 5px; height: 52%;
   border-radius: 50%;
-  background: radial-gradient(64% 100% at 50% 100%, rgba(var(--ivory-rgb, 242, 226, 204), 0.95), rgba(230, 242, 237,0) 74%);
+  background: radial-gradient(64% 100% at 50% 100%, rgba(var(--ivory-rgb, 242, 226, 204), 0.95), rgba(242,226,204,0) 74%);
   pointer-events: none;
 }
 .cd-num {
@@ -1001,7 +1001,7 @@ img, svg, video { max-width: 100%; }
   aspect-ratio: 1 / 1;
   border-radius: 18px;
   border: 1px solid rgba(var(--balus-rgb, 137, 134, 106), 0.3);
-  background: linear-gradient(180deg, rgba(255, 255, 255,.9), rgba(247, 242, 235,.8));
+  background: linear-gradient(180deg, rgba(255,255,255,.9), rgba(247,242,235,.8));
   box-shadow: var(--shadow-sm), var(--lit);
   overflow: hidden;
   /* الإصبع يمرّ على البلاطة لا يمرّر الصفحة تحته */
@@ -1136,14 +1136,14 @@ img, svg, video { max-width: 100%; }
 .map-face::after {
   content: ""; position: absolute; inset: 0;
   background:
-    linear-gradient(to bottom, rgba(255, 255, 255,.34), rgba(255, 255, 255,0) 34%),
-    radial-gradient(76% 62% at 50% 46%, rgba(56, 122, 103,0) 52%, rgba(var(--lake-deep-rgb, 56, 96, 122), 0.14) 100%);
+    linear-gradient(to bottom, rgba(255,255,255,.34), rgba(255,255,255,0) 34%),
+    radial-gradient(76% 62% at 50% 46%, rgba(56,96,122,0) 52%, rgba(var(--lake-deep-rgb, 56, 96, 122), 0.14) 100%);
   pointer-events: none;
 }
 .map-pin {
   position: absolute; left: 50%; top: 50%;
   width: 30px; height: 30px; margin: -30px 0 0 -15px;   /* رأسُ الدبّوس فوق النقطة وطرفُه عليها */
-  filter: drop-shadow(0 7px 10px rgba(43, 98, 83,.4));
+  filter: drop-shadow(0 7px 10px rgba(35,72,98,.4));
 }
 .map-pin svg { display: block; }
 /* نبضةٌ صامتة تحت الدبّوس: «هنا» بلا كلمة */
@@ -1151,7 +1151,7 @@ img, svg, video { max-width: 100%; }
   position: absolute; left: 50%; bottom: -5px;
   width: 26px; height: 26px; margin-left: -13px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(var(--brass-rgb, 157, 141, 98), 0.42), rgba(157, 139, 98,0) 66%);
+  background: radial-gradient(circle, rgba(var(--brass-rgb, 157, 141, 98), 0.42), rgba(157,141,98,0) 66%);
   animation: map-wave 2.4s ease-out infinite;
 }
 @keyframes map-wave {
@@ -1163,7 +1163,7 @@ img, svg, video { max-width: 100%; }
   position: absolute; left: 50%; bottom: 11px; transform: translateX(-50%);
   display: block; padding: 7px 15px; white-space: nowrap;
   border-radius: 999px;
-  background: linear-gradient(180deg, rgba(255, 253, 247,.94), rgba(247, 239, 227,.86));
+  background: linear-gradient(180deg, rgba(255,253,247,.94), rgba(247,239,227,.86));
   border: 1px solid rgba(var(--brass-rgb, 157, 141, 98), 0.34);
   -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px);
   font-family: var(--f-ui); font-weight: 500; font-size: 12px;
@@ -1187,7 +1187,7 @@ img, svg, video { max-width: 100%; }
   box-shadow: 0 16px 28px -16px rgba(var(--lake-deep-rgb, 56, 96, 122), 0.9), 0 0 0 4px rgba(var(--ivory-rgb, 242, 226, 204), 0.22);
 }
 .btn-tel {
-  background: rgba(255, 255, 255,.66); color: var(--lake-deep);
+  background: rgba(255,255,255,.66); color: var(--lake-deep);
   border-color: rgba(var(--balus-rgb, 137, 134, 106), 0.34);
 }
 
@@ -1195,7 +1195,7 @@ img, svg, video { max-width: 100%; }
    الملاحظات والتواصل — بلاطة حجرٍ بلا حافّة، أخفّ من اللوح
    ============================================================ */
 .notes-card, .contact-card {
-  background: rgba(240, 233, 223,.46);
+  background: rgba(240,233,223,.46);
   border: 0;
   border-radius: 26px 26px 20px 20px;
   box-shadow: none;
@@ -1242,7 +1242,7 @@ img, svg, video { max-width: 100%; }
   display: inline-block; margin: 0 0 14px;
   padding: 7px 18px; border-radius: 999px;
   border: 1px solid rgba(var(--brass-rgb, 157, 141, 98), 0.42);
-  background: rgba(255, 255, 255,.52);
+  background: rgba(255,255,255,.52);
   font-family: var(--f-ui); font-weight: 500; font-size: 13.5px;
   color: var(--brass-deep);
 }
@@ -1339,7 +1339,7 @@ img, svg, video { max-width: 100%; }
 .invite #da3wa-rsvp textarea {
   border: 1px solid rgba(var(--balus-rgb, 137, 134, 106), 0.34);
   border-radius: 14px;
-  background: rgba(255, 255, 255,.82);
+  background: rgba(255,255,255,.82);
   color: var(--ink);
   padding: 12px 15px;
 }
@@ -1351,7 +1351,7 @@ img, svg, video { max-width: 100%; }
 .invite #da3wa-rsvp .pill {
   border: 1px solid rgba(var(--balus-rgb, 137, 134, 106), 0.34);
   border-radius: 14px;
-  background: rgba(255, 255, 255,.7);
+  background: rgba(255,255,255,.7);
   font-weight: 500; color: var(--ink);
 }
 .invite #da3wa-rsvp .pill[aria-pressed="true"] {
@@ -1360,7 +1360,7 @@ img, svg, video { max-width: 100%; }
 }
 .invite #da3wa-rsvp .step button {
   border: 1px solid rgba(var(--balus-rgb, 137, 134, 106), 0.34);
-  background: rgba(255, 255, 255,.72);
+  background: rgba(255,255,255,.72);
   color: var(--lake-deep);
 }
 .invite #da3wa-rsvp .step span { font-family: var(--f-num); font-size: 26px; font-weight: 400; color: var(--lake-deep); }
@@ -1377,18 +1377,18 @@ img, svg, video { max-width: 100%; }
 }
 .invite #da3wa-rsvp .done-n { color: var(--lake-deep); }
 .invite #da3wa-rsvp .done-edit, .invite #da3wa-rsvp .so-open, .invite #da3wa-rsvp .so-sh {
-  border: 1px solid rgba(var(--balus-rgb, 137, 134, 106), 0.34); background: rgba(255, 255, 255,.7);
+  border: 1px solid rgba(var(--balus-rgb, 137, 134, 106), 0.34); background: rgba(255,255,255,.7);
   color: var(--lake-deep); font-weight: 500;
 }
 .invite #da3wa-rsvp .ticket {
-  border: 1px solid var(--hair); background: rgba(255, 255, 255,.64);
+  border: 1px solid var(--hair); background: rgba(255,255,255,.64);
   border-radius: 20px;
 }
 .invite #da3wa-rsvp .story-offer { border-top: 1px solid var(--hair); }
 
 /* جدار التهاني: بطاقاتٌ مضيئة بحافّة حجر، وعنوانها لوحةٌ نحاسية */
 .invite #da3wa-rsvp .wishes-h h3 {
-  background: rgba(255, 255, 255,.72);
+  background: rgba(255,255,255,.72);
   border: 1px solid rgba(var(--brass-rgb, 157, 141, 98), 0.42);
   color: var(--lake-deep); font-family: var(--f-title); font-weight: 400;
   box-shadow: var(--shadow-sm);
@@ -1401,12 +1401,12 @@ img, svg, video { max-width: 100%; }
 }
 .invite #da3wa-rsvp .wish-av {
   font-family: var(--f-title); font-weight: 400;
-  box-shadow: 0 0 0 3px rgba(255, 255, 255,.75);
+  box-shadow: 0 0 0 3px rgba(255,255,255,.75);
 }
 .invite #da3wa-rsvp .wish-name { font-weight: 500; color: var(--lake-deep); }
 .invite #da3wa-rsvp .wish-msg { color: var(--ink-soft); }
 .invite #da3wa-rsvp .wishes-empty, .invite #da3wa-rsvp .wishes-more {
-  background: rgba(255, 255, 255,.62); border: 1px solid var(--hair);
+  background: rgba(255,255,255,.62); border: 1px solid var(--hair);
   color: var(--lake-deep); box-shadow: none;
 }
 
@@ -1437,7 +1437,7 @@ img, svg, video { max-width: 100%; }
 .invite #da3wa-cal .cal-cap { color: var(--brass-deep); font-weight: 400; }
 .invite #da3wa-cal .cal-btns a {
   border: 1px solid rgba(var(--balus-rgb, 137, 134, 106), 0.4);
-  background: rgba(255, 255, 255,.68);
+  background: rgba(255,255,255,.68);
   color: var(--lake-deep); font-weight: 500;
 }
 
@@ -1453,7 +1453,7 @@ img, svg, video { max-width: 100%; }
   box-shadow: var(--shadow-sm), var(--lit);
 }
 .invite #da3wa-note .hn-bell {
-  background: radial-gradient(circle at 34% 26%, #ecf8f3, var(--brass) 70%, var(--brass-deep));
+  background: radial-gradient(circle at 34% 26%, #f8ecd0, var(--brass) 70%, var(--brass-deep));
   border-color: var(--stone-warm);
   box-shadow: 0 9px 18px -9px rgba(var(--brass-deep-rgb, 122, 108, 67), 0.8), 0 0 0 6px rgba(var(--ivory-rgb, 242, 226, 204), 0.36);
 }
@@ -1493,15 +1493,15 @@ img, svg, video { max-width: 100%; }
 html.da3wa-intro-on .hero-kicker { display: none; }
 html.da3wa-intro-on .sprig { margin-bottom: 4px; }
 html.da3wa-intro-on .hero-inner [data-da3wa-intro] {
-  --di-accent: var(--brass, #9d8b62);
+  --di-accent: var(--brass, #9d8d62);
   --di-verse-color: var(--lake-deep);
   --di-font: var(--f-serif);
   --di-verse-size: clamp(15px, 4.3vw, 19px);
   --di-text-size: clamp(15px, 4.3vw, 19px);
   --di-fam-size: clamp(13.5px, 3.75vw, 17px);
   max-width: 400px; margin: 0 auto 2px;
-  color: #3f6e60;
-  text-shadow: 0 0 10px rgba(240, 252, 247,.95), 0 0 3px rgba(240, 252, 247,.85);
+  color: #3f5d6e;
+  text-shadow: 0 0 10px rgba(213,236,252,.95), 0 0 3px rgba(213,236,252,.85);
 }
 html.da3wa-intro-on .hero-inner [data-da3wa-intro] .da3wa-intro__verse { line-height: 1.8; max-width: 330px; margin-inline: auto; }
 html.da3wa-intro-on .hero-inner [data-da3wa-intro] .da3wa-intro__verse::after { margin-top: 6px; width: 80px; }
@@ -1518,6 +1518,19 @@ html.da3wa-intro-on .couple-sep::before,
 html.da3wa-intro-on .couple-sep::after { width: .9em; }
 @media (max-width: 619px) {
   html.da3wa-intro-on .hero .couple-name {
-    text-shadow: 0 0 14px rgba(240, 252, 247,.95), 0 0 5px rgba(240, 252, 247,.9);
+    text-shadow: 0 0 14px rgba(213,236,252,.95), 0 0 5px rgba(213,236,252,.9);
   }
 }
+
+/* da3wa-auto-theme */
+:root {
+  --ivory: #faf6f2;
+  --paper: #ffffff;
+  --cream: #efe4da;
+  --gold: #a66e4e;
+  --gold-dp: #5c341f;
+  --gold-lt: #d9b39c;
+  --ink: #2e1c12;
+  --ink-sf: #6e5648;
+}
+.vow__card, .rsvp-card, .cal { border-radius: 20px; }
